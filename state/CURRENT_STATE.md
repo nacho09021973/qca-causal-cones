@@ -2,6 +2,13 @@
 
 **Date:** 2026-11-27
 
+**Auxiliary return-layer passage — branch-local OPEN.** User «autorizado»
+approved freezing and executing
+`theory/DISPERSIVE_HORIZON_AUXILIARY_PASSAGE_GATE.md`, frozen at the commit
+adding this entry. Base `dc9ef32`. The gate concerns the slow other-sheet
+mode in the walk with leads frozen at moving sections, at fixed positive
+μ = ωL. The full-profile matching and (C3) remain OPEN.
+
 **Dispersive-horizon channels gate chartered — 2026-11-26 (branch-local:
 `research/dispersive-horizon-channels`).** User decision «Autorizo
 conceptualmente Q-a, Q-b y Q-d, y Q-c con la modificación indicada» (Q-c:
