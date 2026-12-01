@@ -2,6 +2,11 @@
 
 **Date:** 2026-11-27
 
+**Localized-emission dynamic defect — branch-local OPEN.** User
+«Procede con la expansión» authorizes the analytic one-step calculation
+in theory/DISPERSIVE_HORIZON_DYNAMIC_DEFECT_GATE.md, frozen at the
+commit adding this entry. Propagation to the detector remains open.
+
 **Localized horizon emission — branch-local OPEN.** The user authorized
 freezing `theory/DISPERSIVE_HORIZON_LOCALIZED_EMISSION_GATE.md` with control B′.
 The contract is frozen at the commit adding this entry. Tests A and B
