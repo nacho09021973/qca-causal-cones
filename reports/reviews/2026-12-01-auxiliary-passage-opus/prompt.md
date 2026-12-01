@@ -1,0 +1,4 @@
+# Blind review of auxiliary return-layer passage
+---
+Review the candidate against the frozen contract and attached primary repository derivations. The base commit is 8ef1b2c3f7a04285b75158cf79b2f61d99e69448. Independently check the moving-lead root counts and directions, unit-flux normalization, solvability modulo a localized state, unitarity, the spectator residual including the joins, and the polarized-flux estimate with its dependence on B_L. Check that the open verdict and the scope concerning (C3) follow. Identify any mandatory repairs with section references and precise reasoning. Return one report with PASS, REPAIR_REQUIRED, or REJECT and a point-by-point justification. PASS means the stated partial result is correct, not that passage is proved. One review round closes this commission when a substantive report arrives.
+---

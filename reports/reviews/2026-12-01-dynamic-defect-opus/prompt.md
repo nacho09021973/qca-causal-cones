@@ -1,0 +1,4 @@
+# Blind review of the localized-emission one-step defect
+---
+Audit the candidate against the frozen local expansion contract at aba4388c5cf3dfb905f94ef98d720aba379246f8. Independently derive or cross-check the exact route formula, the local spinor frame, the undifferentiated first-gradient term and its sign in r = Phi_next - U Phi, the complementary quadratic and cubic coefficients, and the cubic difference between the compressed symbol and the positive eigenphase. Check the Taylor remainder in the sampled lattice norm, the scalar-step comparison on the full tanh profile, and the stated summability at both scales through m_L. Verify that the retained terms and the OPEN detector scope follow. Return one substantive report with PASS, REPAIR_REQUIRED, or REJECT and precise references for any mandatory repairs. One round closes upon delivery of the report. Use only the attachments.
+---

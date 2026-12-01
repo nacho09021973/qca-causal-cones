@@ -1,0 +1,4 @@
+# Blind review of localized horizon emission, scalar phase
+---
+Independently audit the attached execution report against the frozen contract at 26d04458bec25f8cdc50f58446e83938612f9798. Check the signs and order in the exact dilation/cubic factorization, strong convergence at the common readout, the Airy witness and the strengthened pointwise positivity for every fixed profile, the absence of a uniform positive lower bound, the B and B′ Taylor remainder bounds including momentum tails, and the lattice sampling and polarization checks. Check the PASS criteria and the scope of what remains open for the exact walk. Return one substantive report with PASS, REPAIR_REQUIRED, or REJECT, precise reasons, and any mandatory repairs. This single review round closes when that report is delivered. Use only the attachments.
+---
