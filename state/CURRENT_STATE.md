@@ -2,6 +2,12 @@
 
 **Date:** 2026-11-27
 
+**Finite localized-emission readout — branch-local OPEN.** The user
+authorized the finite-size numerical protocol in
+theory/DISPERSIVE_HORIZON_FINITE_READOUT_GATE.md, frozen at the commit
+adding this entry. The protocol is a numerical diagnostic for the
+intermediate window.
+
 **Intermediate localized-emission readout — branch-local OPEN.** The
 user authorized freezing and the first analytic execution of
 theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md. The contract is
