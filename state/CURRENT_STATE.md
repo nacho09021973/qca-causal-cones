@@ -2,6 +2,12 @@
 
 **Date:** 2026-11-27
 
+**Intermediate localized-emission readout — branch-local OPEN.** The
+user authorized freezing and the first analytic execution of
+theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md. The contract is
+frozen at the commit adding this entry and ends at the common readout
+I_L, m_L. NOVELTY = OPEN.
+
 **Localized-emission dynamic defect — branch-local OPEN.** User
 «Procede con la expansión» authorizes the analytic one-step calculation
 in theory/DISPERSIVE_HORIZON_DYNAMIC_DEFECT_GATE.md, frozen at the
