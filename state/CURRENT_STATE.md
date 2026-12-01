@@ -2,6 +2,13 @@
 
 **Date:** 2026-11-27
 
+**Localized horizon emission — branch-local OPEN.** The user authorized
+freezing `theory/DISPERSIVE_HORIZON_LOCALIZED_EMISSION_GATE.md` with control B′.
+The contract is frozen at the commit adding this entry. Tests A and B
+concern one common scalar readout window and time. B′ separately tests
+total exterior mass at the second scale. Execution is pending separate
+authorization. NOVELTY = OPEN.
+
 **Auxiliary return-layer passage — branch-local OPEN.** User «autorizado»
 approved freezing and executing
 `theory/DISPERSIVE_HORIZON_AUXILIARY_PASSAGE_GATE.md`, frozen at the commit
