@@ -1,18 +1,42 @@
 # CURRENT_STATE
 
-**Date:** 2026-11-27
+**Date:** 2026-12-02
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in
 theory/DISPERSIVE_HORIZON_FINITE_READOUT_GATE.md, frozen at the commit
 adding this entry. The protocol is a numerical diagnostic for the
-intermediate window.
+intermediate window. Executed in
+reports/2026-12-01--dispersive-horizon-finite-readout.md: Delta P < 0 at
+all nine L in {16,…,128}, no separation of 0.05. No asymptotic verdict.
 
-**Intermediate localized-emission readout — branch-local OPEN.** The
-user authorized freezing and the first analytic execution of
-theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md. The contract is
-frozen at the commit adding this entry and ends at the common readout
-I_L, m_L. NOVELTY = OPEN.
+**Intermediate localized-emission readout — branch-local PASS (A and B),
+promoted 2026-12-02 by user decision «si».** Contract
+theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md (preregistration
+e2d903b), ending at the common readout I_L=[√L,2√L],
+m_L=⌊(L/3)log L⌋. Proof:
+reports/2026-12-01--localized-emission-intermediate-readout.md (6da6f0a,
+written with Codex, gpt-6.2-sol). Scope: for the exact walk
+U_L=L₋W² with t_L=3/8+tanh(x/L)/16, |p_ex−p_sc|=o(1) at ℓ=L^{1/3} and
+ℓ=L^{1/2} for each fixed admissible f; hence A (liminf p_ex>0 for f_*,
+and for each fixed nonzero admissible f) and B (p_ex→0 for each fixed
+admissible f).
+- Review: blind, Gemini (gemini-4-argon), two rounds,
+  reports/reviews/2026-12-02-intermediate-readout-deepseek/ (round 1,
+  0e1a5f1; redactions in REDACCION.md) and
+  reports/reviews/2026-12-02-intermediate-readout-gemini-r2/ (round 2,
+  b8b913b). Round 1 (no recorded reasoning tokens): B PASS, A REPAIR on a
+  sign of γ_h. Round 2 re-derived the expansion of e^{iΩ₊}: the objection
+  was the reviewer's convention error (Ω₊=vk+γk³, γ_h=+35/32, as in
+  reports/2026-11-27--dispersive-horizon-low-k-sheet-check.txt); final
+  verdicts A PASS, B PASS. Planned DeepSeek review not run (HTTP 402).
+- Limits: one reviewing house (Google); round-2 verdict reached after the
+  prompt pointed to the formulas of the objection; part of obligations
+  3–5, 7 rests on round 1; the Lean modules were not sent. The finite-L
+  contrast is not observed (entry above); the reviewer's explanation
+  (near-zero of Airy at the centre distance) is uncomputed.
+- Outside this result: macroscopic detector [L,2L] and n_L, half-line
+  transfer and its rate, (C3). NOVELTY = OPEN.
 
 **Localized-emission dynamic defect — branch-local OPEN.** User
 «Procede con la expansión» authorizes the analytic one-step calculation
