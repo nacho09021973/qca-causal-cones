@@ -1,0 +1,16 @@
+PASS: |N3 - N3| = 27 and coordinates in {0,±2}
+PASS: N3 ∩ (N3 - N3) = ∅
+PASS: for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}
+PASS: for ell in (N3 - N3) minus 0, no pair involves the origin
+PASS: ell = 0 pairs are the nine diagonal pairs (h,h), h in S
+PASS: difference set of S is (N3 - N3) ∪ N3, 35 vectors
+PASS: mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)
+PASS: V + V^dagger = 0 for generic T_h, s = 2
+PASS: negative control: with T_{-h} = +T_h^dagger, V + V^dagger != 0
+PASS: V + V^dagger = 0 for generic T_h, s = 3
+PASS: U^2 - 2λU + I - U(U + U^† - 2λ) = I - U U^† (noncommutative)
+PASS: λ ± i sqrt(1-λ^2) are the two roots of z^2 - 2λz + 1
+PASS: λ^2 + (1-λ^2) = 1, so both roots have modulus 1 for 0<λ<1
+PASS: roots contain no k symbol
+
+14/14 checks passed
