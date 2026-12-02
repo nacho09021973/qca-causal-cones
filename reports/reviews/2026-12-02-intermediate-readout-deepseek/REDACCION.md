@@ -86,3 +86,12 @@ index 4a19cdb..7f2e082 100644
 -- Comprobación comunicada por otro modelo: las 144 entradas concuerdan con la regla definida, 54 relaciones de etapa con residuo máximo comunicado \(3\cdot10^{-11}\), determinante y autovalores compatibles con el polinomio hasta los residuos comunicados \(10^{-13}\)–\(10^{-9}\). Es una revisión numérica de convenciones deducidas, **no revisión formal ni certificación intervalar**, y no se atribuye independencia no acreditada.
 +- [Suprimido para la revisión ciega: comprobación numérica comunicada por otro modelo.]
 ```
+
+## Reviewer actually used
+
+DeepSeek failed at the account level (HTTP 402, insufficient balance; `intento-deepseek-402/`).
+With user authorization the same input (sha256 d2388ef2…, byte-identical) was sent to
+Gemini (`gemini-4-argon`). The first Gemini attempt at thinkingLevel=high spent 32765 of
+32768 output tokens on reasoning and returned no text (`intento-gemini-high-max-tokens/`).
+The round-1 report `informe_gemini.md` comes from thinkingLevel=medium; the API recorded
+no reasoning tokens for it. The folder name keeps the originally planned reviewer.
