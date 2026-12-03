@@ -681,6 +681,56 @@ Nothing about transmission or Jost asymptotics.
 python3 -B scripts/verify_dispersive_horizon_channels_amendment1.py
 ```
 
+## Dispersive-horizon heuristic prediction (2026-11-27)
+
+`verify_dispersive_horizon_heuristic_prediction.py` supports
+[`DISPERSIVE_HORIZON_HEURISTIC_PREDICTION_GATE`](../theory/DISPERSIVE_HORIZON_HEURISTIC_PREDICTION_GATE.md)
+(`35bf83f`, `POST_RESULTS_EXPLORATORY`).
+- It was committed before any run (`8453304`). It was fixed after two
+  failed runs, at `832f76e` (import harness) and `89f41ab` (π check).
+- Run 3 (`face673`): 34/34 after 228 imported checks, exit 0, about 42 min.
+- Line candidate: `HEURISTIC_WITHIN_TOLERANCE_AT_DECLARED_POINTS`.
+- Report: `reports/2026-11-27--dispersive-horizon-heuristic-prediction.md`.
+- `test_heuristic_prediction_harness.py` (`13d83a9`) is a harness test. It
+  runs the post-import code on real X values, real calibration T_ret and
+  synthetic values, and computes no transmission.
+- It needs `fork`, so it does not run on native Windows.
+
+How it runs:
+- It checks the SHA256 of the turning-branch verifier (`397f72b3…0676`) and
+  imports it read-only.
+- That import re-runs the turning-branch verifier and its whole import
+  chain, which reproduces the six calibration cases. It takes about 37 min.
+- Its `case()` function is then called unchanged for Q1–Q4 and for the
+  control Q4′, in up to 4 forked processes. Every check and verdict is made
+  in the parent.
+
+What it adds:
+- **R0.** The F1 (b)-type discriminant test at each new s, also re-run at
+  s = 1/50 and 1/200 as a cross-check. The y* classification is not used.
+- Channel counts are recorded as a state, not as an abort.
+- A relative-width criterion for T_ret.
+- An exact rational enclosure of X:
+  - ω from the alternating atan series, since `mpmath.iv` has no atan;
+  - π and exp from `mpmath.iv`;
+  - a check against the frozen prediction table.
+- ρ = T_ret/X, the per-point verdicts, B, the truncation control and the
+  line verdict candidate.
+
+Reported only, with no verdict attached: κ_eff, the sign of ln ρ,
+monotonicity in L, T_cont, σ², the column, and ρ at the calibration points.
+
+Does **not** certify (written arguments):
+- that the k < 0 right-mover meets the fold at the new s (the sector
+  argument);
+- the regime between the declared points;
+- anything about the untruncated tanh profile, or any law in (ω, L);
+- the identification of X or α with Sabsovich et al.
+
+```sh
+python3 -B scripts/verify_dispersive_horizon_heuristic_prediction.py
+```
+
 ## Dispersive-horizon turning branch (2026-11-27)
 
 `verify_dispersive_horizon_turning_branch.py` supports
@@ -835,3 +885,53 @@ interior edge (written arguments).
 ```sh
 python3 -B scripts/verify_dispersive_horizon_transfer_amendment3.py
 ```
+
+## Dispersive-horizon cubic readout, Step 0 (2026-12-03)
+
+`verify_dispersive_horizon_cubic_readout_step0.py` supports Step 0 of
+[`DISPERSIVE_HORIZON_CUBIC_READOUT_GATE`](../theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md)
+(`9d08b76`). Standalone (restates the inherited symbol, imports nothing),
+39 checks, about 20 s. Exact SymPy over Q(√(3/8), √(5/8), √15159); no
+floating point. Output:
+`reports/2026-12-03--dispersive-horizon-cubic-readout-step0.txt`.
+
+Certified, at constant t = 3/8 only:
+- **S1.** The symbol U = e^{-ik}W², W = S C(θ) S C(θ) S C(−2θ), reproduces
+  the inherited dispersion relation ½ tr W = A cos 3k + (1−A) cos k; U unitary.
+- **S2.** U(0) = I; V = −iU′(0) has simple eigenvalues 0 and −2 with
+  eigenvectors u_± = C(θ)e_±, so Q_h = C(θ_h).
+- **S3.** G_φ = [[S_X,S_B],S_X⁻¹] unitary, Laurent degree 8 in e^{ik}
+  (within the gate's bound 10), G_φ = I − 4i sinφ Z k³ + O(k⁴) for
+  symbolic φ.
+- **S4.** From the exact characteristic equation, branch fixed by slope 0
+  (other slope −2): Ω₊ = γ_ρ k³ + O(k⁴) with γ = (0, 35/32, 35/16) for
+  ρ = 0, 1, 2, and zero k, k² coefficients.
+- **S5.** V_ρ(k) − U(k) = O(k³) as matrices.
+- **S6.** Second route: projection of the k³ matrix coefficient on u₊ gives
+  Δγ = ∓35/32; its u₋u₊ entry is 0.
+
+Does **not** certify: anything at t ≠ 3/8 or for the variable profile; the
+interband term away from the horizon; Steps 1–3 of the gate (channels,
+transfer, detector); the k⁴ and higher terms of G_φ. Not independently
+reviewed.
+
+## Dispersive-horizon cubic readout, Steps 1–2 support (2026-12-03)
+
+`verify_dispersive_horizon_cubic_readout_step2.py` supports
+`reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md` under
+[`DISPERSIVE_HORIZON_CUBIC_READOUT_GATE`](../theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md)
+(`9d08b76`). Imports the Step 0 verifier read-only (its 39 checks run
+first), then 15 checks, about 20 s. Exact SymPy. Output:
+`reports/2026-12-03--dispersive-horizon-cubic-readout-step2.txt`.
+
+Certified:
+- **K1.** Real-space kernel of Ĝ_ρ = Q_hG_{φ_ρ}Q_hᵀ (z^d ↔ g(x−d)): support
+  |d| ≤ 8; Taylor moments (I, 0, 0, ∓(35/32)Ẑ) for ρ = 0, 2.
+- **K2.** u₊ᵀẐu₊ = cos 2δ, u₋ᵀẐu₊ = −sin 2δ (symbolic angles).
+- **K3.** F = w^{−1/2} g(τ, x/w), τ′ = γw⁻³, g_τ = g_yyy solves the scalar
+  equation (generic g).
+- **K4.** τ at final width √L tends to 35/48 for ρ = 1, 2; τ = 0 for γ = 0.
+
+Does **not** certify the analytic estimates of the transfer report (defect
+bounds, reuse of the A/B proof, endpoint arguments). Not independently
+reviewed.

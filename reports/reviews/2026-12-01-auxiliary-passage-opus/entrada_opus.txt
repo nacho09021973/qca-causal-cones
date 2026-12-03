@@ -1,0 +1,1136 @@
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+Review the candidate against the frozen contract and attached primary repository derivations. The base commit is 8ef1b2c3f7a04285b75158cf79b2f61d99e69448. Independently check the moving-lead root counts and directions, unit-flux normalization, solvability modulo a localized state, unitarity, the spectator residual including the joins, and the polarized-flux estimate with its dependence on B_L. Check that the open verdict and the scope concerning (C3) follow. Identify any mandatory repairs with section references and precise reasoning. Return one report with PASS, REPAIR_REQUIRED, or REJECT and a point-by-point justification. PASS means the stated partial result is correct, not that passage is proved. One review round closes this commission when a substantive report arrives.
+
+=== DOCUMENT 1: 2026-12-01--dispersive-horizon-auxiliary-passage.md ===
+
+# Auxiliary return-layer passage
+
+Branch: research/dispersive-horizon-channels.
+Preregistration: `8ef1b2c3f7a04285b75158cf79b2f61d99e69448`.
+Author verdict: **OPEN_AFTER_AUXILIARY_SCATTERING_ANALYSIS**.
+Channel and solvability arguments below are PRELIMINARY pending review.
+
+## Moving leads and exact scattering
+
+Fix μ > 0 in the charter's positive-frequency regime, set ω = μ/L,
+and write η = |v_+(±X_L)|. Then η tends to zero and
+ω/η^(3/2) tends to zero. This uses X_L ≫ L^(1/3).
+The analytic signed branch E near k = 0 follows from the trace in
+[the transfer report, §5](2026-11-26--dispersive-horizon-three-step-transfer.md)
+by taking the signed analytic square root of (1 − cos E)/k².
+The branch Ω₊ has the expansion v₊k + β(t)k³ + O(k⁵), with
+β(3/8) = 35/32 as checked by the transfer audit. After rescaling
+k = sqrt(η) p and dividing the equation by η^(3/2), the limiting
+polynomials are β(3/8)p³ ± p. Their simple roots give three real
+carrier momenta on the left and one real and two nonreal on the right.
+The real central root has velocity asymptotic to v₊. The two other
+real roots on the left have velocities asymptotic to 2η and opposite
+signs of k. Thus the negative-k root is r. The fourth local root,
+on Ω₋, has k = −ω/(2+v₊) + O(ω³) and a negative velocity bounded
+away from zero. These expansions also distinguish it from the central
+Ω₊ root for all sufficiently large L.
+
+At the horizon and ω = 0, the representative E = arccos f in [0,π]
+increases strictly on (0,π), since f = C(11−3C²)/8 and
+C = cos k. Thus Ω₋ strictly decreases from 0 to −3π and crosses −2π
+once, transversely. Odd continuation gives the other negative-velocity
+carrier on the negative half-zone. There are no additional carriers of
+Ω₊. For π/2 ≤ k ≤ π, E ≥ π/2 gives 2E > k, including the endpoint
+where E = π. For 0 < k < π/2, use the identity
+8² f² − 32(1+C) = (C−1)²(9C⁴+18C³−39C²−96C−32).
+The quartic is negative for 0 ≤ C ≤ 1, so f < cos(k/2) and 2E > k.
+Also 2E−k < 2π for k>0. The remaining roots are off the unit circle at
+the limiting parameters and stay there by continuity. The two simple
+carriers away from k=0 persist with negative velocity.
+
+Consequently the left lead has six propagating modes (two rightward),
+and the right lead four (one rightward). Reciprocal-conjugate symmetry
+gives three decaying dimensions at the left infinity and four at the
+right infinity, counting generalized modes if necessary. There are
+five incoming and five outgoing channels across the two leads. For
+a unit-norm Bloch spinor the signed flux is its group velocity, by
+differentiation of the homogeneous unitary eigenvalue and the cut-current
+identity. Divide its transfer vector by sqrt(|velocity|). In particular
+the Ω₊ modes approaching the horizon require normalization of order
+η^(-1/2), whereas the two v₋ lead vectors have bounded normalization.
+
+Here is a solvability argument that allows a localized kernel. Transport
+the lead subspaces to a common cut using the exact invertible recurrence.
+Write D_l and D_r for the decaying subspaces and O_l and O_r for the
+outgoing propagating subspaces. Set A_j = D_j + O_j on each side.
+The certified nondegenerate cut form G is preserved by transfer. In each
+lead the decay subspace is isotropic and orthogonal to the propagating
+modes. This follows by conservation on iterates towards the corresponding
+infinity. Distinct unit-circle multipliers are mutually orthogonal.
+Dimension and these orthogonalities give A_j^perp = D_j + I_j, where I_j
+is the incoming subspace. At the common cut the left incoming flux is
+nonnegative and the right incoming flux nonpositive. Hence
+(A_l+A_r)^perp = D_l ∩ D_r. Prescribed incoming data on each side is
+orthogonal to this intersection, so the difference of the transported
+incoming data belongs to A_l+A_r and matching is solvable. Applying the
+opposite flux signs to A_l ∩ A_r gives uniqueness of outgoing amplitudes.
+Conservation then makes the square S_aux an isometry and therefore unitary.
+This uses the exact G from [the channels report](2026-11-26--dispersive-horizon-channels.md).
+
+## Forced estimate and remaining factor
+
+Let t_x be the clamped parameter. Let u_x be the homogeneous v₋ transfer
+eigenvector at (t_x, ω), of signed flux −1, with multiplier λ_x.
+A smooth bounded choice with bounded t derivative exists near
+(t_h,0) on this branch. Indeed, the homogeneous W(k) has W(0)=I,
+and (W(k)−I)/k extends analytically with separated eigenvalues at
+k=0 near t_h. Its eigenvectors give smooth Bloch spinors. The v₋ momentum
+is analytic by its nonzero velocity. Embedding the spinor in the
+six-stage transfer variables and dividing by sqrt(|velocity|) preserves
+the bounds. This construction selects the branch before taking ω to zero.
+
+Take Ỹ_x = p_x u_x with p_(x+1) = λ_x p_x and |p_x| = 1. Fix phase
+on the right to give unit incidence. Both leads are exact: the right
+has only d_in and the left only d_out. Let F_x = Ỹ_(x+1) − M_x Ỹ_x.
+Subtract the recurrence with both coins set to t_x. Smoothness of the
+exact entries and the embedded eigenvector gives a uniform bound
+||F_x|| ≤ C |t_(x+1)−t_x|. In particular the sum in the layer is at most
+C X_L/L. For the two edges x = −X_L−1 and x = X_L joining the constant
+leads to the endpoint sites, F_x = 0 since both coin values agree there.
+If the two steps adjacent on the inside are counted as join terms they
+each contribute at most C/L, with the same bound on the layer sum.
+This estimate uses the exact auxiliary recurrence and no abrupt coin
+jump in the approximate solution.
+
+For each undesired output b, choose an exact test solution Z_b whose
+outgoing amplitudes are the unit vector in b. Its incoming amplitudes
+are S_aux* e_b and have norm one. The difference Y−Ỹ has zero incident
+amplitudes and obeys the forced transfer equation with source −F_x.
+Telescoping the polarized cut flux with Z_b gives, in absolute value,
+|S_aux[b,d_in]| ≤ Σ_x |Z_b(x+1)* G_(x+1) F_x|.
+Indeed the boundary difference equals the outgoing coefficient in b
+since outgoing right and outgoing left currents enter that difference
+with the same sign. The evanescent terms vanish at infinity. The
+identity holds for any representative modulo a localized state.
+
+Writing B_L for the maximum Euclidean cut norm of the four chosen
+Z_b over residual sites, boundedness of G and the residual estimate give
+sqrt(ε_L) ≤ min(1, C B_L X_L/L).
+The exact pairing also allows a bound on just the projections tested
+against the source vectors, which could be smaller than B_L. For instance
+X_L = floor(sqrt(L)) satisfies the channel and overlap conditions and
+would close this bound if B_L = o(sqrt(L)) there. No such bound on the
+physical cut norms or relevant projections through the layer has been
+established. Unit propagating flux in the leads bounds the incoming
+and outgoing coefficients but does not estimate the localized cut
+amplitudes or the response at the coalescing roots. Thus the displayed
+bound does not establish a vanishing ε_L or a nonvanishing leak.
+The exact row estimate |S_aux[d_out,r]| ≤ sqrt(ε_L) follows already.
+
+The join estimate applies to the auxiliary walk alone. Comparison with
+the variable profile outside the cuts and convergence of the scalar
+outgoing channels remain open. No inference to (C3) for the full tanh
+walk is made.
+
+=== DOCUMENT 2: DISPERSIVE_HORIZON_AUXILIARY_PASSAGE_GATE.md ===
+
+# Dispersive-horizon auxiliary passage gate
+
+Status: OPEN. Base: dc9ef320e4bfd295508a8dd03e8bfe98ce0c98e9.
+User authorization: «autorizado», following the proposed freeze and execution.
+
+## Known, question and abandonment
+
+The exact 12-dimensional transfer recurrence is given in
+[the three-step transfer report, §6](../reports/2026-11-26--dispersive-horizon-three-step-transfer.md).
+The [channels gate](DISPERSIVE_HORIZON_CHANNELS_GATE.md) certifies counts and
+flux in its declared asymptotic media. Its counts do not certify the moving
+endpoints here. [Conjecture (C3), §§3.1 and 5.2b](DISPERSIVE_HORIZON_TURNING_POINT_CONJECTURE.md)
+leaves the other sheet's outgoing amplitude open.
+
+For the fixed two-component one-particle rule U = L₋W² and
+t_L(x) = 3/8 + tanh(x/L)/16, test whether the slow mode v₋ passes the
+return layer with flux 1 − o(1). The target is each fixed μ in (0, μ*)
+for some μ* > 0, with ω = μ/L and L → ∞ taken first. A proof for one
+explicit fixed positive μ is reportable with that narrower scope.
+Constants and the threshold in L may depend on μ. Abandon asymptotically
+unit passage in this regime if a fixed μ gives a strictly positive
+limsup of the outgoing flux outside the target channel.
+
+## Auxiliary walk
+
+Use integer sections ±X_L with L^(1/3) ≪ X_L ≪ L. A power scale
+X_L = floor(L^γ), 1/3 < γ < 1, may be selected by the simultaneous
+requirements of channel counting and error control. Evaluate the original
+coins at clamp(x, −X_L, X_L) in the auxiliary walk. Use the exact recurrence
+with its x and x+1 coin values, including at the joins.
+
+## Tasks and admission
+
+1. Count roots in both moving homogeneous endpoint media at ω = μ/L.
+   Determine propagating directions and flux normalizations and impose
+   decay for the appropriate evanescent modes on each side. Identify d_in
+   as incidence in v₋ from the right, d_out as its outgoing channel on the
+   left, and r as the negative-k return incidence from the left. Prove
+   physical solvability for all incidences and uniqueness of the outgoing
+   propagating amplitudes, allowing a localized kernel. Check unitarity
+   of S_aux by flux conservation and equality of channel dimensions.
+2. For unit incidence d_in, construct an approximate solution with
+   explicit lead conditions. Estimate the layer residual and the mismatch
+   at each join separately. Bound the square root of the total undesired
+   outgoing flux ε_L by E_approx + K_layer R_layer + K_left R_left
+   + K_right R_right, or give an equivalent direct flux estimate.
+   E_approx accounts for other outgoing amplitudes in the approximation.
+   Include any incidence error. Declare norms and the dependence on L, μ,
+   X_L and slow-channel normalization. Control the amplification of the
+   residual through the outgoing problem. Justify a scale that makes the
+   resulting bound o(1).
+3. From column flux obtain 1 − |S_aux[d_out,d_in]|² = ε_L if S_aux is
+   unitary. From the d_out row obtain |S_aux[d_out,r]| ≤ sqrt(ε_L).
+   With absolute column and row norm-squared defects δ_col and δ_row,
+   replace the latter bound by sqrt(ε_L + δ_col + δ_row).
+
+Use analytic estimates first. Reuse existing exact checks within their
+documented scope and retain any new result-producing code in scripts/.
+A sweep in L does not admit a limiting verdict.
+
+## Closure and scope
+
+- PASS if ε_L = o(1) is proved, stating the frequency scope and hypotheses.
+- COUNTEREXAMPLE_VERIFIED if limsup ε_L > 0 is proved at a fixed positive μ
+  in scope.
+- OPEN_AFTER_AUXILIARY_SCATTERING_ANALYSIS if a solvability condition or
+  estimate is open. Report the strongest inequality obtained and the
+  factor preventing o(1). A nondecaying upper bound does not certify leakage.
+
+Report one reviewable result, including the join error in the auxiliary
+walk. Comparing the frozen leads with the full tanh profile, proving
+convergence of the scalar outgoing channels and composing the two outer
+transports in compatible flux bases are separate obligations. The effective
+model's G < H < π/2 gives conditional non-cancellation. Keep (C3) OPEN
+without the bridge to the full walk. Review and promotion are separate.
+
+=== DOCUMENT 3: 2026-11-26--dispersive-horizon-three-step-transfer.md ===
+
+# Horizonte dispersivo en una caminata unitaria: regla, obstrucciones y matriz de transferencia
+
+Fecha: 2026-11-26. Repositorio: `qca-causal-cones`.
+
+**Estado: DERIVACION_DE_AUTOR — NO AUDITADA.** Se incluyen identidades algebraicas y comprobaciones numéricas no certificadas. **TRANSMISSION = OPEN; NOVELTY = OPEN.** No se afirma radiación de Hawking, horizonte de sucesos de la relatividad general, universalidad computacional ni recuperación de una métrica dinámica. La construcción es un paseo cuántico unitario monopartícula con perfil espacial impuesto, no la regla homogénea e interactuante que constituye el objetivo principal del repositorio.
+
+## 1. Objetivo y techo de afirmaciones
+
+Se buscan simultáneamente: (A) una velocidad infrarroja saliente negativa dentro y positiva fuera; (B) una velocidad de grupo positiva para algún número de onda de orden de red dentro; y (C) soporte causal microscópico estricto. La existencia de una rama de Bloch saliente a cuasienergía constante es una comprobación adicional **local**. La transmisión a través de la dinámica espacial completa es una obligación distinta.
+
+Esta nota recoge también dos construcciones preliminares descartadas para no confundir el éxito cinemático de la tercera con los fallos anteriores.
+
+## 2. Convenciones independientes de las de otros modelos del repositorio
+
+Hilbert de una partícula: \(\mathcal H=\ell^2(\mathbb Z)\otimes\mathbb C^2\), con base \(|x,\uparrow\rangle,|x,\downarrow\rangle\).
+
+\[
+C(\beta)=e^{-i\beta\sigma_y}
+=\begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix},
+\]
+\[
+S|x,\uparrow\rangle=|x+1,\uparrow\rangle,\qquad
+S|x,\downarrow\rangle=|x-1,\downarrow\rangle,
+\qquad
+L_-|x,s\rangle=|x-1,s\rangle.
+\]
+
+Usamos \(L_-\), no \(T_-\), porque \(T_\pm\) ya nombra amplitudes de dispersión en la línea Thirring del repositorio. En representación de coordenadas, \((L_-f)(x)=f(x+1)\). Un estado plano tiene amplitudes proporcionales a \(e^{-ikx}\), de modo que
+\[
+S(k)=\operatorname{diag}(e^{ik},e^{-ik}),\qquad
+L_-(k)=e^{-ik}I.
+\]
+En esta convención escribimos autovalores de Floquet como \(e^{i\Omega(k)}\), con velocidad física \(v=\partial_k\Omega\); si se emplea \(e^{-i\omega}\), hay que transformar los signos conjuntamente. Las definiciones anteriores, no una convención implícita de Thirring/Weyl, fijan el operador de esta nota.
+
+## 3. Dos intentos descartados
+
+**Una sola moneda.** Para \(U=L_-S_\eta C(\theta)S_\eta C(\theta)\), la fase constante \(\eta\) se elimina mediante una conjugación de fase espacial, salvo una fase global. La supuesta frontera obtenida tomando \(k=0\) como «IR» no corresponde al verdadero nodo de Dirac. En el nodo, la velocidad saliente es \(-1+2a\), con \(a=\cos\theta\), y para todo \(k\) se verifica \(v_\pm(k)\le-1+2a\). Si \(a<1/2\) atrapa al modo IR, no queda modo UV de velocidad saliente positiva en esa región. Esto no excluye amplitudes no balísticas dentro del cono microscópico.
+
+**Dos monedas split-step en la subfamilia real sin masa.** Para \(W_{\rm ss}=S_+C(\theta_2)S_-C(\theta_1)\) y \(U=L_-W_{\rm ss}^2\), el símbolo congelado cumple
+\[
+\cos E=\cos\theta_1\cos\theta_2\cos k-\sin\theta_1\sin\theta_2.
+\]
+En \(|\theta_j|<\pi/2\), la existencia de un nodo sin masa obliga a \(\theta_2=\pm\theta_1\) (nodos en \(0\) o \(\pi\)). En esos dos casos \(|E'(k)|\le|\cos\theta_1|\) para todo \(k\), y reaparece la obstrucción \(\max v_{\rm grupo}\le-1+2|\cos\theta_1|\). **No es un teorema sobre todas las monedas \(U(2)\) ni sobre todos los split-step.**
+
+## 4. Bloque de tres desplazamientos y evolución completa
+
+Sea un perfil \(0<t_x<1\), con
+\[
+\theta_x=\arccos\sqrt{t_x},\qquad
+W=S C(\theta)S C(\theta)S C(-2\theta),\qquad
+\boxed{U=L_-W^2}.
+\]
+Cada \(C(\cdot)\) se aplica localmente en el sitio en que está la excitación en esa etapa. El bloque \(W\) contiene **tres** desplazamientos condicionales, mientras que una actualización completa \(U\) contiene **seis**, más el desplazamiento global \(L_-\). Todos los factores son unitarios y de alcance finito.
+
+En una actualización, el soporte está dentro de \([-7,5]\); para los parámetros declarados abajo, los desplazamientos extremos tienen coeficientes no nulos. Así,
+\[
+C_{\rm micro}=[-7,5],\qquad
+\operatorname{supp}U^n\delta_x\subseteq[x-7n,x+5n].
+\]
+
+Tomamos el perfil congelado en el espacio
+\[
+\boxed{t_L(x)=\frac38+\frac1{16}\tanh(x/L),\quad L>0.}
+\]
+Sus límites son \(t_{\rm int}=5/16\), \(t_h=3/8\) y \(t_{\rm ext}=7/16\). No se ha fijado ni calculado un coeficiente de transmisión para ningún \(L\).
+
+## 5. Dispersión congelada y criterio cinemático
+
+Escribiendo \(t=\cos^2\theta\) y \(A=t(2t-1)\), la mitad de la traza del bloque homogéneo es exactamente
+\[
+\boxed{\cos E(k;t)=f_t(k)=A\cos3k+(1-A)\cos k}.
+\]
+Se puede obtener seleccionando el coeficiente de \(\cos3k\), igual al producto \(\cos(-2\theta)\cos^2\theta=A\), y usando \(W(0)=I\).
+
+Las fases de \(U\) son
+\[
+\Omega_\pm(k;t)=-k\pm2E(k;t).
+\]
+En \(k=0\) hay un nodo sin masa; su pendiente del bloque es
+\[
+c_{\rm IR}(t)=\sqrt{1+8A}=|4t-1|.
+\]
+Como todo el perfil satisface \(t>1/4\), la velocidad infrarroja saliente de \(U\) vale
+\[
+\boxed{v_{\rm IR,out}(t)=-1+2(4t-1)=8t-3}.
+\]
+Da \(-1/2,0,+1/2\) respectivamente en interior, horizonte y exterior. La otra rama infrarroja es entrante en las tres regiones.
+
+En \(k=\pi/2\), \(E=\pi/2\) y \(E'=1-4A\), por lo que
+\[
+\boxed{v_{\rm UV,out}(\pi/2;t)=1-8A(t)}.
+\]
+Los valores exactos son \(31/16,7/4,23/16\) respectivamente en interior, horizonte y exterior; todos son positivos y menores que el soporte derecho microscópico \(5\).
+
+Además, la fase \(\Omega_+(\pi/2;t)=\pi/2\) es independiente de \(t\). Por continuidad y compacidad existe un \(\omega_*<\pi/2\) suficientemente próximo y una rama \(k_+(t)<\pi/2\), no degenerada, con \(\Omega_+(k_+(t);t)=\omega_*\) y \(\partial_k\Omega_+>0\) en todo el perfil congelado. **Este es un resultado sobre el símbolo local; no demuestra transmisión estacionaria.**
+
+Precaución: el punto exacto \(k=\pi/2\) es una degeneración adicional de Floquet causada por \(W^2\). Antes de interpretar su vecindad como una corrección UV del *mismo* campo infrarrojo hay que auditar la posible especie adicional/doblamiento.
+
+## 6. Matriz de transferencia espacial exacta \(12\times12\)
+
+Para \(z=e^{i\omega}\) buscamos \(U\psi=z\psi\). En el orden de aplicación de las monedas, definimos
+\[
+(\beta_1,\ldots,\beta_6)=(-2\theta,\theta,\theta,-2\theta,\theta,\theta),
+\]
+\[
+q_1=\psi,\qquad q_{j+1}=SC(\beta_j)q_j\quad (1\le j\le6).
+\]
+Así \(q_7=W^2\psi\) y la ecuación estacionaria es exactamente
+\[
+q_7(x+1)=zq_1(x).
+\]
+
+Escribimos \(q_j(x)=(a_j(x),b_j(x))^T\) y elegimos
+\[
+\boxed{
+Y_x=(a_1(x),\ldots,a_6(x),b_1(x-1),\ldots,b_6(x-1))^T.
+}
+\]
+Poniendo \(c_j(x)=\cos\beta_j(x)\), \(s_j(x)=\sin\beta_j(x)\), para \(1\le j\le5\) se obtienen las diez filas
+\[
+a_{j+1}(x+1)=\frac{a_j(x)-s_j(x)b_{j+1}(x-1)}{c_j(x)},
+\]
+\[
+b_j(x)=\frac{b_{j+1}(x-1)-s_j(x)a_j(x)}{c_j(x)}.
+\]
+Las dos filas de cierre son
+\[
+b_6(x)=\frac{c_6(x)a_6(x)-za_1(x)}{s_6(x)},
+\]
+\[
+a_1(x+1)=\frac{a_6(x+1)/z-s_6(x+1)b_1(x-1)}{c_6(x+1)}.
+\]
+
+Por tanto \(Y_{x+1}=M_x(z)Y_x\), donde **todas** las entradas de \(M_x\) quedan dadas por las doce filas anteriores. Para ofrecer además una forma matricial compacta, sean \(E_{ij}\) las unidades matriciales \(6\times6\), y abreviemos \(c_j=c_j(x)\), \(s_j=s_j(x)\), \(c_+=c_6(x+1)\), \(s_+=s_6(x+1)\). Entonces
+\[
+\boxed{M_x(z)=\begin{pmatrix}P_x&Q_x\\R_x&H_x\end{pmatrix}},
+\]
+con bloques
+\[
+P_x=\sum_{j=1}^{5}\frac{E_{j+1,j}}{c_j}+\frac{E_{1,5}}{zc_+c_5},
+\]
+\[
+Q_x=-\sum_{j=1}^{5}\frac{s_j}{c_j}E_{j+1,j+1}
+-\frac{s_+}{c_+}E_{1,1}-\frac{s_5}{zc_+c_5}E_{1,6},
+\]
+\[
+R_x=-\sum_{j=1}^{5}\frac{s_j}{c_j}E_{j,j}
+-\frac{z}{s_6}E_{6,1}+\frac{c_6}{s_6}E_{6,6},
+\]
+\[
+H_x=\sum_{j=1}^{5}\frac{E_{j,j+1}}{c_j}.
+\]
+No se ha sustituido el perfil espacial por coeficientes congelados en esta matriz: aparecen exactamente los valores de moneda en \(x\) y \(x+1\).
+
+En \(5/16\le t\le7/16\), \(\sin\theta\), \(\cos\theta\) y \(\cos2\theta=2t-1\) son no nulos, así que todas las divisiones son legítimas.
+
+La eliminación por bloques da
+\[
+\boxed{
+\det M_x(z)=\frac{\cot\theta_x}{\cot\theta_{x+1}}.
+}
+\]
+En el medio homogéneo \(\det M=1\); en un intervalo el determinante del producto telescopa.
+
+### Comprobación homogénea
+
+Sea \(\lambda=e^{-ik}\), el multiplicador del vector espacial \(Y_{x+1}=\lambda Y_x\), y
+\[
+f_t(\lambda)=\frac A2(\lambda^3+\lambda^{-3})
++\frac{1-A}{2}(\lambda+\lambda^{-1}).
+\]
+La ecuación característica es
+\[
+\boxed{
+z^2\lambda^5-z\lambda^6[4f_t(\lambda)^2-2]+\lambda^7=0.
+}
+\]
+Es un polinomio de grado doce cuando \(A\ne0\), y coincide con la ecuación de Bloch de \(U(k)=e^{-ik}W(k)^2\). En particular, la matriz no debe confundirse con la fórmula obtenida reemplazando ingenuamente \(t\) por \(t(x)\) en el polinomio homogéneo: esa operación omitiría los desplazamientos entre monedas de sitios distintos.
+
+## 7. Transmisión: obligación abierta
+
+Para \(z=e^{i\omega_*}\), la matriz de transferencia de un tramo es
+\[
+\mathcal M_{m:n}(z)=M_n(z)M_{n-1}(z)\cdots M_m(z).
+\]
+Los dos límites \(x\to\pm\infty\) son matrices homogéneas diferentes. El problema requiere los subespacios propagantes y evanescentes de ambas matrices, una onda incidente desde el interior, ninguna incidente desde el exterior y normalización de flujo.
+
+Sea \(\mathcal T_L(\omega_*)\) la probabilidad física de transmisión resultante. Permanece abierto decidir
+\[
+\boxed{\mathcal T_L(\omega_*)>0.}
+\]
+La afirmación más fuerte \(\lim_{L\to\infty}\mathcal T_L(\omega_*)=1\) es solo una **conjetura**: la existencia de una raíz de Bloch saliente en cada medio congelado no controla automáticamente las amplitudes de conversión entre canales.
+
+## 8. Evidencias y controles existentes
+
+- Derivación algebraica directa de las etapas y cierre estacionario, escrita arriba. No auditada por otra familia.
+- Comprobaciones aritméticas propias de la matriz dispersiva homogénea y su determinante en los tres valores racionales del perfil: concuerdan a precisión flotante; no son certificados.
+- Comprobación comunicada por otro modelo: las 144 entradas concuerdan con la regla definida, 54 relaciones de etapa con residuo máximo comunicado \(3\cdot10^{-11}\), determinante y autovalores compatibles con el polinomio hasta los residuos comunicados \(10^{-13}\)–\(10^{-9}\). Es una revisión numérica de convenciones deducidas, **no revisión formal ni certificación intervalar**, y no se atribuye independencia no acreditada.
+- Lectura de convenciones en el repositorio: la línea Thirring usa \(R\) hacia la derecha y \(L\) hacia la izquierda y ya reserva \(T_\pm\) para amplitudes. Se adopta aquí el nombre \(L_-\) para el desplazamiento, sin cambiar el operador. Diferentes líneas documentan distintas elecciones de signo Fourier; las definiciones de §2 son la fuente de verdad para esta nueva construcción.
+- Ninguna simulación temporal o cálculo estacionario del coeficiente \(\mathcal T_L\) se presenta como prueba.
+
+Antecedentes generales, sin pretensión de novedad: Di Molfetta, Brachet y Debbasch, *Phys. Rev. A* 88, 042301 (2013), DOI 10.1103/PhysRevA.88.042301; *Bounds on the dynamics of periodic quantum walks and emergence of the gapless and gapped Dirac equation*, *Phys. Rev. A* 97, 012116 (2018), DOI 10.1103/PhysRevA.97.012116; R. Tiedra de Aldecoa, *J. Funct. Anal.* 2020, DOI 10.1016/j.jfa.2020.108704 (teoría de dispersión unitaria, aplicación directa a esta regla aún no verificada); Bisio, Mosco y Perinotti, arXiv:1912.09768 (dispersión en tiempo discreto).
+
+## 9. Estado y próximo punto de control
+
+**CLOSED AS AUTHOR DERIVATION:** construcción unitaria local; símbolos congelados; desigualdad cinemática IR atrapado / alto número de onda saliente; rama local saliente a cuasienergía constante; matriz espacial exacta y chequeos algebraicos propios.
+
+**OPEN:** revisión independiente de la matriz y de todas las convenciones; existencia/identificación de la matriz de dispersión para el perfil tanh; \(\mathcal T_L(\omega_*)>0\); cota adiabática; interpretación de especies Floquet; comparación de originalidad; obtención de un perfil dinámico bajo una regla homogénea; computación universal e interacciones.
+
+**Siguiente compuerta:** revisión ciega de la equivalencia \(Y_{x+1}=M_x(z)Y_x\iff U\psi=z\psi\), su determinante y la dispersión homogénea, sin reclamar signo de transmisión. Ningún resultado queda promocionado por el solo hecho de estar documentado aquí.
+
+=== DOCUMENT 4: 2026-11-26--dispersive-horizon-channels.md ===
+
+# Dispersive-horizon asymptotic channels: execution of C1–C5
+
+Date: 2026-11-26. Branch: `research/dispersive-horizon-channels`.
+
+| Item | Reference |
+| --- | --- |
+| Charter | `theory/DISPERSIVE_HORIZON_CHANNELS_GATE.md`, frozen at `7a63529` |
+| Verifier | `scripts/verify_dispersive_horizon_channels.py`, committed at `a5b9be3` before the recorded execution; SHA256 `08a387355884018d09a35b521e341f6219a235cf462167ea3f16c055e76772dc` |
+| Recorded run | `reports/2026-11-26--dispersive-horizon-channels-run.txt`: 53/53 channel checks, after the 61/61 reviewed transfer-matrix checks; exit 0; Python 3.12.3, SymPy 1.14.0 |
+| Review | `reports/2026-11-26--dispersive-horizon-channels-astra-review.md`: `gpt-6.2-astra` REPAIR_REQUIRED (missing charter deliverables; no claim refuted) |
+| [A1] Amendment 1 verifier | `scripts/verify_dispersive_horizon_channels_amendment1.py`, committed at `ea3067a` before its recorded run; SHA256 `37aacbb5a3680fa3de3c74660b2fccfcd507e7b04c7f91b1b2b105c3416ebdd6` |
+| [A1] Recorded run | `reports/2026-11-26--dispersive-horizon-channels-amendment1-run.txt`: 63/63, after 61/61 and 53/53; exit 0; first and only run |
+| [A1] Review | `reports/2026-11-26--dispersive-horizon-channels-amendment1-astra-review.md`: `gpt-6.2-astra` PASS; editorial corrections applied |
+
+**Author verdict: `CHANNELS_CLASSIFIED` (PRELIMINARY; not promoted).**
+TRANSMISSION = OPEN. NOVELTY = OPEN.
+
+**[A1] Amendment 1 (2026-11-26).** The Astra review found that the report did
+not deliver everything the charter requires:
+- the C2 count between thresholds;
+- the per-root outputs of C3–C5;
+- assertions of the published values and of the imported hashes.
+
+As first delivered, the state was therefore `OPEN_AFTER_CHANNEL_ANALYSIS`.
+Amendment 1 supplies these items, marked [A1] below, with a new verifier. The
+verifier was committed before its only recorded run, and the earlier
+verifiers' bytes are unchanged. After Amendment 1 the author candidate is
+again `CHANNELS_CLASSIFIED`. Astra (`gpt-6.2-astra`) reviewed Amendment 1:
+PASS, with editorial corrections that are applied.
+
+## Authorization and process
+
+- **Authorization:** user «autorizo las dos cosas» (2026-11-26), meaning push
+  the research branch and execute C1–C5.
+- **Order of work:**
+  1. a numerical inspection of the band landscape, used for orientation only,
+     with nothing retained;
+  2. one development run of the verifier, which passed;
+  3. the verifier commit `a5b9be3`;
+  4. the recorded execution.
+- **Deviation:** the charter asks for the verifier to be committed before
+  execution. The development run preceded the commit and is disclosed here.
+  No run failed.
+
+**Conventions,** as in the charter:
+
+- U = L₋W² with W = S C(θ) S C(θ) S C(−2θ);
+- z = e^{iω}, λ = e^{−ik}, v = ∂ₖΩ;
+- interior t = 5/16 as x → −∞, exterior t = 7/16 as x → +∞;
+- A = t(2t − 1), f = A cos 3k + (1 − A) cos k = g(cos k), with
+  g(C) = 4AC³ + (1 − 4A)C.
+
+## C1. Flux form: ESTABLISHED (author; verifier C1)
+
+The probability crossing the cut between x and x+1 during one period, summed
+over the six conditional shifts and L₋, is conserved for every solution of
+Uψ = zψ with |z| = 1. The reason is that each site's population returns to
+itself (|zψ|² = |ψ|²) and the coins conserve probability locally.
+
+In transfer variables the cut flux is Y_x^H G_x Y_x with
+
+G_x = M_x^H D M_x − E₇₇,  D = diag(0,1,1,1,1,1,−1,−1,−1,−1,−1,−1).
+
+The verifier checks:
+
+- **Identity.** M_x^H G_{x+1} M_x = G_x for general independent angles at
+  x, x+1, x+2 and |z| = 1, decided exactly modulo c² + s² = 1.
+- **Hermitian.** G_x is Hermitian.
+- **Second route.** On two exact solutions with site-dependent rational
+  coins, the operational flux read off the word of U is constant in x and
+  equals Y^H G Y. The check covers all four sesquilinear pairings and every
+  interior site.
+- **Determinant.** In a homogeneous medium, det G = −cot²θ (−5/11 and −7/9
+  in the two media), so the form is nondegenerate.
+
+Consistency with det M_x = cot θ_x / cot θ_{x+1}: det G_x = |det M_x|² det
+G_{x+1} reproduces −cot²θ_x by telescoping.
+
+**[A1] det G_x = −cot²β₆(x) for a varying profile.**
+- **Proof** (Astra's written argument, checked by hand). The unitarity of the
+  first five coins rewrites the cut flux as
+  Σ_{j≤5}|a_j(x)|² − Σ_{j≤6}|b_j(x−1)|² − |(c₆a₆ − za₁)/s₆|².
+  Changing a₆ for the last modulus argument has a determinant of modulus
+  |cot β₆(x)|. The resulting diagonal form has signature (5, 7).
+- **Check.** Verifier G confirms it exactly on the rational site-dependent
+  profile of C1 at six sites.
+
+## C2. Root structure: ESTABLISHED (verifier C2), winding remark proved
+
+- **Symmetry.** λ¹² P(1/λ, 1/z) = z⁻² P(λ, z). For |z| = 1 the twelve roots
+  are therefore closed under λ ↦ 1/λ̄, and roots off the circle come in
+  pairs, inside and outside.
+- **Reduction to one real function.** P = zλ⁶Φ, and on the circle
+  Φ = −2h(k) with h = 2f² − 1 − cos(ω + k). Hence the roots on the circle,
+  with their multiplicities, are the real zeros of h.
+- **Winding.** Ω₊ + Ω₋ = −2k, because det U(k) = e^{−2ik}. At every regular
+  ω, the signed count of propagating roots, Σ sign(v), equals the degree of
+  k ↦ det U(k), which is −2. So #right − #left = −2 in every medium and at
+  every regular ω. This was the author remark of the charter; it is now a
+  written argument, checked against the counts in C4.
+
+**[A1] Count between thresholds.** The charter asks for the count of roots on
+the circle as a function of ω between thresholds.
+- **Cuts.** The circle is cut by the four interior critical values
+  {z_c*, z̄_c*, −z_c*, −z̄_c*} (the set is closed under conjugation and
+  negation; verifier Z) and by the collision points ±1, ±i. That gives eight
+  arcs.
+- **Sampling.** Verifier K counts at one exact rational point in each arc, in
+  both media, and checks that each point is regular. The points are
+  (2499 + 100i)/2501, of argument 2 atan(1/50) < arg z_c*, and z₀, together
+  with their images under conjugation and negation.
+
+With δ = arg z_c* and d_π(ω) = dist(ω, πℤ), at regular levels only (the rows exclude the
+collision points ±1, ±i and the critical values) [A1, editorial after review]:
+
+| Medium and arc | Propagating | Right (v > 0) | Left (v < 0) |
+| --- | ---: | ---: | ---: |
+| interior, 0 < d_π(ω) < δ | 6 | 2 | 4 |
+| interior, d_π(ω) > δ | 4 | 1 | 3 |
+| exterior, every regular arc | 4 | 1 | 3 |
+
+This confirms Astra's table.
+- **Within each arc** the count is constant: this is the written argument of
+  C4, applied per arc.
+- **Across a collision point** the count is unchanged. The two crossing
+  branches have nonzero slopes −1 ± 2(4t − 1) at z = ±1 and −1 ± 2(1 − 4A)
+  at z = ±i (verifier K). The equal counts on both sides of each collision
+  point confirm this.
+- **Across the interior critical values** two propagating roots appear or
+  disappear, one moving each way. This is the fold at the band maximum δ.
+
+The window rule of the charter selects the arc (δ, π/2). Below δ the interior
+has two right-movers, so the uniqueness of the incident channel holds on I
+and not near ω ≡ 0 (mod π).
+
+## C3. Thresholds and window: ESTABLISHED (verifier C3, written step noted)
+
+**Where two propagating roots can collide.** A double root on the circle
+needs h = ∂ₖh = 0.
+
+- If ∂_ω h = sin(ω + k) ≠ 0, then v = 0, and eliminating ω gives
+  f²(4f′² − (1 − f²)) = 0 (an identity checked by the verifier).
+- If sin(ω + k) = 0, then f ∈ {0, ±1}, the collision points.
+- On the profile A < 0, so g(C) = C(1 − 4A(1 − C²)) vanishes only at
+  C = 0, and g′ ≥ (4t − 1)² > 0 makes f = ±1 occur only at k = 0, π.
+- The collision points are therefore z ∈ {1, i, −1, −i}. They are band
+  crossings and nodes, not critical values.
+
+**Critical values.** These are the k with 4f′² = 1 − f² and f ≠ 0. In
+u = cos²k the threshold polynomial is (u − 1) × a quadratic. Its root u = 1
+corresponds to the nodes and is not critical, since v ≠ 0 there for
+t ≠ 3/8.
+
+- **Interior.** The quadratic is proportional to 2625u² − 5245u + 2604. It
+  has exactly one root in (0, 1) (Sturm count),
+  u* = (5245 − √168025)/5250.
+  - This gives four critical points (cos k = ±√u*, sin k = ±√(1 − u*)).
+  - Their critical values are
+    z_c = e^{−ik}(2f² − 1 − 4iff′), with f′ = −sin k · g′(cos k).
+- **Exterior.** The quadratic has no root in [0, 1], so there are no
+  critical values at t = 7/16. Its only root on [0, 1] is u = 1, the nodes.
+
+**Window.** Rational interval arithmetic (200-bit integer square roots, no
+floating point) shows the following.
+
+- Exactly one interior critical value lies in the open first quadrant. It is
+  z_c*, with cos k = +√u* and sin k = −√(1 − u*).
+- The other three have Im < 0 or Re < 0.
+- Re z_c* is the algebraic number with minimal polynomial
+  316240512000000000X⁴ − 664624285099139500X² + 348107462168643891,
+  certified inside one isolating interval.
+- Re z_c* > 3/5 = Re z₀.
+
+Hence I = (arg z_c*, π/2) is nonempty and contains z₀ = (3+4i)/5. It also
+excludes all four collision points. For orientation only (a numerical value,
+not a certified quantity): arg z_c* ≈ 0.0894 and arg z₀ ≈ 0.9273.
+
+**[A1] Certified enclosures** (verifier Z; printed outward-rounded):
+
+z_c* ∈ [0.996006471094483079484232973570, 0.996006471094483079484232973571]
++ i [0.089281070434413149785007027183, 0.089281070434413149785007027184].
+
+The other three critical values are z̄_c* and −z_c*, −z̄_c*, each with the
+corresponding enclosure. The four enclosures are disjoint.
+
+Verifier V checks the following:
+- z_c* lies in the coarse box (9/10, 1) × (1/20, 1/8), given by Astra by hand;
+- the primitive minimal polynomial computed equals the quartic printed
+  above;
+- the exterior quotient is proportional to 343u² − 1211u + 1012.
+
+The charter glosses C_t as "the quasienergies at which two roots on the
+unit circle collide". That gloss would also include the collision points.
+Since none of them lies in (arg z_c*, π/2), the two readings give the same I.
+
+## C4. Classification on I: ESTABLISHED at z₀; constancy on I by written argument
+
+At z₀, in each medium, the verifier certifies:
+
+- P(·, z₀) has degree 12, P(0) ≠ 0, and is squarefree. So the twelve roots
+  are distinct and M_hom(z₀) is diagonalizable.
+- With τ = tan(k/2), H(τ) = (1 + τ²)⁶ h has degree 12, so there is no root
+  at k = π. It is squarefree, and gcd(H, N) = 1, where N is the
+  group-velocity numerator. So there is no zero velocity and no collision at
+  z₀.
+- The real roots of H are counted by Sturm. The sign of
+  v = −(4ff′ + sin(ω + k))/sin(ω + k) at each root is decided exactly, by
+  isolating it away from the roots of N.
+
+| Medium | Propagating | Right-moving (v > 0) | Left-moving (v < 0) | Evanescent, \|λ\| < 1 (decays as x → +∞) | Evanescent, \|λ\| > 1 (decays as x → −∞) |
+| --- | --- | --- | --- | --- | --- |
+| interior t = 5/16 | 4 | **1** | 3 | 4 | 4 |
+| exterior t = 7/16 | 4 | **1** | 3 | 4 | 4 |
+
+Numerically, for orientation only: the interior right-mover is at k ≈ 1.231
+with v ≈ 1.81, the exterior one at k ≈ 1.107 with v ≈ 1.29. These are the
+high-wavenumber Ω₊ branches of report §5.
+
+**[A1] Every root at z₀** (verifier E). Each medium has 24 isolating
+rational boxes, of width below 10⁻²⁵, for the roots of
+P(·, z₀)P(·, z̄₀) ∈ ℚ[λ]. Each box is assigned to exactly one factor by
+exact interval evaluation, and 12 belong to P(·, z₀).
+- 4 lie inside the unit disk and 4 outside. For each inside box, the
+  enclosure of its image under 1/λ̄ meets exactly one outside box. By the
+  C2 symmetry, that box contains the partner root.
+- 4 lie on the circle and are matched one-to-one with the Sturm roots.
+- The signs of v in increasing k are −, −, +, − in both media, as Astra
+  derived by hand.
+- The mode Y ∝ λ^x decays as x → +∞ when |λ| < 1.
+
+Values rounded to 3 decimals; the 12-digit enclosures are in the run log. The k values, k = 2 atan τ, are for orientation only:
+
+| Medium | \|λ\| < 1 (decays as x → +∞) | \|λ\| > 1 (decays as x → −∞) | \|λ\| = 1 (propagating, increasing k; v sign) |
+| --- | --- | --- | --- |
+| interior | −0.344+0.065i, −0.275−0.027i, 0.257−0.011i, 0.475+0.124i | −3.600−0.359i, −2.805+0.533i, 1.970+0.513i, 3.881−0.160i | k ≈ −2.233 (−), −0.482 (−), 1.231 (+), 1.735 (−) |
+| exterior | −0.239+0.047i, −0.198−0.021i, 0.187−0.008i, 0.306+0.068i | −4.985−0.539i, −4.029+0.793i, 3.114+0.695i, 5.334−0.241i | k ≈ −2.326 (−), −0.363 (−), 1.107 (+), 1.758 (−) |
+
+**Constancy on I** (written argument). On I there is no critical value (C3)
+and no collision point, so h has only simple real zeros. By the implicit
+function theorem these zeros move continuously, with v continuous and
+nonzero. By the 1/λ̄ symmetry a root can leave the circle only through a
+double root on the circle, which is excluded. So the counts and signs at z₀
+hold on all of I.
+
+**Full-line channel count.**
+
+- Incoming: interior right-movers (1) plus exterior left-movers (3), a total
+  of 4.
+- Outgoing: exterior right-movers (1) plus interior left-movers (3), a total
+  of 4.
+
+The counts are equal, as flux conservation requires.
+
+## C5. Normalization: ESTABLISHED (verifier C5, with the written steps marked)
+
+**Each propagating root.** Take the Bloch eigenvector: a kernel vector v of
+U(k) − z₀, with stages q_{j+1} = S(k)C(β_j)q_j and Y = (a_j, b_j/λ). Exact
+rational interval arithmetic on a 10⁻⁴⁵-wide isolating interval of the root
+shows:
+
+- F = Y^H G Y ≠ 0, and its sign is that of the group velocity, at all 8
+  propagating roots;
+- Im F is enclosed around 0;
+- F/(v‖q₁‖²) is enclosed around 1 with width below 10⁻²⁰.
+
+So N = Y/√|F| satisfies N^H G N = sign(v) = ±1. The enclosure of F is the
+certified normalization factor.
+
+**[A1] Per-mode normalization** (verifier N).
+- **Inputs.** For each propagating root the run log records the τ interval
+  (refined internally to tolerance 10⁻⁴⁵, printed outward-rounded to 20
+  decimals), the sign of v, and the kernel row of U(k) − z₀ used. In
+  all eight modes it is row 1, (U₁₂, z₀ − U₁₁).
+- **Outputs.** It records enclosures of F, of 1/√|F|, and of the twelve
+  components of N.
+- **Checks.** The real part of N^H G N encloses sign(v), with width
+  < 10⁻¹⁰, and its imaginary part encloses 0. F coincides with the C5
+  computation re-run in the same import.
+
+Values rounded to 6 significant digits:
+
+| Medium | mode (increasing k) | sign v | F = Y^H G Y | 1/√\|F\| |
+| --- | --- | --- | --- | --- |
+| interior | 1 | − | −8.03313 | 0.352823 |
+| interior | 2 | − | −0.952931 | 1.02440 |
+| interior | 3 | + | 1.63931 | 0.781032 |
+| interior | 4 | − | −2.27711 | 0.662686 |
+| exterior | 1 | − | −6.08619 | 0.405347 |
+| exterior | 2 | − | −1.38571 | 0.849500 |
+| exterior | 3 | + | 1.88320 | 0.728706 |
+| exterior | 4 | − | −1.47908 | 0.822252 |
+
+F depends on the choice of kernel vector; the normalized N does so only up to
+a phase.
+
+**Exact identity F = (∂ₖΩ)‖q₁‖²** (written argument with a certified
+ingredient).
+
+- For a Bloch vector, Y^H G Y equals Σ_j (|(C q_j)↑|² − |(C q_j)↓|²) −
+  ‖q₁‖². This is the stage form of G, obtained by direct expansion.
+- The verifier certifies −iU^H ∂ₖU = Σ_j R_j^H σ_z R_j − I, with R_j the
+  partial products.
+- Hellmann–Feynman gives ∂ₖΩ‖v‖² = v^H(−iU^H ∂ₖU)v. Hence F = (∂ₖΩ)‖q₁‖²
+  exactly.
+
+The interval ratio is a consistency check of this identity at the 8 roots,
+not its proof.
+
+**Evanescent modes** (written argument). From C1, Y_μ^H G Y_ν =
+μ̄ν Y_μ^H G Y_ν, so Y_μ^H G Y_ν = 0 unless μ̄ν = 1.
+
+- The twelve eigenvectors form a basis, because the eigenvalues are
+  distinct.
+- G is nondegenerate.
+- So each evanescent mode pairs nontrivially only with its mirror 1/μ̄.
+  Evanescent modes carry no flux individually; flux appears only in
+  cross-terms between mirror pairs.
+
+## Verdict
+
+**`CHANNELS_CLASSIFIED`** (author PRELIMINARY):
+
+- C1–C5 succeed;
+- I = (arg z_c*, π/2) is nonempty;
+- on I the interior has exactly one right-moving propagating channel, so
+  `INCIDENT_CHANNEL_NOT_UNIQUE` does not apply;
+- the exterior has one right-moving channel.
+
+Neither stop rule fires.
+
+The full-line scattering problem on I has 4 incoming and 4 outgoing
+channels. The candidate incident channel, the interior right-mover, is
+unique. The candidate transmitted channel, the exterior right-mover, is
+unique. Three left-moving channels in each medium are also open.
+
+## Not claimed
+
+- 𝒯_L > 0, or any statement about the coupling between channels across the
+  profile.
+- Existence or uniqueness of the scattering matrix for the tanh profile, or
+  Jost-type asymptotics.
+- [A1] Outside I, only the C2 counts per arc and the threshold enclosures are
+  claimed. Not claimed there: the classification, normalization or
+  incident-channel uniqueness, or the Jordan structure at the thresholds z_c
+  and at the collision points.
+- Any statement about the intermediate frozen media 5/16 < t < 7/16. They
+  include the horizon t = 3/8, where (±1, ±1) are quadruple roots (audit
+  A1/A2).
+- A physical horizon or Hawking statement.
+- Novelty.
+
+The user's question (does the rule connect interior and exterior modes
+dynamically, with conserved flux) is now posed on a defined 4 × 4 channel
+space with a certified flux form. Answering it is the task of a separate
+transmission charter.
+
+## Next steps (each needs user authorization)
+
+1. Promotion of `CHANNELS_CLASSIFIED` (user decision).
+2. A transmission charter on I.
+
+=== DOCUMENT 5: 2026-11-26--dispersive-horizon-transfer-matrix-audit.md ===
+
+# Audit of the 12×12 spatial transfer matrix (dispersive-horizon walk)
+
+Date: 2026-11-26. Branch: `review/dispersive-horizon-transfer-audit`, from
+`main` at `8fd37a5`.
+Reviewed candidate: `reports/2026-11-26--dispersive-horizon-three-step-transfer.md`,
+written at `8e5b540` and unchanged at `8fd37a5`, SHA256
+`7e372669d0155b26c26b50e464c33a4c7d6612dcf2d5e791b01d57cda90d63b6`.
+Verifier: `scripts/verify_dispersive_horizon_transfer_matrix.py`, 61/61 exact
+checks, about 45 s, SHA256
+`98af2f6b90c51c170e1e92b6577cfe62a74fb734ee6e9191bbd5639bf3efbca2`.
+No gate charter exists for this line. This audit records a review of the
+author derivation and does not authorize anything.
+
+**Status: PASS in the algebraic scope below. TRANSMISSION = OPEN.
+NOVELTY = not assessed. Not promoted.**
+
+**Amendment 1 (2026-11-26), after the Astra review**
+(`2026-11-26--dispersive-horizon-transfer-matrix-astra-review.md`). Astra
+returned REPAIR_REQUIRED on three statements of this audit, not on the matrix.
+All three are repaired below and marked "[A1]":
+
+- the T3 site count, which is 21, not 22;
+- the general claim about roots at points of zero velocity;
+- "all θ", which now reads "all admissible θ".
+
+The new results are certified by
+`scripts/verify_dispersive_horizon_transfer_repairs.py` (8 checks, run after
+the 61 reviewed ones). The bytes of the reviewed verifier are unchanged.
+
+**Amendment 2 (2026-11-26), after the Grok review of Amendment 1**
+(`2026-11-26--dispersive-horizon-amendment1-grok-review.md`). Grok confirmed
+every figure in Amendment 1 and returned REPAIR_REQUIRED on three points:
+
+- the k³ expansion was attributed to R2/R3, which certify only multiplicities;
+- the twin degeneracy at (z, λ) = (−1, −1) was missing;
+- the semisimplicity at the profile endpoints and the ordinary band edge in
+  the interior were not stated.
+
+The repairs are marked "[A2]" below. They are certified by
+`scripts/verify_dispersive_horizon_transfer_amendment2.py` (39 checks, run
+after the 61 + 8 earlier ones). The earlier verifiers' bytes are unchanged.
+
+**Amendment 3 (2026-11-26), after the Astra review of Amendment 2**
+(`2026-11-26--dispersive-horizon-amendment2-astra-review.md`). Astra confirmed
+the Amendment 2 figures and returned REPAIR_REQUIRED on two statements:
+
+- "no root in [0, 1]" at t = 7/16 is true of the quotient, not of the
+  threshold polynomial, which always vanishes at u = 1;
+- the interior band edge was called "ordinary" while Ω″ ≠ 0 was left
+  [UNVERIFIED], and G4's reach was overstated.
+
+Astra also gave hand arguments closing both [UNVERIFIED] points.
+
+The repairs are marked "[A3]" below. They are certified by
+`scripts/verify_dispersive_horizon_transfer_amendment3.py` (10 checks, run
+after the 61 + 8 + 39 earlier ones) where stated, and otherwise marked as
+written steps. The earlier verifiers' bytes are unchanged. In particular, the
+amendment-2 docstring line "t = 7/16: no root in [0, 1]" refers to the
+quotient, which is what its check tests.
+
+## Reviewer and independence
+
+- **Reviewer:** Claude Opus 5.5 (`claude-opus-5-5`) in Claude Code. The user
+  asked for the audit with a pasted brief: derive the matrix from the
+  operator, check every block, the determinant, the homogeneous dispersion and
+  the extra checks, give one round and one verdict, and do not compute
+  transmission.
+- **Independence:** the author's model family is not recorded in the
+  candidate. If it was written with Claude, this is an author-side audit and
+  not independent verification (`CLAUDE.md`, "No autophagy"). Independence
+  still needs a cross-family review (`revision-ciega` / `sanedrin`) or a
+  person.
+- **Tools:** no `~/herramientas` or `sanedrin` tool was used.
+- **How the audit ran:** the derivation was first redone by hand. Exploratory
+  SymPy checks were run in a scratchpad and are superseded by the versioned
+  verifier, which is the only provenance for the results below.
+
+## Conventions (§1 of the brief): PASS
+
+In coordinates:
+
+- (Sψ)↑(x) = ψ↑(x−1)
+- (Sψ)↓(x) = ψ↓(x+1)
+- (L₋f)(x) = f(x+1)
+- C(β) = exp(−iβσ_y), verified (T1).
+
+**Coin order.** W = S C(θ) S C(θ) S C(−2θ) acts right to left, so the coin
+order of W² is (−2θ, θ, θ, −2θ, θ, θ). The verifier reads this off the word
+of W (T1).
+
+**Stationary equation.** With q₁ = ψ and q_{j+1} = S C(β_j) q_j, we have
+q₇ = W²ψ and (Uψ)(x) = q₇(x+1). So Uψ = zψ is equivalent to
+q₇(x+1) = z q₁(x).
+
+**Fourier symbol.** On ψ ∝ e^{−ikx}: S(k) = diag(e^{ik}, e^{−ik}) and
+L₋(k) = e^{−ik}. With Floquet eigenvalues e^{iΩ}, the stationary phase gives
+x = (∂ₖΩ) t, so the sign of v = ∂ₖΩ is correct.
+
+## Matrix and equivalence (§2): PASS
+
+**Stage relations.** With the coin at site x and then the shift:
+
+- (i) a_{j+1}(x+1) = c_j(x) a_j(x) − s_j(x) b_j(x)
+- (ii) b_{j+1}(x−1) = s_j(x) a_j(x) + c_j(x) b_j(x)
+
+Solving (ii) for b_j(x) and substituting into (i), using c² + s² = 1, gives
+the report's ten rows.
+
+**Closures.**
+
+- Up closure: a₇(x+1) = z a₁(x) with (i) at j = 6 gives the b₆(x) row.
+- Down closure: it cannot be imposed at x, because b₇(x−1) = z b₁(x−2) lies
+  outside Y_x. It is imposed at site x+1. There, (i) and (ii) for j = 6 give
+  z a₁(x+1) = (a₆(x+1) − s₊ b₇(x)) / c₊, with b₇(x) = z b₁(x−1). The result
+  is the report's a₁(x+1) row, with c₊ and s₊ evaluated at x+1.
+
+**Entries.** All 144 entries agree with the report's P, Q, R and H. Of these,
+25 are structurally nonzero: P 6, Q 7, R 7, H 5.
+
+The verifier checks this without the report's combined forms (T2):
+
+- It solves the raw 13-equation system: (i) and (ii) for j ≤ 5, the up
+  closure at x, and stage 6 at x+1, with b₆(x+1) as an auxiliary unknown.
+- The angles are free and independent: c_j, s_j at x, and c₆, s₆ at x+1.
+- The system's determinant is −c₁c₂c₃c₄c₅ · c₆(x+1) · s₆(x) · z.
+- Each difference from the report's entries is decided exactly by reducing
+  its numerator modulo c² + s² − 1.
+- Negative controls: a single sign flip, and the closure coefficients taken
+  at x instead of x+1, are both detected.
+
+**Second route (T3).**
+
+- Iterate the report's M with site-dependent rational coins and
+  z = (3+4i)/5.
+- Rebuild ψ, apply U from its definition, and check Uψ = zψ exactly at 21
+  interior sites (6..26) [A1; the original text said 22].
+- The intermediate stage vectors match the components of Y in 280
+  comparisons.
+
+**Equivalence, written argument.** Assume c_j(x) ≠ 0 for j ≤ 6, s₆(x) ≠ 0 and
+z ≠ 0 at every site.
+
+- **From the operator to the recurrence.** A solution ψ determines all q_j.
+  The 13-equation system has a unique solution, so Y_{x+1} = M_x Y_x.
+- **From the recurrence to the operator.**
+  - For j ≤ 5, each pair of rows is an invertible transformation of (i)/(ii).
+  - Define q₇ := S C(β₆) q₆. The b₆ row at x gives a₇(x+1) = z a₁(x).
+  - The b₆ row at x+1 combined with the a₁ row gives
+    b₇(x) = s₊ a₆(x+1) + c₊ (c₊ a₆(x+1) − z a₁(x+1)) / s₊ = z b₁(x−1).
+    The verifier checks the algebraic core of this step (T2, auxiliary
+    b₆(x+1)).
+- **Inverse map.** ψ is recovered as q₁(x) = (Y_x[1], Y_{x+1}[7]).
+
+So solutions of Uψ = zψ on ℤ, with no ℓ² condition, correspond one to one and
+linearly to orbits of M. The solution space has dimension 12, and there are no
+spurious solutions.
+
+Caveat for finite segments: the down closure at the last site uses one more
+step, which matters when imposing boundary data.
+
+## Determinant (§3): PASS
+
+**Proof.**
+
+- Stages 1–5 map disjoint pairs (a_j, b_{j+1}) → (a_{j+1}′, b_j′) with
+  matrix (1/c)[[1, −s], [−s, 1]]. Its determinant is (1 − s²)/c² = 1.
+- The two closures are triangular with respect to variables already
+  produced. Their diagonal factors are c₆/s₆ and −s₊/c₊.
+- The slot assignment is one 12-cycle, 1→2→…→6→12→11→…→7→1, with sign −1.
+
+Result: det M_x = cot β₆(x) / cot β₆(x+1), which equals
+cot θ_x / cot θ_{x+1} under the rule.
+
+**Verifier (T4):** the identity holds for general angles, with no z
+dependence.
+
+**Consequences.** The determinant is positive for θ ∈ (0, π/2), has no extra
+factors, holds for a variable profile, and equals 1 in a homogeneous medium.
+
+## Homogeneous dispersion (§4): PASS
+
+**Relation of dispersion (T5).** tr W/2 = A cos 3k + (1−A) cos k with
+A = t(2t − 1) and t = cos²θ, and det W = 1. Hence
+
+det(z − λW²) = z² − zλ(4f² − 2) + λ²,
+
+which times λ⁵ is the report's polynomial. Here λ = e^{−ik}, and f is
+symmetric under λ ↔ 1/λ.
+
+**Characteristic polynomial (T5).** charpoly(M_hom) · (−zA²) equals the
+report's polynomial for symbolic admissible θ (all denominators nonzero, z ≠ 0)
+[A1], with the same coefficients and therefore
+the same multiplicities. The polynomial has degree 12, with leading and
+constant coefficient both −zA², nonzero for A ≠ 0.
+
+**Bloch correspondence.** Through the bijection above, eigenvalues λ of M
+correspond to Bloch modes with complex k.
+
+**Floquet degeneracy (T6).**
+
+- W(π/2)² = −I for every θ, so U(π/2) = iI.
+- At t = 5/16, 3/8 and 7/16, with z = i and λ = −i:
+  - two explicit, independent Bloch vectors are eigenvectors of M;
+  - (λ + i)² divides the characteristic polynomial and (λ + i)³ does not.
+- The root is therefore double and semisimple.
+
+The nonzero tests use exact minimal polynomials, not simplification.
+
+**Points of zero group velocity [A1, A2].** The original text said that band
+edges (∂ₖΩ = 0) give double roots of the usual non-semisimple kind. That holds
+only at a nondegenerate quadratic extremum (Ω″ ≠ 0) of a simple band. On this
+profile the degenerate points are:
+
+- **Horizon, t = 3/8.** The outgoing infrared velocity vanishes.
+  - E = k/2 + (35/64)k³ + O(k⁵), so Ω₊ = (35/32)k³ + O(k⁵) (amendment-2
+    verifier G3). This confirms the coefficient Astra and Grok derived.
+  - (z, λ) = (1, 1) is a root of algebraic multiplicity 4 and geometric
+    multiplicity 2 (repairs verifier R2).
+  - So is its twin (z, λ) = (−1, −1), at k = π (G1) [A2].
+  - The Jordan partition at both (1, 1) and (−1, −1) is **3 + 1** [A3]. With
+    K = M − λI, the exact ranks over ℚ(√6, √10) give dim ker K^j = 2, 3, 4, 4
+    for j = 1..4 (amendment-3 verifier J1). This confirms Grok's and Astra's
+    arguments; it does not rest on them.
+- **Endpoints, t = 5/16 and t = 7/16.** At both (1, 1) and (−1, −1) the root
+  has algebraic multiplicity 2 and geometric multiplicity 2. It is semisimple
+  and is not a band edge (repairs verifier R3; G2) [A2].
+- **Interior band edge [A2, A3].** Write u = cos²k and C = cos k. On
+  (0, π/2), v₊ = 0 is equivalent to 4(1 − u)g′(C)² = 1 − g(C)². This
+  equivalence is a written step: −f′ = sin k · g′(C) > 0 and sin E > 0 there.
+  The threshold polynomial P_t(u) vanishes at u = 1 for every t (the nodes,
+  where this equivalence does not apply) and factors as (u − 1) × a quadratic
+  [A3].
+  - At t = 5/16, the quadratic is proportional to 2625w² + 5w − 16 with
+    w = u − 1. Its discriminant 168025 is nonzero, and it has exactly one root
+    u ∈ (0, 1): one zero-velocity point of the outgoing branch in (0, π/2)
+    (G4).
+  - At t = 3/8, the factor (u − 1)² divides P_t exactly, and (u − 1)³ does
+    not (J2) [A3]. This is the k³ contact, with no root in (0, 1).
+  - At t = 7/16, the **quotient** P_t/(u − 1) has no root in [0, 1], so there
+    is no zero-velocity point in 0 < k < π/2 [A3, wording repaired]. The
+    endpoint k = 0 is handled by the nonzero slopes 8t − 3 and 1 − 8t.
+  - **Curvature and Jordan structure at the interior edge [A3].** On the
+    outgoing branch, P_t(u(k)) = sin²E · v(v + 2) with v = 2E′ − 1 (identity
+    B1). At the zero k* of v, differentiating gives
+    P_t′(u*) u′(k*) = 2 sin²E(k*) Ω₊″(k*). The factors are:
+    - P_t′(u*) = −(3/1024)(1 − u*)√168025 < 0 (B2);
+    - u′(k*) = −sin 2k* < 0;
+    - sin E(k*) > 0 (B3).
+    
+    Hence Ω₊″(k*) > 0, a minimum. The two bands are distinct there
+    (0 < E < π/2, B3), so the transfer root at z* = e^{iΩ₊(k*)} has algebraic
+    multiplicity 2, geometric multiplicity 1 and one Jordan block of size 2.
+    The steps from the factors to the multiplicities (the order of the zero
+    in k, the coin kernel of dimension 1 and the Bloch correspondence) are
+    written arguments (Astra; checked by hand here), not machine-checked.
+  - So the interior medium has a nondegenerate band minimum of Ω₊ and the
+    exterior medium does not. A choice of ω* at its quasienergy must treat
+    it. (The channels gate window I excludes it.)
+
+The channel analysis must treat these degeneracies separately.
+
+## Additional checks (§5)
+
+**Support [−7, 5]: PASS (T7).** Six shifts of ±1 plus L₋ bound the support.
+For one site-dependent coin configuration, U δ_{x0,↑} has a nonzero ↑
+amplitude at x0+5, and U δ_{x0,↓} has a nonzero ↓ amplitude at x0−7. In
+general, the extreme amplitude is a product of coin cosines, which is nonzero
+on the profile.
+
+**Denominators: PASS (T8).** For t ∈ [5/16, 7/16]: cos θ = √t,
+sin θ = √(1−t), and cos 2θ = 2t − 1 ∈ [−3/8, −1/8].
+
+**Velocities: PASS (T8).**
+
+- 1 + 8A = (4t − 1)².
+- f = 1 − (1 + 8A) k²/2 + O(k⁴), which gives v_IR,out = 8t − 3 = −1/2, 0, 1/2.
+- f(π/2) = 0, and −f′(π/2) = 1 − 4A, which gives v_UV = 1 − 8A = 31/16, 7/4,
+  23/16.
+- The step E′ = −f′/sin E and the relation v = −1 + 2E′ are analytic and not
+  certified by the script.
+
+**Branch continuity: proved here, ingredients certified (T8).** This is a
+claim of the candidate's §5 that the brief left as interpretation.
+
+- Write f = g(cos k) with g(C) = 4AC³ + (1 − 4A)C, so g(0) = 0 and g(1) = 1.
+- A < 0 on the profile, so g′(C) = 12AC² + 1 − 4A ≥ g′(1) = (4t − 1)² > 0
+  on [0, 1].
+- Hence 0 ≤ f < 1 on (0, π/2], and E = arccos f is smooth there.
+
+So Ω₊ runs continuously from the infrared node to π/2.
+
+**Not proved here:** the compactness step that gives ω* and k₊(t). It is
+standard, but written only in the candidate.
+
+## Interpretation, separate from the algebra
+
+- Whether the branch near k = π/2 is the same field as the infrared mode, or
+  an extra Floquet species, remains open, as the candidate says.
+- At z = i the degeneracy occurs in every medium at once, because
+  Ω₊(π/2) = π/2 for every t. The candidate's ω* < π/2 avoids that point. A
+  choice of ω* close to π/2 must watch it.
+- "Outgoing" and "incoming" are kinematic labels on group velocities. They
+  do not establish physical channels.
+
+## Verdict
+
+| Section | Verdict |
+| --- | --- |
+| 1 Conventions | PASS |
+| 2 Matrix, 144 entries, equivalence, no spurious solutions | PASS |
+| 3 Determinant | PASS |
+| 4 Homogeneous dispersion, multiplicities, z = i degeneracy | PASS |
+| 5 Support, denominators, velocity values | PASS |
+| 5 ω*, k₊(t) compactness step | UNVERIFIED (author argument only) |
+| Global | **PASS** (algebraic scope) |
+
+**Can the published M_x(z) be used as a reliable mathematical starting point
+for the stationary transmission problem through the tanh profile?**
+
+Yes, under these conditions:
+
+- t_x ∈ (0, 1) and t_x ≠ 1/2 at every site, which the tanh profile
+  satisfies;
+- |z| = 1.
+
+**Validated:**
+
+- every entry of M_x;
+- the bijection with Uψ = zψ;
+- the determinant;
+- the homogeneous characteristic polynomial for all admissible θ, with z ≠ 0 [A1];
+- the multiplicities at (z, λ) = (±1, ±1) on the three profile values, and the
+  k³ coefficient at the horizon [A1, A2];
+- the location of the band edge of Ω₊ at t = 5/16 (a minimum, Ω₊″ > 0) and
+  its absence at t = 7/16 [A2, A3];
+- the Jordan partition 3 + 1 at (z, λ) = (±1, ±1) on the horizon [A3];
+- the structure at z = i on the profile values;
+- the support, the denominators and the velocity values.
+
+**Still open:**
+
+- classification of propagating and evanescent modes in both limits;
+- flux normalisation;
+- treatment of band-edge Jordan blocks;
+- 𝒯_L(ω*) > 0;
+- the Floquet-species interpretation;
+- cross-family independence of this review.
+
+Nothing in `state/CURRENT_STATE.md` or `README.md` changes with this report.
+Promotion is a separate decision for the user.

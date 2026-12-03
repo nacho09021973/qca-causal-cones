@@ -1,0 +1,1562 @@
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+# Independent mathematical review — transfer of a scalar contrast to an exact unitary walk
+
+You are reviewing a claimed proof. You have no tools. Use only the attached documents.
+Do not assume any claim is correct because it is stated; no prior verdict is given to you.
+
+## Question
+For the exact unitary walk U_L = L₋W² (Document 8, §§2, 4–5) with coin profile
+t_L(x) = 3/8 + tanh(x/L)/16, and the frozen protocol of Document 1, is it proved that
+  (A) liminf_{L→∞} p_ex(L, L^{1/3}, f_*) > 0 for the fixed witness f_* of Document 1, and
+  (B) p_ex(L, L^{1/2}, f) → 0 for EACH fixed admissible profile f (f independent of L),
+both with detector I_L = [√L, 2√L] (closed, integer sites, both spin components) and the
+single time m_L = ⌊(L/3) log L⌋?
+
+Document 2 is the proof under review. Documents 3–7 are inputs it relies on. Documents
+9–12 are a finite-size numerical experiment.
+
+Document list:
+1. Frozen contract of the intermediate readout.
+2. Proof under review.
+3. Scalar contract.
+4. Scalar execution report.
+5. One-step defect expansion of the exact walk.
+6. Contract of the one-step expansion.
+7. Sampling and detector-defect note.
+8. Definition of the exact walk (in Spanish).
+9. Contract of the finite-size experiment.
+10. Finite-size report.
+11. Finite-size data (CSV).
+12. Finite-size script (Python).
+
+## Obligations (address each, separately for A and B where relevant)
+1. Reconstruct the exact microscopic update from Document 8, including the sites at which
+   each coin angle is evaluated in the inhomogeneous walk, and check that Documents 2 and 5
+   use the same update.
+2. Derive from the walk, not from the documents, the infrared velocity v(t) and the cubic
+   coefficient γ(t) of the outgoing low-k branch, and hence κ (horizon gradient) and
+   γ_h = γ(3/8). The documents claim v(t) = 8t − 3, κ = 1/2 and γ_h = 35/32. Confirm or refute.
+3. Verify the first polarization correction u₋ α F'_j of Document 2 §2 (eigenvector ratio,
+   cancellation of the F'' and F''' defect terms).
+4. Verify the second correction u₋ H_j built from the mean-subtracted primitive with
+   M = L^{5/6} (Document 2 §3), including the bounds on a_s, H_s, its derivatives, its time
+   increments, and the leftover source −u₋ v₋ a_j ρ_M.
+5. Check the control of the initial mismatch between the corrected trajectory and the
+   frozen physical preparation.
+6. Check that the accumulated defect Σ_{j<m_L} ‖r_j‖ is o(1) at ℓ = L^{1/3} and,
+   separately, at ℓ = L^{1/2}. List every term with its one-step and summed bound.
+   Identify any term whose sum does not vanish.
+7. Check the passage from the norm estimate (discrete Duhamel + unitarity) to the
+   detector probability at m_L.
+8. Check that the scalar quantities to which p_ex is compared are the ones defined and
+   proved in Documents 3–4 (same window, same time, same normalization).
+
+Scope notes:
+- For B keep the quantifier "each fixed admissible profile". Do not replace it by a check
+  on f_* alone, and do not require uniformity over L-dependent profiles; the contract does
+  not claim it. Constants may depend on f.
+- An error o(1) suffices. You need not reproduce any rate.
+- The scalar results of Documents 3–4 may be used as inputs, but flag any place where the
+  transfer uses a scalar property those documents do not state, and any scalar step you
+  find incorrect.
+
+## Finite-size evidence
+Document 10 reports, for L ∈ {16, 24, 32, 40, 48, 64, 80, 96, 128}, a NEGATIVE contrast
+ΔP = P(ℓ = L^{1/3}) − P(ℓ = L^{1/2}) at all nine sizes, never reaching 0.05.
+State whether these data
+ (a) contradict any explicit inequality of the proof at those sizes,
+ (b) are compatible with an asymptotic convergence not yet visible, or
+ (c) reveal a mismatch between the implementation (Documents 11–12) and the frozen protocol
+     (rule, coin sites, preparation, polarization, window, time).
+A quantitative explanation of the transition size is not required to judge the
+asymptotic theorem.
+
+## Verdicts — give one for A and one for B
+- PASS: the dynamical transfer is proved.
+- REPAIR: a localized gap with a concrete repair you can state.
+- OPEN: an indispensable step is not proved and no local repair is evident.
+- FAIL: an error invalidates the proof as presented.
+An error in the proof is not a counterexample to the statement; say which one you found.
+
+## Output
+1. Reconstruction of the update and the derivation of v, κ, γ_h.
+2. One section per obligation 3–8, with explicit estimates and the location
+   (document, section, line or displayed formula) of each objection.
+3. Finite-size assessment (a)/(b)/(c).
+4. Verdict for A, verdict for B, and the single most important open obligation, if any.
+
+=== DOCUMENT 1: DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md ===
+
+# Transfer of localized emission to the exact intermediate readout
+
+**Frozen contract.** Status OPEN. NOVELTY = OPEN.
+Branch research/dispersive-horizon-channels.
+Base e3e1c3f496e2fedf3bc6b5378935e330323c35f5.
+The user authorized freezing and the first analytic attempt.
+
+## Known and question
+
+The [scalar contract](DISPERSIVE_HORIZON_LOCALIZED_EMISSION_GATE.md) at
+26d0445 and its [corrected report](../reports/2026-12-01--dispersive-horizon-localized-emission-scalar-amendment1.md)
+state the scalar contrast, including positivity for each fixed nonzero
+profile and the separate B′ half-line bound. The [local-defect contract](DISPERSIVE_HORIZON_DYNAMIC_DEFECT_GATE.md)
+at aba4388 supplies a [one-step expansion](../reports/2026-12-01--localized-emission-dynamic-defect.md).
+The question is whether the same intermediate reading distinguishes
+the two preparation scales in the exact walk.
+
+## Fixed protocol and verdict targets
+
+Use the full tanh profile \(t_L(x)=3/8+\tanh(x/L)/16\) and exact
+\(U_L=L_-W^2\) of the scalar contract. Alice chooses between vacuum and
+the normalized lattice sample \(\psi_{L,\ell,f}\) of
+\(f(x/\ell)u_+(t_L(x))\) with the same sitewise parallel-transport
+polarization. Keep \(f\in C_c^\infty((-2,-1))\) fixed, nonzero and
+independent of \(L\). A fixed modulation \(e^{-iq_0 x/\ell}\) may be
+absorbed in \(f\). The frozen Fourier-tail condition in \(\ell|k|\)
+and strict interior support apply to the preparation. The initial
+admission bound does not give a propagation bound on momentum tails.
+
+The two scales are \(\ell_1=L^{1/3}\) and \(\ell_2=L^{1/2}\).
+Use \(I_L=[R_L,2R_L]\), \(R_L=L^{1/2}\), and
+\[
+ m_L=\left\lfloor (L/\kappa)\log(R_L/\ell_1)\right\rfloor,
+ \qquad \kappa=1/2.
+\]
+\(P_L\) preserves both spin components at the integer sites in the
+closed interval. It acts once, at \(m_L\), for both preparations.
+Vacuum has zero click probability. The resulting contrast is
+\(p_{\rm ex}(L,\ell,f)=\|P_L U_L^{m_L}\psi_{L,\ell,f}\|^2\).
+Use \(p_{\rm sc}(L,\ell,f)=\int_{I_L}|F_{\ell,f}(x,m_L)|^2\,dx\)
+with the normalized scalar solution of the frozen contract.
+
+Fix \(f_*(z)\) proportional to \(\exp[-1/(1-16(z+3/2)^2)]\) on
+\(|z+3/2|<1/4\) and zero elsewhere, with unit \(L^2\) norm.
+The scalar positivity claim applies to this witness.
+The targets are A, \(\liminf_L p_{\rm ex}(L,\ell_1,f_*)>0\), and
+B, \(p_{\rm ex}(L,\ell_2,f)\to0\) for each fixed admissible \(f\),
+including the same \(f_*\). A sufficient transfer criterion is
+\(|p_{\rm ex}-p_{\rm sc}|=o(1)\) for these cases. Constants and thresholds
+may depend on \(f\).
+
+## First analytic attempt after authorization
+
+1. **Construct the trajectory.** Start with sampled \(F_j u_+\).
+   Derive any correction from the exact update and estimate its size.
+   Require \(o(1)\) mismatch with the physical preparation initially
+   and \(o(1)\) difference from the scalar readout at \(m_L\).
+   The physical preparation is fixed.
+   The [sampling proof](../reports/2026-12-01--localized-emission-sampling-and-detector-defect.md)
+   gives squared norm \(1+O_f(w_j^{-1})\) and raw readout errors
+   \(O_f(L^{-1/2})\) and \(O_f(L^{-2/3})\). Normalizing the raw initial
+   sample gives precisely \(\psi_{L,\ell,f}\). Using that initial
+   normalization as a constant factor at every step changes the
+   readout by \(O_f(\ell^{-1})\). A single factor ensuring final norm
+   at most one also gives initial mismatch and additional reading
+   error \(O_f(\ell^{-1})\) for the uncorrected lift. Account separately
+   for the effect of any correction.
+
+2. **Estimate the defect.** Use \(r_j=\Phi_{j+1}-U_L\Phi_j\), the exact coin
+   evaluation sites, and \(e^{+i\Omega_+}\). The uncorrected defect is
+   \[
+     r_{+,j}=\frac{B_c^2}{2D}F_j'''+\mathcal R_{+,j},\qquad
+     r_{-,j}=B_cF_j''+B_cF_j'''-\theta_L'F_j+\mathcal R_{-,j},
+   \]
+   where \(D=8t_L-2\), \(B_c=8t_L\sin(2\theta_L)\) and
+   \(\sum_{j<m_L}\|\mathcal R_{\pm,j}\|_{\ell^2}=o(1)\).
+   Use \(w_j=\ell e^{\kappa j/L}\). The quadratic and cubic terms
+   have one-step bounds \(O_f(w_j^{-2})\) and \(O_f(w_j^{-3})\),
+   with accumulated bounds \(O_f(L\ell^{-2})\) and
+   \(O_f(L\ell^{-3})\). The undifferentiated gradient has a
+   one-step bound \(O_f(L^{-1})\) and direct sum \(O_f(\log L)\).
+   Identify the dominant terms after the derived correction, accounting
+   for its own one-step defect and spatially shifted coins.
+
+3. **Bound the error at the detector.** It suffices to prove
+   \[
+     \left\|P_L\sum_{j<m_L} U_L^{m_L-1-j}r_j\right\|=o(1).
+   \]
+   The projected difference equals the propagated initial mismatch
+   minus this sum. A global bound \(\sum_j\|r_j\|=o(1)\) suffices.
+   If a global estimate does not decay, bound propagation to \(I_L\)
+   at \(m_L\), accounting for reconversion from the complementary
+   polarization. The sign of a local group velocity does not control
+   reconversion. Bound dynamical momentum tails wherever a channel
+   decomposition requires it.
+
+The [Lean module](../formal/QcaFormal/LocalizedEmission.lean) certifies
+two relevant inequalities. **exterior_mass_scale_half** assumes a
+contractive restriction annihilating the initial state, the a.e. Fourier
+multiplier and third-moment identities, \(L>0\), and
+\(|s|\le(35/48)/\sqrt L\). The full scalar decay is proved analytically
+in the scalar report. **detector_error_of_defect** assumes a linear
+isometry, an exact recursion, a contractive detector and final norms
+at most one. It bounds the mass error by twice the initial mismatch
+plus twice the sum of defect norms. The \(o(1)\) dynamical estimate
+for this walk or its projected defect remains to be proved.
+
+## Closure
+
+- **PASS** if A and B hold under the fixed protocol. A proof of the
+  sufficient transfer criterion qualifies. State the proved scope.
+- **SCALAR_TRANSFER_REJECTED** if a nonvanishing probability mismatch
+  is proved for a required case. Record separately whether the witness
+  fails A, whether any other witness remains possible, and whether B
+  holds. Failure of an approximate trajectory does not establish a
+  mismatch of the exact and scalar probabilities.
+- **OPEN_AFTER_INTERMEDIATE_READOUT_ANALYSIS** if the estimates do
+  not decide the contrast. Give the strongest bound, the explicit
+  surviving term, its accumulated scale and the missing projected
+  inequality. A nondecaying upper bound cannot support rejection.
+
+Abandon the proposed scalar transfer if a required probability
+comparison fails at order one. Use analytic estimates in the first
+attempt. A sweep in \(L\) does not decide the limiting verdict.
+
+The contract ends at \(I_L,m_L\). Half-line transfer and its
+superpolynomial rate, arrival at \([L,2L]\) and choosing \(n_L\)
+from the arrival-time distribution remain separate questions.
+(C3) is not a premise. NOVELTY = OPEN.
+
+=== DOCUMENT 2: 2026-12-01--localized-emission-intermediate-readout.md ===
+
+# Exact intermediate readout for localized horizon emission
+
+Preregistration: e2d903b87b24d68e8e9ed742b30fc2fad9626682.
+NOVELTY = OPEN.
+
+We use the full tanh walk, the physical preparation, and the common
+\((I_L,m_L)\) of the [frozen contract](../theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md).
+We prove a global summable defect for a corrected approximate trajectory.
+The corrections are proof devices; Alice starts in the frozen state.
+
+## 1. Data and norm conventions
+
+Write \(F_j=F(j,\cdot)\) for the normalized scalar solution and
+\(w_j=\ell e^{\kappa j/L}\).
+Let \(u_\pm(x)=C(\theta_L(x))e_\pm\), \(D=8t_L-2\),
+\(v=D-1\), \(v_-=-1-D\), \(B_c=8t_L\sin(2\theta_L)\), and
+\(\alpha=B_c/(2D)\). A constant phase of the frame can be chosen to
+match Alice's preparation. All these coefficients and the inverse of
+\(v_-\) are uniformly bounded. Each spatial derivative of order \(p\)
+of a profile coefficient is \(O(L^{-p})\).
+
+Below \(\|\cdot\|_{\rm lat}\) means
+the norm of sampled values, and \(\|\cdot\|_p\) denotes a continuum
+norm. We use the [sampling note](2026-12-01--localized-emission-sampling-and-detector-defect.md)
+also on translated lattices:
+\[
+ \|g\|_{\rm lat}^2\le\|g\|_2^2+2\|g\|_2\|g'\|_2 .
+\]
+This handles integral Taylor remainders with bounded shifts. From the
+scalar factorization, the rescaled envelopes form a bounded family
+in Schwartz space, uniformly in nonnegative scalar time at both
+scales. Thus the usual weighted derivative estimates hold, with
+weights measured in units of \(w_s=\ell e^{\kappa s/L}\) also at
+continuous time \(s\). In particular
+\[
+ \|\partial_x^q F(s)\|_2\le C_{q,f}w_s^{-q},\qquad
+ \|(1+|x|/w_s)^p\partial_x^q F(s)\|_1
+ \le C_{p,q,f} w_s^{1/2-q}.
+\]
+The bounds follow by changing coordinates and differentiating the
+cubic Fourier multiplier, whose effective time lies in a fixed
+compact interval. On \(0\le s\le m_L+1\),
+\(\ell\le w_s\le W\) with \(W=C L^{2/3}\).
+For \(q>0\), \(\sum_{j<m_L}w_j^{-q}=O(L\ell^{-q})\); for \(q>0\)
+also \(\sum_{j<m_L}w_j^{q}=O(L W^q)\).
+
+## 2. First correction, from the frozen symbol
+
+The [local defect](2026-12-01--localized-emission-dynamic-defect.md)
+of \(u_+F_j\) has, up to \(o(1)\) in summed lattice norm, components
+\[
+ r_{+,j}^{(0)}=(B_c^2/2D) F_j''',\qquad
+ r_{-,j}^{(0)}=B_c F_j''+B_c F_j'''-\theta_L' F_j .
+\]
+In the local frame \(U_{-+}(k)=B_c k^2-iB_c k^3+O(k^4)\) and
+\(\lambda_+(k)-U_{--}(k)=2iDk+2Dk^2+O(k^3)\).
+Hence the lower component of the eigenvector with upper component
+one is \(-i\alpha k+O(k^3)\); the quadratic term vanishes.
+With \(k=i\partial_x\) this gives the first correction \(u_-\alpha F_j'\).
+
+To check its effect directly, use the frozen coefficients on the
+corrected input and then restore the spatial variation. The leading
+variation errors on this input are bounded by \(C_fL^{-1}w_j^{-1}\):
+every shifted change in the smooth frame or coefficients is \(O(L^{-1})\),
+and the correction already has one envelope derivative. At frozen
+coefficients the minus-to-plus coefficient in front of \(\partial_x^2\)
+is \(B_c\). This follows from the real antisymmetric \(k^2\) entry of
+the frozen symbol in the one-step expansion. The minus-to-minus
+coefficients through quadratic order are \(1,-v_-,v_-^2/2\);
+the diagonal quadratic coefficient follows from the square of the
+first-order velocity matrix. Higher terms here have at least four
+envelope derivatives. Consequently the change in the defect from this
+correction is
+\[
+ \Delta r_{+,j}=-B_c\alpha F_j''',\qquad
+ \Delta r_{-,j}=\alpha(F_{j+1}'-F_j')+
+          v_-\alpha F_j''-(v_-^2/2)\alpha F_j'''
+\]
+up to a summed \(o(1)\). Substituting
+\(F_{j+1}'-F_j'=-v F_j''+(v^2/2)F_j'''+\text{summable remainder}\)
+is legitimate in the summed norm. Indeed the scalar generator
+\(-(\kappa x/L)\partial_x-\kappa/(2L)+\gamma_h\partial_x^3\)
+and a time integral give
+\(\|F_{j+1}'-F_j'\|_{\rm lat}\le C_f(L^{-1}w_j^{-1}+w_j^{-4})\).
+The two inserted terms are individually summable since
+\(|v(x)|\le C |x|/L\), yielding bounds \(C_f L^{-1}w_j^{-1}\)
+and \(C_f L^{-2}w_j^{-1}\). The statement also follows from
+the frozen comparison with the eigenvector ratio above.
+
+The two derivative coefficients in the minus correction are now
+\((v_--v)\alpha=-B_c\) and
+\((v^2-v_-^2)\alpha/2=-B_c\), and \(B_c\alpha=B_c^2/(2D)\).
+Thus the only remaining term with a potentially nonvanishing direct
+sum is \(-u_-\theta_L' F_j\). Orders discarded here sum to \(o(1)\):
+in particular \(w_j^{-4}\) sums to \(O_f(L\ell^{-4})\), and
+\(L^{-1}w_j^{-1}\) to \(O_f(\ell^{-1})\).
+
+## 3. Second correction, for the undifferentiated gradient
+
+Set \(M=L^{5/6}\). Fix a real smooth compactly supported bump \(\rho\)
+with integral one, \(\rho_M(x)=M^{-1}\rho(x/M)\), and define
+\[
+ h_s(x)=\frac{\theta_L'(x)}{v_-(x)}F(s,x),\qquad
+ a_s=\int h_s(x)\,dx,\qquad
+ H_s(x)=\int_{-\infty}^x(h_s(y)-a_s\rho_M(y))\,dy .
+\]
+The sign is fixed by the exact linear term \(-v_-\partial_x\) in
+the minus update: the correction \(u_- H_j\) contributes \(+v_- H_j'\)
+to its defect. Subtraction of the mean gives an \(L^2\) primitive,
+and the missed source is a broad, small-norm bump.
+
+Here are bounds for this construction, uniform through the readout.
+Let \(S_M(x)=\int_{-\infty}^x\rho_M\). The representation
+\(H_s(x)=\int h_s(y)(\mathbf1_{x\ge y}-S_M(x))\,dy\) and
+\(\|\mathbf1_{x\ge y}-S_M(x)\|_2\le C\sqrt{M+|y|}\)
+give, by Minkowski and the weighted envelope bound,
+\[
+ |a_s|\le C_f L^{-1}\sqrt{w_s},\qquad
+ \|H_s\|_2\le C_f L^{-1}\sqrt{M w_s}.
+\]
+We used \(W\le M\) for large \(L\). From \(H_s'=h_s-a_s\rho_M\),
+for \(1\le q\le3\),
+\[
+ \|H_s^{(q)}\|_2\le C_f L^{-1}
+       (w_s^{1-q}+\sqrt{w_s}\,M^{1/2-q}).
+\]
+The same bounds with adjusted constants hold on the lattice for
+\(q\le2\) by the sampling inequality. In particular
+\(\|H_s\|_{\rm lat}=O_f(L^{-1}\sqrt{MW})=O_f(L^{-1/4})\).
+
+The scalar equation gives
+\[
+ \|(1+|x|/w_s)^p\partial_s F(s)\|_1
+ \le C_{p,f}\sqrt{w_s}(L^{-1}+w_s^{-3}),\qquad
+ \|\partial_s F(s)\|_2\le C_f(L^{-1}+w_s^{-3}).
+\]
+Applying the primitive argument and the one-derivative sampling
+estimate to \(\partial_s H_s\) proves
+\(\|\partial_s H_s\|_{\rm lat}\le
+ C_f L^{-1}\sqrt{Mw_s}(L^{-1}+w_s^{-3})\).
+Integration over unit intervals and the geometric sums then give
+\[
+ \sum_{j<m_L}\|H_{j+1}-H_j\|_{\rm lat}
+ \le C_f\left(\frac{\sqrt{MW}}{L}+\sqrt M\,\ell^{-5/2}\right)=o(1).
+\]
+
+To check the spatial update, apply the exact finite route sum to
+\(u_-H_j\), retaining frozen terms through first order.
+The frozen zeroth-order operator is the identity and the first-order
+velocity is diagonal in this frame, so the retained update is
+\(u_-(H_j-v_-H'_j)\).
+The error in the full two-component lattice norm is at most
+\[
+ C\sup_{|d|\le7}\|H_j''(\cdot+d)\|_{\rm lat}
+ + C L^{-1}\sup_{|d|\le7}\|H_j(\cdot+d)\|_{\rm lat}.
+\]
+The first term is the integral Taylor remainder of the sampled
+envelope. The second follows by telescoping the exact coin and spinor
+products against the frozen products, with each factor difference
+\(O(L^{-1})\). Thus this estimate includes the mixing generated by
+the correction, in either component. The bounds above also hold
+uniformly on shifted lattices. The sum of the first term is
+\(O_f(\ell^{-1}+\sqrt W M^{-3/2})\); the second sums to
+\(O_f(L^{-1}\sqrt{MW})\). Both vanish.
+
+Combining time and space, the new defect is \(u_- v_-H'_j\) up to
+summable errors. Its first part is \(\theta_L' F_j u_-\), cancelling
+the undifferentiated gradient; its remainder is
+\(-u_-v_-a_j\rho_M\). This final source has lattice norm
+\(O_f(L^{-1}\sqrt{w_j/M})\), with sum \(O_f(\sqrt{W/M})=O_f(L^{-1/12})\).
+This is control in the whole state norm and includes whatever later
+reconversion or passage to \(I_L\) occurs under the exact walk.
+
+## 4. Endpoints and the claims
+
+Take the approximate state
+\[
+ \Phi_j=u_+F_j+u_-(\alpha F_j'+H_j)
+\]
+sampled on the lattice. The added norm is
+\(O_f(w_j^{-1}+L^{-1}\sqrt{M w_j})=o(1)\) uniformly up to the readout.
+Initially the raw sample of \(u_+F_0\) differs from its normalized
+physical version by \(O_f(\ell^{-1})\).
+Thus the initial mismatch after both corrections is \(o(1)\).
+At \(m_L\), both spin components are measured and the two local
+polarizations are orthogonal. The correction changes the window
+mass by at most
+\(O_f((w_{m_L}^{-1}+L^{-1}\sqrt{M w_{m_L}})^2)=o(1)\).
+The raw sample reproduces the scalar mass by the existing sampling
+bound. No time-dependent rescaling is used.
+
+Sections 2–3 give \(\sum_{j<m_L}\|r_j\|_{\rm lat}=o(1)\) at both scales.
+Unitarity and the discrete Duhamel identity then give
+\(\|U_L^{m_L}\psi_{L,\ell,f}-\Phi_{m_L}\|_{\rm lat}=o(1)\).
+The corrected trajectory norms are bounded, so the corresponding
+difference of window probabilities is \(o(1)\).
+This argument uses the norm inequality behind the Lean bridge;
+the trajectory-specific estimates and the endpoint comparison are
+analytic, rather than a Lean instantiation of that theorem.
+
+- **Claim A.** At \(\ell_1\) the exact probability for the frozen
+  witness \(f_*\) converges to the strictly positive scalar limit.
+  The same proof gives convergence to the scalar limit for each
+  fixed admissible profile.
+- **Claim B.** At \(\ell_2\) the exact probability in the same
+  \(I_L\) at the same \(m_L\) tends to zero for each fixed admissible
+  profile, in particular \(f_*\).
+
+This report addresses the frozen intermediate readout.
+The macroscopic detector, a superpolynomial rate for the exact walk,
+and (C3) are outside this result.
+
+=== DOCUMENT 3: DISPERSIVE_HORIZON_LOCALIZED_EMISSION_GATE.md ===
+
+# Dispersive-horizon communication by localized emission
+
+**Frozen contract.** Initial status OPEN. NOVELTY = OPEN.
+Branch `research/dispersive-horizon-channels`. Reference `dc9ef32`,
+preregistration parent `8ef1b2c3f7a04285b75158cf79b2f61d99e69448`.
+The user authorized freezing with the addition of control B′. Execution
+requires a separate user decision.
+
+## 1. Known, question and scope
+
+Use the full one-particle, two-component walk $U_L=L_-W^2$ of the
+[three-step transfer report](../reports/2026-11-26--dispersive-horizon-three-step-transfer.md)
+with $t_L(x)=3/8+\tanh(x/L)/16$. The [turning-point conjecture, §§3–5](DISPERSIVE_HORIZON_TURNING_POINT_CONJECTURE.md)
+specifies stationary channels and the cubic local expansion. The
+[auxiliary passage gate](DISPERSIVE_HORIZON_AUXILIARY_PASSAGE_GATE.md) concerns
+unit-flux stationary incidence between moving frozen leads. This protocol
+asks whether strictly interior preparation with a declared long-wave
+resolution produces a detectable bit outside the horizon.
+
+The [infrared corona protocol, §3](https://github.com/nacho09021973/qca-causal-cones/blob/3774c0f/papers/ir-corona-operational-response-draft.md#3-the-infrared-protocol-and-strict-separation-from-gamma)
+fixes Alice's resources, Bob's region and a response observable up front.
+Here the messages are vacuum and one particle with compact position support.
+The first phase tests the contrast between two emitter scales in a scalar
+initial-value problem.
+
+## 2. Preparation and resolution
+
+Use only $\ell_1=L^{1/3}$ and $\ell_2=L^{1/2}$. At step zero Alice
+selects the vacuum or the normalized lattice state
+\[
+  \psi_{L,f}(x)=N_{L,f}^{-1}f(x/\ell_j)u_+(t_L(x)),
+  \qquad N_{L,f}^2=\sum_{x\in\mathbb Z}|f(x/\ell_j)|^2 .
+\]
+Here $f\in C_c^\infty((-2,-1))$ is nonzero and fixed independently of $L$.
+Allow a factor $e^{-iq_0 x/\ell_j}$ by absorbing it into $f$, for fixed
+$q_0$. A carrier $k\asymp L^{-1/4}$ at $\ell_2$ is outside the experiment.
+
+Fix $u_+(t)$ as the unit eigenvector of
+$V(t)=-i\partial_k U(k;t)|_{k=0}$ on the simple eigenvalue $8t-3$.
+Use a smooth phase chosen by parallel transport in $t$ from a fixed
+unit eigenvector at $3/8$. The two velocity eigenvalues differ by
+$16t-4>0$ on the profile. This sitewise multiplication preserves
+support. Both states restrict to the vacuum in the exterior at step zero.
+
+Take the unitary Fourier transform with reconstruction by $e^{-ikx}$
+and $k\in[-\pi,\pi)$. Admission requires, for every integer $M\ge1$,
+\[
+ \int_{\ell_j|k|>K}\|\widehat\psi_{L,f}(k)\|^2\,dk
+ \le C_{M,f}(1+K)^{-2M}\qquad(K\ge1)
+\]
+uniformly for sufficiently large $L$. The proof should use the
+$M$-th lattice difference bound $O_f(\ell_j^{-M})$ in normalized
+$\ell^2$, the multiplier $|e^{-ik}-1|\ge 2|k|/\pi$ in the
+Brillouin zone, and $N_{L,f}\sim\ell_j^{1/2}\|f\|_2$.
+Use the analogous Sobolev tail bound for $f/\|f\|_2$ in the scalar model.
+
+## 3. First phase — scalar exit from the layer
+
+Use $H_{\rm loc}=\kappa\{x,k\}/(2L)+\gamma k^3$ with
+$k=i\partial_x$, $\kappa=1/2$, $\gamma=35/32$ and evolution
+$e^{inH_{\rm loc}}$. The scalar initial state in $x$ is
+$\ell_j^{-1/2} f(x/\ell_j)/\|f\|_2$. In $z=x/\ell_j$,
+$\tau=n/L$ and $q=i\partial_z$, the generator in the exponential
+is $h_j=\kappa\{z,q\}/2+\gamma\lambda_j q^3$, where
+$\lambda_j=L/\ell_j^3$. Thus $\lambda_1=1$ and
+$\lambda_2=L^{-1/2}$.
+
+**Convention and readout check for freezing.** The Fourier convention
+gives $q e^{-ipz}=p e^{-ipz}$, so
+$i\kappa\{z,q\}/2=-\kappa(z\partial_z+1/2)$.
+The pure dilation takes an initial coordinate $z_0$ to
+$e^{\kappa\tau}z_0$. With $R_L=L^{1/2}$ and the common time
+\[
+ I_L=[R_L,2R_L],\qquad
+ m_L=\left\lfloor\frac{L}{\kappa}\log(R_L/\ell_1)\right\rfloor ,
+\]
+the pullback of $I_L$ under $x=\ell_j e^{\kappa m_L/L}z_0$
+is $[a_{L,j},2a_{L,j}]$, where
+$a_{L,j}=(\ell_1/\ell_j)e^{O(1/L)}$.
+For $j=1$ this approaches $[1,2]$. For $j=2$ it stays on the
+positive side and shrinks toward zero. Also $L^{1/3}\ll R_L\ll L$.
+These facts fix the common readout before the propagation test.
+
+**Required proof after freezing.** On normalizable packets establish
+the exact factorization into the unitary dilation $D_\tau$ followed
+in the moving coordinate by cubic Fourier evolution. Use
+$D_\tau^{-1}qD_\tau=e^{-\kappa\tau}q$ and track operator order
+and the sign of the cubic phase with $e^{+inH_{\rm loc}}$.
+Determine its effective time and prove a bound by $C\lambda_j$
+uniformly for $	au\ge0$, including $	au=m_L/L$.
+Use this representation to decide both tests for the squared norm
+of the scalar state restricted to $I_L$ at $m_L$.
+
+- **A — existence at $\ell_1$.** Prove positive liminf for at least
+  one fixed admissible $f$. An admissible existence proof is to
+  show that the limiting cubic propagator from $(-2,-1)$ to
+  $(1,2)$ has a nonzero kernel on some open subrectangle, then use
+  a smooth test profile and norm convergence on the moving readout.
+- **B — suppression in $I_L$ at $\ell_2$ and $m_L$.** Prove convergence to zero for
+  every fixed admissible $f$, with a bound on the full packet.
+  One route is the $L^2$ difference between the cubic evolution
+  and the identity using $|e^{isq^3}-1|\le |s||q|^3$ and $f\in H^3$,
+  or a low-momentum estimate with the remaining Fourier tail bounded
+  explicitly. The initial packet has zero mass on the positive
+  pullback interval.
+- **B′ — total exterior mass at $\ell_2$ and $m_L$.** As an additional
+  scalar control, determine whether
+  $\|\mathbf1_{(0,\infty)}e^{im_LH_{\rm loc}}\psi^{\rm loc}_{L,2,f}\|_2^2\to0$
+  for every fixed admissible $f$, where $\psi^{\rm loc}_{L,2,f}$ is the
+  normalized scalar initial state in $x$ defined above. The dilation
+  preserves the positive half-line, so test the full positive half-line
+  in the moving coordinate, accounting for the momentum tails. This
+  control implies B if proved. Record its outcome separately.
+
+The scalar proof uses the local linear velocity model throughout.
+Its accuracy for the discrete walk up to the intermediate readout is
+a later matching question. The test uses neither (C3) nor a stationary
+logistic transition coefficient as a detection probability.
+
+## 4. Closure and later discrete objective
+
+- **PASS** for the scalar contrast if A and B are both proved.
+  The evidence required to advance is a strictly positive lower bound
+  for a specified witness or a proved existence class in A, together
+  with a vanishing bound on the mass in the declared window for every
+  fixed profile in B. A and B alone decide the protocol. If B is proved
+  without B′ being proved, the suppression conclusion is restricted to
+  the window and instant of B.
+- **COUNTEREXAMPLE_VERIFIED** if A or B is disproved. Abandon the
+  contrast as stated and record the mechanism and which test fails.
+- **OPEN** if a proof is incomplete. Record the missing inequality
+  and the strongest bound available.
+
+A scalar PASS justifies proposing a separate discrete phase. On the full
+tanh walk, the eventual readout is a single measurement of presence
+in $[L,2L]$ with both messages equiprobable. Its probability contrast
+is
+\[
+ p_L(f)=\|\mathbf1_{[L,2L]}U_L^{n_L}\psi_{L,f}\|^2 ,
+\]
+since vacuum yields no click. Predeclare a common integer $n_L$ for
+both scales before evaluating $p_L$, after estimating arrival and
+arrival-time spread. $L\log L$ is the candidate scale. The discrete
+phase must establish preparation-to-layer matching, transport to Bob,
+and control of other channels and momentum tails. Intermediate mass
+alone leaves $p_L$ open.
+
+The dispersive broadening of the horizon has prior art, including
+[Coutant and Parentani, arXiv:1402.2514](https://arxiv.org/abs/1402.2514).
+The candidate contribution is a detection law for strictly interior
+preparation, a declared resolution and one exterior readout.
+**NOVELTY = OPEN.**
+
+=== DOCUMENT 4: 2026-12-01--dispersive-horizon-localized-emission-scalar-amendment1.md ===
+
+# Localized horizon emission — scalar execution
+
+Preregistration: 26d04458bec25f8cdc50f58446e83938612f9798.
+Execution authorized by «AUTORIZO ejecucion».
+NOVELTY = OPEN.
+
+This document treats κ and γ as frozen parameters.
+
+The calculation uses the scalar stage of the
+[frozen contract](../theory/DISPERSIVE_HORIZON_LOCALIZED_EMISSION_GATE.md).
+In its §3 the two instances of “au” preceded by a tab denote the already
+defined time \(\tau=n/L\). Operator order is specified by the identity
+below.
+
+## Exact evolution and common readout
+
+In \(z=x/\ell_j\), write \(F=f/\|f\|_2\), \(q=i\partial_z\),
+\(A=\kappa\{z,q\}/2\) and \(h_j=A+\gamma\lambda_jq^3\).
+With the reconstruction phase \(e^{-ipz}\), \(q\) has Fourier symbol \(p\),
+and \(iA=-\kappa(z\partial_z+1/2)\). Thus
+\[
+(D_\tau F)(z)=e^{-\kappa\tau/2}F(e^{-\kappa\tau}z),
+\qquad D_\tau^{-1}qD_\tau=e^{-\kappa\tau}q.
+\]
+Writing the evolved state as \(D_\tau V(\tau)F\), differentiation gives
+\(V'=i\gamma\lambda_j e^{-3\kappa\tau}q^3 V\), \(V(0)=1\). Hence
+\[
+ e^{i\tau h_j}=D_\tau e^{is_j(\tau)q^3},
+ \qquad s_j(\tau)=\frac{\gamma\lambda_j}{3\kappa}
+                         (1-e^{-3\kappa\tau}).
+\]
+The product obeys the group law since
+\(s_j(\tau+\sigma)=s_j(\sigma)+e^{-3\kappa\sigma}s_j(\tau)\).
+It defines a strongly continuous unitary group on \(L^2\) and its
+derivative on Schwartz data equals \(ih_j\). Dilation and the cubic Fourier multiplier preserve Schwartz space.
+By Nelson's invariant-core theorem, this dense invariant space is a
+core for the generator, so the self-adjoint operator defining the group
+is the closure of the displayed differential operator on Schwartz space.
+As a sign check, direct
+Fourier transformation gives
+\(\partial_\tau\widehat u=\kappa(p\partial_p+1/2)\widehat u
++i\gamma\lambda_j p^3\widehat u\).
+Its characteristic solution has incoming momentum \(e^{\kappa\tau}p\)
+and phase \(+\gamma\lambda_j(e^{3\kappa\tau}-1)p^3/(3\kappa)\),
+which agrees with the product. For all \(\tau\ge0\),
+\(0\le s_j(\tau)\le\gamma\lambda_j/(3\kappa)\).
+
+At \(\tau_L=m_L/L\), put \(a_{L,j}=R_L/(\ell_j e^{\kappa\tau_L})\).
+The window mass is
+\[
+ M_{L,j}=\|\mathbf1_{[a_{L,j},2a_{L,j}]}
+ e^{is_j(\tau_L)q^3}F\|_2^2.
+\]
+The unitary dilations include both Jacobian factors, from \(x\) to \(z\)
+and from \(z\) to the moving coordinate. The floor in \(m_L\) contributes
+\(O(L^{-1})\) to \(\tau_L\). Thus \(\tau_L\to\infty\),
+\(a_{L,1}\to1\), and \(a_{L,2}=L^{-1/6}e^{O(L^{-1})}\).
+
+## A — positive detection mass at the first scale
+
+Here \(s_1(\tau_L)\to s_*=\gamma/(3\kappa)=35/48\).
+Dominated convergence of the Fourier multipliers gives strong convergence
+on \(L^2\). The interval projections also converge strongly by dominated
+convergence in position. Therefore
+\[
+ M_{L,1}\longrightarrow
+ \|\mathbf1_{[1,2]} e^{is_*q^3}F\|_2^2 .
+\]
+For \(s>0\) the cubic multiplier has convolution kernel
+\[
+ K_s(d)=\frac1{2\pi}\int_{\mathbb R}e^{i(sp^3-dp)}\,dp
+ = (3s)^{-1/3}\operatorname{Ai}\!\left(-d/(3s)^{1/3}\right)
+\]
+in the oscillatory sense, by [DLMF 9.5.1](https://dlmf.nist.gov/9.5.E1).
+It is real analytic and not identically zero, the latter also following
+from its Fourier multiplier of unit modulus. Thus there is \(d_*\in(2,4)\)
+with \(K_{s_*}(d_*)\ne0\). Choose \(z_*\in(1,2)\) and \(y_*\in(-2,-1)\)
+with \(z_*-y_*=d_*\). There are open intervals \(J\ni z_*\) and \(Y\ni y_*\)
+inside those windows on whose product \(K_{s_*}(z-y)\) has fixed sign and
+modulus at least \(c>0\). Choose any fixed nonnegative nonzero smooth bump
+supported in \(Y\). The limit is bounded below by
+\(|J|c^2(\int_Y F(y)\,dy)^2>0\). This supplies a witness class.
+
+### Stronger conclusion for each fixed profile
+
+For every admissible nonzero \(f\), the function
+\[
+ G(w)=\int_{-2}^{-1} K_{s_*}(w-y)F(y)\,dy,\qquad w\in\mathbb C,
+\]
+is entire. For \(w\) in a compact set, the arguments \(w-y\) stay in a
+compact set as \(y\) ranges over the support of \(F\). The entire Airy
+kernel and its derivatives are bounded there, so differentiation under the
+integral is justified by \(|F|\in L^1\). On the real line this is the
+continuous representative of \(e^{is_*q^3}F=e^{s_*\partial_z^3}F\), since
+\((i\partial_z)^3=-i\partial_z^3\).
+
+If the limiting window mass were zero, \(G\) would vanish almost
+everywhere on \([1,2]\), hence everywhere on that interval by continuity.
+The identity theorem would give \(G=0\) on the real line, contradicting
+\(\|e^{is_*q^3}F\|_2=1\). Thus the limit is strictly positive for every
+fixed nonzero profile in the frozen class. This strengthens the author
+result for A, whose frozen criterion was existence.
+
+The positive limit does not give a common lower bound across profiles.
+The kernel restricted to \([1,2]\times[-2,-1]\) is square integrable, so
+the restricted evolution is compact. A sequence of unit bumps with
+a fixed smooth envelope and modulation frequencies tending to infinity
+is weakly null in \(L^2([-2,-1])\) by the Riemann–Lebesgue lemma.
+Each modulation is fixed in \(L\) for the corresponding profile. The
+limiting window masses for that sequence therefore tend to zero.
+Thus \(\inf_f\lim_{L\to\infty}M_{L,1}(f)=0\), over the admissible
+normalized profiles. Pointwise positivity rules out attainment of the
+infimum and a positive lower bound uniform in \(f\).
+
+
+## B and B′ — suppression at the second scale
+
+The positive half-line is invariant under the change to the moving
+coordinate, and \(F\) vanishes there. For \(\lambda_2=L^{-1/2}\), Plancherel
+and \(|e^{is p^3}-1|\le |s||p|^3\) give
+\[
+ 0\le M_{L,2}\le\|\mathbf1_{(0,\infty)}
+     e^{is_2(\tau_L)q^3}F\|_2^2
+ \le \frac{(35/48)^2}{L}\,\|q^3F\|_2^2.
+\]
+The bound integrates over all momenta, including the tails. In fact for
+each integer \(N\ge1\) every term of the degree-\((N-1)\) Taylor polynomial
+in \(isq^3\) is a derivative supported inside the initial interval.
+The integral Taylor remainder for the real Fourier phase gives the
+stronger half-line bound
+\((35/48)^{2N}L^{-N}\|q^{3N}F\|_2^2/(N!)^2\).
+Both bounds hold uniformly in nonnegative scalar time. B′ gives B
+at the common readout.
+
+## Sampled preparation and scope
+
+For the lattice preparation of the charter, the two eigenvalues
+of \(V(t)\) are separated on the compact profile range, so the chosen
+sitewise polarization is smooth with bounded derivatives there.
+The interpolated product \(f(x/\ell_j)u_+(t_L(x))\) has derivatives of
+order \(M\) bounded by \(C_{M,f}\ell_j^{-M}\) because \(\ell_j\le L\).
+Iterating the fundamental theorem of calculus writes each \(M\)-th
+lattice difference as the integral of that derivative over a unit
+\(M\)-cube. Its support has \(O(\ell_j+M)\) sites. The normalization
+\(N_{L,f}\sim\ell_j^{1/2}\|f\|_2\) follows from the Riemann sum. Thus the
+normalized difference has \(\ell^2\) norm \(O_{M,f}(\ell_j^{-M})\).
+Plancherel and \(|e^{-ik}-1|\ge2|k|/\pi\) give the frozen
+\(C_{M,f}(1+K)^{-2M}\) bound for \(K\ge1\), including sampling and the
+allowed fixed modulation. The scalar tail bound follows directly
+from the same Fourier moment argument for \(F\). This verifies admission
+of the initial preparation. The propagation of its momentum tails
+under \(U_L\) still requires a dynamical bound.
+
+This proves the contrast for normalizable scalar wave packets with the
+frozen readout and establishes the additional exterior-mass control.
+The result justifies proposing the separate discrete phase. The discrete phase still requires matching the preparation to the scalar
+linear-velocity and cubic model through \(m_L\), controlling the other
+channels and the momentum tails under \(U_L\), and transporting the
+emergent packet to \([L,2L]\). The channel control includes the incoming
+infrared branch and the \(k=\pi/2\) Floquet degeneracy with possible
+species doubling flagged in §5 of the three-step transfer report.
+The common instant \(n_L\) must be declared after estimating arrival
+time and its spread and before evaluating \(p_L(f)\).
+Stationary transmission \(\mathcal T_L\) remains OPEN and is unused
+in this calculation. Both \(p_L(f)\) and (C3) remain open.
+
+=== DOCUMENT 5: 2026-12-01--localized-emission-dynamic-defect.md ===
+
+# Localized emission: cubic expansion of the one-step defect
+
+Preregistration: aba4388c5cf3dfb905f94ef98d720aba379246f8.
+The exact-walk detector estimate remains OPEN.
+
+## Route coefficients and all terms of degree at most three
+
+Use the [exact six-stage word](2026-11-26--dispersive-horizon-three-step-transfer.md)
+and write \(J=C'(0)\), \(Z=\operatorname{diag}(1,-1)\),
+\(b=(-2,1,1,-2,1,1)\), and \(s_a=\sum_{i\le a} b_i\).
+The positive and complementary spinors can be taken as
+\(u_\pm(x)=C(\theta(x))e_\pm\). Indeed, with \(R_a=C(s_a\theta)\),
+the frozen velocity matrix is \(\sum_a R_a^{-1}ZR_a-I\), which in this
+rotated basis is \(DZ-I\), \(D=2(1+2\cos 2\theta)=8t-2>0\).
+The positive spinor satisfies the parallel-transport gauge. A constant
+phase common to the spinors does not change any coefficient below.
+
+For a route \(\sigma\in\{-1,1\}^6\), set \(d_6=1\) and
+\(d_{a-1}=d_a-\sigma_a\). The source is \(x+d_0\).
+Define the following finite, explicit coefficients at each \(x\):
+\[
+ B_{\pm,\sigma,p}=[z^p]\,
+ u_\pm(x)^*
+ \prod_{a=6,\ldots,1}
+ \left(P_{\sigma_a} C\left(b_a
+ \sum_{h=0}^3 \frac{(z d_{a-1})^h}{h!}\theta^{(h)}(x)\right)\right)
+ C\left(\sum_{h=0}^3\frac{(z d_0)^h}{h!}\theta^{(h)}(x)\right)e_+ ,
+ \quad
+ T_{\pm,pq}=\sum_\sigma B_{\pm,\sigma,p}\frac{d_0^q}{q!}.
+\]
+The product is ordered as displayed and coefficient extraction is
+ordinary Taylor coefficient extraction at zero. In particular a coin
+with angle increment \(z a_1+z^2 a_2+z^3 a_3\) contributes coefficients
+\(I,a_1J,a_2J+a_1^2 J^2/2,a_3J+a_1a_2J^2+a_1^3J^3/6\) after its
+undisplaced rotation. This makes the formula explicit in the six coins
+and includes the spinor as the last rotation.
+
+In \(u_\pm\) coordinates the exact update is the following polynomial
+plus a remainder:
+\[
+\begin{array}{c|l}
+\text{degree}&u_\pm^*U_L(Fu_+)\\ \hline
+0&T_{\pm,00}F\\
+1&T_{\pm,01}F'+T_{\pm,10}F\\
+2&T_{\pm,02}F''+T_{\pm,11}F'+T_{\pm,20}F\\
+3&T_{\pm,03}F'''+T_{\pm,12}F''+T_{\pm,21}F'+T_{\pm,30}F .
+\end{array}
+\]
+Here \(T_{+,00}=1\), \(T_{-,00}=0\), \(T_{+,01}=-v\),
+\(T_{-,01}=0\), where \(v=D-1\).
+The scalar *frozen* multiplier to subtract is
+\[
+ e^{i\Omega_+(k;x)}
+ =1+ivk-v^2k^2/2+i(\gamma(t)-v^3/6)k^3+O(k^4).
+\]
+Since \(k=i\partial_x\), its second and third derivative coefficients
+are \(v^2/2\) and \(\gamma(t)-v^3/6\). Thus the pure frozen residuals
+for **update minus comparison** are
+\[
+ (T_{+,02}-v^2/2)F''+(T_{+,03}-\gamma(t)+v^3/6)F''',
+ \qquad T_{-,02}F''+T_{-,03}F''' .
+\]
+The variable-coefficient terms are exactly the six entries with \(p>0\)
+in the table, in each component. To express the defect \(r_j\), reverse
+the update-minus-comparison sign and add scalar-step minus comparison
+in the positive component as described below.
+
+## First gradient and leading frozen mixing
+
+For the first gradient it suffices to replace each conditional shift
+by \(1-Z\partial_x\) at first order. Applying the product rule before
+freezing, the resulting first-order update is
+\[
+ F u_+ + (I-\sum_a R_a^{-1}ZR_a)(Fu_+)'
+       -\theta'\sum_a s_a R_a^{-1}ZR_a J\,Fu_+ .
+\]
+The final global shift contributes the \(+I\) in the derivative
+coefficient. To see the product rule directly, insert the derivative at
+stage \(a\): the partial coin word to its right is \(R_a\), so the
+term is \(-R_a^{-1}Z\,\partial_x(R_a F u_+)\).
+Each of the prefix weights \(-2,-1,0\) occurs twice. In the spinor frame,
+\(R_a^{-1}ZR_a\) is \(C(-(s_a+1)\theta)ZC((s_a+1)\theta)\).
+Its product with \(Je_+\) has coordinates
+\((-\sin(2(s_a+1)\theta),-\cos(2(s_a+1)\theta))\).
+Summing these entries gives
+\[
+ T_{+,10}=-v'/2,\qquad \boxed{T_{-,10}=\theta'} .
+\]
+In particular the complementary defect contains \(-\theta' F\), of
+order \(L^{-1}\) and without an envelope derivative. It is nonzero
+for the tanh profile. A direct sum of norms only bounds it by
+\(O_f(\log L)\).
+
+For a second check on the frozen coefficients, the frozen word in
+momentum is \(e^{-ik}\prod_{a=6,\ldots,1}\exp(ik R_a^{-1}ZR_a)\).
+Each conjugated \(Z\) squares to \(I\), and the ordered product
+of two axes at angles \(\alpha,\beta\) is \(C(2(\alpha-\beta))\).
+In the coefficient of \(k^2\), the symmetric part of the ordered
+products is fixed by the square of the first-order velocity matrix.
+The antisymmetric part is \(B J\), where
+\(B=2(2\sin 2\theta+\sin 4\theta)=8t\sin 2\theta\).
+Indeed the within-triplet angle differences are \(-\theta,-2\theta,
+-\theta\), each triplet occurs twice, and the cross-triplet
+commutator sum vanishes. Hence
+\[
+ T_{+,02}=v^2/2,\qquad T_{-,02}=-B .
+\]
+For the positive cubic coefficient, the diagonal gap starts at
+\(2iD k\) and the product of off-diagonal entries starts at
+\(-B^2 k^4\). The two-by-two characteristic equation gives
+\(\lambda_+=U_{++}+i B^2 k^3/(2D)+O(k^4)\). Converting to derivatives
+yields
+\[
+ T_{+,03}=\gamma(t)-v^3/6-B^2/(2D).
+\]
+The complementary cubic coefficient can also be evaluated without
+enumerating routes. In the spinor frame the three frozen axes of \(W\),
+in left-to-right order, have angles \(-\theta,0,\theta\).
+Their sum is diagonal and their product is \(Z\), since a triple
+product of axes at angles \(\alpha,\beta,\eta\) is the axis at
+\(\alpha-\beta+\eta\). Expanding each exponential as
+\(\cos k\,I+i\sin k\,Z_a\), only the two-axis terms contribute to
+the lower off-diagonal entry. Thus
+\[
+ W_{-+}=(2\sin 2\theta+\sin 4\theta)\cos k\,\sin^2 k.
+\]
+The trace of \(W\) is even and is \(2\) at zero. Since \(\det W=1\),
+Cayley–Hamilton gives \((W^2)_{-+}=(\operatorname{tr}W)W_{-+}\).
+Therefore \(U_{-+}=B k^2-iB k^3+O(k^4)\), confirming the sign of
+\(T_{-,02}\) and giving \(T_{-,03}=-B\) in the derivative expansion.
+These coefficients describe the fixed zero-momentum polarization.
+
+## Remainder in lattice norm and comparison with the scalar step
+
+All derivatives \(\theta^{(p)}\) through \(p=4\) are bounded by
+\(C_p L^{-p}\) on the full profile. Taylor expand the exact route with
+all spatial offsets multiplied by one parameter, then set it to one.
+The product rule and integral remainder bound the lattice error by
+\[
+ C_f\sum_{p+q=4} L^{-p}w_j^{-q}.
+\]
+For the envelope factors this uses the uniformly translated sampling
+estimate
+\(\|h(\cdot+a)|_{\mathbb Z}\|_{\ell^2}^2\le
+\|h\|_2^2+2\|h\|_2\|h'\|_2\), obtained by integrating the derivative
+of \(|h|^2\) on the translated unit cells. Apply it to
+\(h=F_j^{(q)}\), whose continuum derivative norms are
+\(w_j^{-q}\|f^{(q)}\|_2\) for normalized \(f\).
+Coefficient bounds are uniform at all shifted evaluation points.
+This covers the whole profile and the Fourier tails.
+For \(q>0\), summing \(w_j^{-q}\) gives \(O(L\ell^{-q})\); the
+pure fourth-order sum at the smaller scale is \(O_f(L^{-1/3})\).
+The \(p=4,q=0\) term sums to \(O_f(L^{-3}\log L)\).
+Every retained mixed term \(p>0\) other than \((p,q)=(1,0)\)
+also has a vanishing summed norm.
+
+For comparison with the **actual** scalar time-one step, put
+\(a(x)=\kappa x/L\) and \(\gamma_h=35/32\).
+The real-space scalar generator is
+\(G=-a\partial_x-a'/2+\gamma_h\partial_x^3\).
+For \(F=F_j\), the time-one identity is
+\(F_{j+1}=F+GF+E_j\), with sampled norm
+\[
+ \|E_j\|_{\ell^2}\le C_f(L^{-2}+L^{-1}w_j^{-3}+w_j^{-6}).
+\]
+Indeed the time Taylor remainder integrates
+\(G^2F_{j+\xi}\), \(0\le\xi\le1\). Weighted derivative norms satisfy
+\(\|x^p\partial_x^q F_{j+\xi}\|_2\le C_{p,q,f}w_{j+\xi}^{p-q}\),
+since the cubic times stay in a compact interval and its multiplier
+preserves the Schwartz space with bounded seminorms on that interval.
+Product differentiation of \(G^2\) gives the displayed rates; a
+further spatial derivative used for sampling gives an extra
+\(w_{j+\xi}^{-1}\). The bound is summable.
+
+Subtracting the actual scalar step adds the following differences to
+the positive **defect**, on top of the negatives of the frozen
+residuals and of the variable terms in the table:
+\[
+ (v-a)F'-a'F/2-v^2F''/2+
+ (\gamma_h-\gamma(t)+v^3/6)F'''+E_j .
+\]
+Pair \(-a'F/2\) with \(-T_{+,10}F\), obtaining \((v'-a')F/2\).
+The two profile differences are bounded by
+\(C(|x|/L)^3\) for \(v-a\) and \(C x^2/L^3\) for \(v'-a'\), globally.
+They contribute \(O_f(w_j^2/L^3)\) per step by weighted sampling.
+Also \(|v|\le C|x|/L\) and
+\(|\gamma(t)-\gamma_h|\le C|x|/L\) by smoothness of the signed
+frozen phase near zero on the compact profile range.
+Thus the remaining scalar comparison contributions are bounded by
+\(C_f(L^{-2}+L^{-1}w_j^{-2}+L^{-3})\) per step, in addition to
+\(E_j\). With \(w_j\le C L^{2/3}\) through the common readout, all
+these sums vanish.
+
+## Terms requiring another estimate
+
+The terms not controlled to zero by the direct sum bound are, in the
+defect convention of the contract,
+\[
+ r_{+,j}:\quad (B^2/(2D)) F_j''',
+ \qquad
+ r_{-,j}:\quad B F_j''-\theta' F_j+B F_j''' .
+\]
+The cubic terms are directly summable for \(\ell=L^{1/2}\) and bounded
+at order one by this estimate for \(\ell=L^{1/3}\). The quadratic
+complementary term gives a bound \(O_f(L\ell^{-2})\), and the first-gradient
+complementary term gives \(O_f(\log L)\) at both scales.
+These are upper bounds, so they do not establish nonzero detector
+error. Controlling the listed terms requires a corrected lift or a
+propagation estimate into \(I_L\); no detector comparison or (C3)
+verdict follows from the one-step calculation.
+
+=== DOCUMENT 6: DISPERSIVE_HORIZON_DYNAMIC_DEFECT_GATE.md ===
+
+# Localized emission: one-step dynamic defect
+
+Status OPEN. Parent 26d04458bec25f8cdc50f58446e83938612f9798.
+User authorization: “Procede con la expansión.”
+
+The scalar emission contract fixes both emitter scales, initial local
+polarization and the readout I_L at m_L. The exact walk is the six
+coin-shift factors followed by L_- on the full tanh profile, as written
+in the three-step transfer report. The sampling note fixes the lift of
+the scalar trajectory to the lattice.
+
+For that lift, derive the projected one-step defect through third order
+in the envelope and spatial coefficient derivatives. Compare with
+the positive Floquet phase and the scalar time step. Bound the Taylor
+remainder in the lattice norm and identify terms whose summed norms
+vanish through m_L. Give explicit attention to undifferentiated
+first-gradient mixing. If such a term survives, abandon the claim
+that derivative counting alone establishes a globally summable defect.
+Record any other terms for which the direct sum bound is insufficient.
+
+PASS is a complete local expansion with a controlled remainder, whether
+or not all retained terms are directly summable. OPEN if a required
+coefficient or remainder estimate is missing. This contract ends at
+identifying the terms requiring propagation or a corrected lift. It
+does not authorize a limiting detection verdict or propagation analysis.
+
+=== DOCUMENT 7: 2026-12-01--localized-emission-sampling-and-detector-defect.md ===
+
+# Sampling the scalar readout and projecting the discrete defect
+
+Analytic companion to [the corrected scalar execution](2026-12-01--dispersive-horizon-localized-emission-scalar-amendment1.md).
+The sampling estimate below is a separate author result. It uses the scalar
+propagator of the frozen contract \(\mathtt{26d0445}\).
+
+## Uniform sampling estimate
+
+Let \(f\) be a fixed normalized profile and write the scalar state
+\(F_n(x)=w_n^{-1/2}g_n(x/w_n)\), where
+\(w_n=\ell e^{\kappa n/L}\) and \(g_n=e^{s_n\partial_z^3}f\).
+The unit-modulus cubic multiplier commutes with the spatial derivative.
+Plancherel gives \(\|g_n\|_2=1\) and \(\|g'_n\|_2=\|f'\|_2\).
+Consequently \(\rho_n=|F_n|^2\) obeys
+\[
+ \|\rho_n'\|_1\le 2\|f'\|_2/w_n,\qquad
+ \|\rho_n\|_\infty\le 2\|f'\|_2/w_n .
+\]
+For the second inequality, integrate the density derivative from
+\(-\infty\), where the Schwartz density tends to zero.
+
+For every integer \(j\), the fundamental theorem of calculus gives
+\[
+ \left|\rho_n(j)-\int_j^{j+1}\rho_n(x)\,dx\right|
+ \le\int_j^{j+1}|\rho_n'(x)|\,dx .
+\]
+For an interval \(I\), the union of the cells \([j,j+1)\) with
+\(j\in I\cap\mathbb Z\) differs from \(I\) by a set of length at most two,
+including when \(I\) contains no integer. Hence the error in the mass
+is bounded by \(\|\rho_n'\|_1+2\|\rho_n\|_\infty\), uniformly in \(I\) and
+\(n\ge0\). On the whole line the endpoint term is zero. Sitewise
+multiplication by the unit spinor \(u_+(t_L(j))\) preserves the sampled
+density exactly.
+
+At the common readout \(m_L\), the floor changes \(w_{m_L}\) by a relative
+factor \(1+O(L^{-1})\). The widths are \(L^{1/2}(1+O(L^{-1}))\) and
+\(L^{2/3}(1+O(L^{-1}))\), respectively. Thus the raw sampled readout errors
+are \(O_f(L^{-1/2})\) and \(O_f(L^{-2/3})\). The total sampled norm squared
+is \(1+O_f(w_n^{-1})\). In particular the norm at \(n=0\) is
+\(1+O_f(\ell^{-1})\); dividing by that norm gives precisely the
+normalized initial state in the frozen contract.
+
+If using the [Lean detector estimate](../formal/QcaFormal/LocalizedEmission.lean)
+with approximate states of norm at most one, divide the raw trajectory
+by a single factor \(1+C_f/\ell\) large enough for every \(n\), since
+\(w_n\ge\ell\). Its initial mismatch with the normalized preparation is
+\(O_f(\ell^{-1})\) and the raw one-step defects are simply scaled by that
+same constant inverse. The measured mass after this rescaling has an
+additional \(O_f(\ell^{-1})\) error relative to the scalar mass. The
+faster rates above are for the raw samples. Both choices give an
+\(o(1)\) readout error.
+
+## The remaining dynamical quantity
+
+Let \(\Phi_j\) be the chosen sampled approximate trajectory, let \(\psi_0\)
+be the normalized lattice preparation and write
+\(r_j=\Phi_{j+1}-U_L\Phi_j\). Iterating the difference equation gives exactly
+\[
+ P_{I_L}(U_L^{m_L}\psi_0-\Phi_{m_L})
+ =P_{I_L}U_L^{m_L}(\psi_0-\Phi_0)
+  -P_{I_L}\sum_{j=0}^{m_L-1}U_L^{m_L-1-j}r_j .
+\]
+The initial term is \(o(1)\) by contractivity and the initial normalization
+estimate. If \(\|\Phi_{m_L}\|\le1\), the difference of the two measured masses
+is at most twice the norm of the displayed projected difference by the
+reverse triangle inequality; the same argument gives a factor \(2+o(1)\)
+for raw samples. Together with the sampling bound, it suffices to show
+\[
+ \left\|P_{I_L}\sum_{j=0}^{m_L-1}U_L^{m_L-1-j}r_j\right\|=o(1)
+\]
+for each fixed profile and each of the two emitter scales. A global bound
+on the sum of defect norms is sufficient. Failure of that bound to decay
+leaves the projected estimate open. In particular any error in the other
+branch must be estimated after propagation to the detector before
+attributing it to the measured contrast.
+
+This closes the scalar sampling obligation, including at the common
+logarithmic readout time. The projected dynamical estimate for the exact
+walk remains open, as do the exact-walk half-line control and arrival at
+the macroscopic detector.
+
+=== DOCUMENT 8: 2026-11-26--dispersive-horizon-three-step-transfer.md ===
+
+# Horizonte dispersivo en una caminata unitaria: regla, obstrucciones y matriz de transferencia
+
+Fecha: 2026-11-26. Repositorio: `qca-causal-cones`.
+
+**Estado: DERIVACION_DE_AUTOR — NO AUDITADA.** Se incluyen identidades algebraicas y comprobaciones numéricas no certificadas. **TRANSMISSION = OPEN; NOVELTY = OPEN.** No se afirma radiación de Hawking, horizonte de sucesos de la relatividad general, universalidad computacional ni recuperación de una métrica dinámica. La construcción es un paseo cuántico unitario monopartícula con perfil espacial impuesto, no la regla homogénea e interactuante que constituye el objetivo principal del repositorio.
+
+## 1. Objetivo y techo de afirmaciones
+
+Se buscan simultáneamente: (A) una velocidad infrarroja saliente negativa dentro y positiva fuera; (B) una velocidad de grupo positiva para algún número de onda de orden de red dentro; y (C) soporte causal microscópico estricto. La existencia de una rama de Bloch saliente a cuasienergía constante es una comprobación adicional **local**. La transmisión a través de la dinámica espacial completa es una obligación distinta.
+
+Esta nota recoge también dos construcciones preliminares descartadas para no confundir el éxito cinemático de la tercera con los fallos anteriores.
+
+## 2. Convenciones independientes de las de otros modelos del repositorio
+
+Hilbert de una partícula: \(\mathcal H=\ell^2(\mathbb Z)\otimes\mathbb C^2\), con base \(|x,\uparrow\rangle,|x,\downarrow\rangle\).
+
+\[
+C(\beta)=e^{-i\beta\sigma_y}
+=\begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix},
+\]
+\[
+S|x,\uparrow\rangle=|x+1,\uparrow\rangle,\qquad
+S|x,\downarrow\rangle=|x-1,\downarrow\rangle,
+\qquad
+L_-|x,s\rangle=|x-1,s\rangle.
+\]
+
+Usamos \(L_-\), no \(T_-\), porque \(T_\pm\) ya nombra amplitudes de dispersión en la línea Thirring del repositorio. En representación de coordenadas, \((L_-f)(x)=f(x+1)\). Un estado plano tiene amplitudes proporcionales a \(e^{-ikx}\), de modo que
+\[
+S(k)=\operatorname{diag}(e^{ik},e^{-ik}),\qquad
+L_-(k)=e^{-ik}I.
+\]
+En esta convención escribimos autovalores de Floquet como \(e^{i\Omega(k)}\), con velocidad física \(v=\partial_k\Omega\); si se emplea \(e^{-i\omega}\), hay que transformar los signos conjuntamente. Las definiciones anteriores, no una convención implícita de Thirring/Weyl, fijan el operador de esta nota.
+
+## 3. Dos intentos descartados
+
+**Una sola moneda.** Para \(U=L_-S_\eta C(\theta)S_\eta C(\theta)\), la fase constante \(\eta\) se elimina mediante una conjugación de fase espacial, salvo una fase global. La supuesta frontera obtenida tomando \(k=0\) como «IR» no corresponde al verdadero nodo de Dirac. En el nodo, la velocidad saliente es \(-1+2a\), con \(a=\cos\theta\), y para todo \(k\) se verifica \(v_\pm(k)\le-1+2a\). Si \(a<1/2\) atrapa al modo IR, no queda modo UV de velocidad saliente positiva en esa región. Esto no excluye amplitudes no balísticas dentro del cono microscópico.
+
+**Dos monedas split-step en la subfamilia real sin masa.** Para \(W_{\rm ss}=S_+C(\theta_2)S_-C(\theta_1)\) y \(U=L_-W_{\rm ss}^2\), el símbolo congelado cumple
+\[
+\cos E=\cos\theta_1\cos\theta_2\cos k-\sin\theta_1\sin\theta_2.
+\]
+En \(|\theta_j|<\pi/2\), la existencia de un nodo sin masa obliga a \(\theta_2=\pm\theta_1\) (nodos en \(0\) o \(\pi\)). En esos dos casos \(|E'(k)|\le|\cos\theta_1|\) para todo \(k\), y reaparece la obstrucción \(\max v_{\rm grupo}\le-1+2|\cos\theta_1|\). **No es un teorema sobre todas las monedas \(U(2)\) ni sobre todos los split-step.**
+
+## 4. Bloque de tres desplazamientos y evolución completa
+
+Sea un perfil \(0<t_x<1\), con
+\[
+\theta_x=\arccos\sqrt{t_x},\qquad
+W=S C(\theta)S C(\theta)S C(-2\theta),\qquad
+\boxed{U=L_-W^2}.
+\]
+Cada \(C(\cdot)\) se aplica localmente en el sitio en que está la excitación en esa etapa. El bloque \(W\) contiene **tres** desplazamientos condicionales, mientras que una actualización completa \(U\) contiene **seis**, más el desplazamiento global \(L_-\). Todos los factores son unitarios y de alcance finito.
+
+En una actualización, el soporte está dentro de \([-7,5]\); para los parámetros declarados abajo, los desplazamientos extremos tienen coeficientes no nulos. Así,
+\[
+C_{\rm micro}=[-7,5],\qquad
+\operatorname{supp}U^n\delta_x\subseteq[x-7n,x+5n].
+\]
+
+Tomamos el perfil congelado en el espacio
+\[
+\boxed{t_L(x)=\frac38+\frac1{16}\tanh(x/L),\quad L>0.}
+\]
+Sus límites son \(t_{\rm int}=5/16\), \(t_h=3/8\) y \(t_{\rm ext}=7/16\). No se ha fijado ni calculado un coeficiente de transmisión para ningún \(L\).
+
+## 5. Dispersión congelada y criterio cinemático
+
+Escribiendo \(t=\cos^2\theta\) y \(A=t(2t-1)\), la mitad de la traza del bloque homogéneo es exactamente
+\[
+\boxed{\cos E(k;t)=f_t(k)=A\cos3k+(1-A)\cos k}.
+\]
+Se puede obtener seleccionando el coeficiente de \(\cos3k\), igual al producto \(\cos(-2\theta)\cos^2\theta=A\), y usando \(W(0)=I\).
+
+Las fases de \(U\) son
+\[
+\Omega_\pm(k;t)=-k\pm2E(k;t).
+\]
+En \(k=0\) hay un nodo sin masa; su pendiente del bloque es
+\[
+c_{\rm IR}(t)=\sqrt{1+8A}=|4t-1|.
+\]
+Como todo el perfil satisface \(t>1/4\), la velocidad infrarroja saliente de \(U\) vale
+\[
+\boxed{v_{\rm IR,out}(t)=-1+2(4t-1)=8t-3}.
+\]
+Da \(-1/2,0,+1/2\) respectivamente en interior, horizonte y exterior. La otra rama infrarroja es entrante en las tres regiones.
+
+En \(k=\pi/2\), \(E=\pi/2\) y \(E'=1-4A\), por lo que
+\[
+\boxed{v_{\rm UV,out}(\pi/2;t)=1-8A(t)}.
+\]
+Los valores exactos son \(31/16,7/4,23/16\) respectivamente en interior, horizonte y exterior; todos son positivos y menores que el soporte derecho microscópico \(5\).
+
+Además, la fase \(\Omega_+(\pi/2;t)=\pi/2\) es independiente de \(t\). Por continuidad y compacidad existe un \(\omega_*<\pi/2\) suficientemente próximo y una rama \(k_+(t)<\pi/2\), no degenerada, con \(\Omega_+(k_+(t);t)=\omega_*\) y \(\partial_k\Omega_+>0\) en todo el perfil congelado. **Este es un resultado sobre el símbolo local; no demuestra transmisión estacionaria.**
+
+Precaución: el punto exacto \(k=\pi/2\) es una degeneración adicional de Floquet causada por \(W^2\). Antes de interpretar su vecindad como una corrección UV del *mismo* campo infrarrojo hay que auditar la posible especie adicional/doblamiento.
+
+## 6. Matriz de transferencia espacial exacta \(12\times12\)
+
+Para \(z=e^{i\omega}\) buscamos \(U\psi=z\psi\). En el orden de aplicación de las monedas, definimos
+\[
+(\beta_1,\ldots,\beta_6)=(-2\theta,\theta,\theta,-2\theta,\theta,\theta),
+\]
+\[
+q_1=\psi,\qquad q_{j+1}=SC(\beta_j)q_j\quad (1\le j\le6).
+\]
+Así \(q_7=W^2\psi\) y la ecuación estacionaria es exactamente
+\[
+q_7(x+1)=zq_1(x).
+\]
+
+Escribimos \(q_j(x)=(a_j(x),b_j(x))^T\) y elegimos
+\[
+\boxed{
+Y_x=(a_1(x),\ldots,a_6(x),b_1(x-1),\ldots,b_6(x-1))^T.
+}
+\]
+Poniendo \(c_j(x)=\cos\beta_j(x)\), \(s_j(x)=\sin\beta_j(x)\), para \(1\le j\le5\) se obtienen las diez filas
+\[
+a_{j+1}(x+1)=\frac{a_j(x)-s_j(x)b_{j+1}(x-1)}{c_j(x)},
+\]
+\[
+b_j(x)=\frac{b_{j+1}(x-1)-s_j(x)a_j(x)}{c_j(x)}.
+\]
+Las dos filas de cierre son
+\[
+b_6(x)=\frac{c_6(x)a_6(x)-za_1(x)}{s_6(x)},
+\]
+\[
+a_1(x+1)=\frac{a_6(x+1)/z-s_6(x+1)b_1(x-1)}{c_6(x+1)}.
+\]
+
+Por tanto \(Y_{x+1}=M_x(z)Y_x\), donde **todas** las entradas de \(M_x\) quedan dadas por las doce filas anteriores. Para ofrecer además una forma matricial compacta, sean \(E_{ij}\) las unidades matriciales \(6\times6\), y abreviemos \(c_j=c_j(x)\), \(s_j=s_j(x)\), \(c_+=c_6(x+1)\), \(s_+=s_6(x+1)\). Entonces
+\[
+\boxed{M_x(z)=\begin{pmatrix}P_x&Q_x\\R_x&H_x\end{pmatrix}},
+\]
+con bloques
+\[
+P_x=\sum_{j=1}^{5}\frac{E_{j+1,j}}{c_j}+\frac{E_{1,5}}{zc_+c_5},
+\]
+\[
+Q_x=-\sum_{j=1}^{5}\frac{s_j}{c_j}E_{j+1,j+1}
+-\frac{s_+}{c_+}E_{1,1}-\frac{s_5}{zc_+c_5}E_{1,6},
+\]
+\[
+R_x=-\sum_{j=1}^{5}\frac{s_j}{c_j}E_{j,j}
+-\frac{z}{s_6}E_{6,1}+\frac{c_6}{s_6}E_{6,6},
+\]
+\[
+H_x=\sum_{j=1}^{5}\frac{E_{j,j+1}}{c_j}.
+\]
+No se ha sustituido el perfil espacial por coeficientes congelados en esta matriz: aparecen exactamente los valores de moneda en \(x\) y \(x+1\).
+
+En \(5/16\le t\le7/16\), \(\sin\theta\), \(\cos\theta\) y \(\cos2\theta=2t-1\) son no nulos, así que todas las divisiones son legítimas.
+
+La eliminación por bloques da
+\[
+\boxed{
+\det M_x(z)=\frac{\cot\theta_x}{\cot\theta_{x+1}}.
+}
+\]
+En el medio homogéneo \(\det M=1\); en un intervalo el determinante del producto telescopa.
+
+### Comprobación homogénea
+
+Sea \(\lambda=e^{-ik}\), el multiplicador del vector espacial \(Y_{x+1}=\lambda Y_x\), y
+\[
+f_t(\lambda)=\frac A2(\lambda^3+\lambda^{-3})
++\frac{1-A}{2}(\lambda+\lambda^{-1}).
+\]
+La ecuación característica es
+\[
+\boxed{
+z^2\lambda^5-z\lambda^6[4f_t(\lambda)^2-2]+\lambda^7=0.
+}
+\]
+Es un polinomio de grado doce cuando \(A\ne0\), y coincide con la ecuación de Bloch de \(U(k)=e^{-ik}W(k)^2\). En particular, la matriz no debe confundirse con la fórmula obtenida reemplazando ingenuamente \(t\) por \(t(x)\) en el polinomio homogéneo: esa operación omitiría los desplazamientos entre monedas de sitios distintos.
+
+## 7. Transmisión: obligación abierta
+
+Para \(z=e^{i\omega_*}\), la matriz de transferencia de un tramo es
+\[
+\mathcal M_{m:n}(z)=M_n(z)M_{n-1}(z)\cdots M_m(z).
+\]
+Los dos límites \(x\to\pm\infty\) son matrices homogéneas diferentes. El problema requiere los subespacios propagantes y evanescentes de ambas matrices, una onda incidente desde el interior, ninguna incidente desde el exterior y normalización de flujo.
+
+Sea \(\mathcal T_L(\omega_*)\) la probabilidad física de transmisión resultante. Permanece abierto decidir
+\[
+\boxed{\mathcal T_L(\omega_*)>0.}
+\]
+La afirmación más fuerte \(\lim_{L\to\infty}\mathcal T_L(\omega_*)=1\) es solo una **conjetura**: la existencia de una raíz de Bloch saliente en cada medio congelado no controla automáticamente las amplitudes de conversión entre canales.
+
+## 8. Evidencias y controles existentes
+
+- Derivación algebraica directa de las etapas y cierre estacionario, escrita arriba. No auditada por otra familia.
+- Comprobaciones aritméticas propias de la matriz dispersiva homogénea y su determinante en los tres valores racionales del perfil: concuerdan a precisión flotante; no son certificados.
+- [Suprimido para la revisión ciega: comprobación numérica comunicada por otro modelo.]
+- Lectura de convenciones en el repositorio: la línea Thirring usa \(R\) hacia la derecha y \(L\) hacia la izquierda y ya reserva \(T_\pm\) para amplitudes. Se adopta aquí el nombre \(L_-\) para el desplazamiento, sin cambiar el operador. Diferentes líneas documentan distintas elecciones de signo Fourier; las definiciones de §2 son la fuente de verdad para esta nueva construcción.
+- Ninguna simulación temporal o cálculo estacionario del coeficiente \(\mathcal T_L\) se presenta como prueba.
+
+Antecedentes generales, sin pretensión de novedad: Di Molfetta, Brachet y Debbasch, *Phys. Rev. A* 88, 042301 (2013), DOI 10.1103/PhysRevA.88.042301; *Bounds on the dynamics of periodic quantum walks and emergence of the gapless and gapped Dirac equation*, *Phys. Rev. A* 97, 012116 (2018), DOI 10.1103/PhysRevA.97.012116; R. Tiedra de Aldecoa, *J. Funct. Anal.* 2020, DOI 10.1016/j.jfa.2020.108704 (teoría de dispersión unitaria, aplicación directa a esta regla aún no verificada); Bisio, Mosco y Perinotti, arXiv:1912.09768 (dispersión en tiempo discreto).
+
+## 9. Estado y próximo punto de control
+
+**CLOSED AS AUTHOR DERIVATION:** construcción unitaria local; símbolos congelados; desigualdad cinemática IR atrapado / alto número de onda saliente; rama local saliente a cuasienergía constante; matriz espacial exacta y chequeos algebraicos propios.
+
+**OPEN:** revisión independiente de la matriz y de todas las convenciones; existencia/identificación de la matriz de dispersión para el perfil tanh; \(\mathcal T_L(\omega_*)>0\); cota adiabática; interpretación de especies Floquet; comparación de originalidad; obtención de un perfil dinámico bajo una regla homogénea; computación universal e interacciones.
+
+**Siguiente compuerta:** revisión ciega de la equivalencia \(Y_{x+1}=M_x(z)Y_x\iff U\psi=z\psi\), su determinante y la dispersión homogénea, sin reclamar signo de transmisión. Ningún resultado queda promocionado por el solo hecho de estar documentado aquí.
+
+=== DOCUMENT 9: DISPERSIVE_HORIZON_FINITE_READOUT_GATE.md ===
+
+# Finite-L localized-emission readout
+
+Status OPEN. User-authorized numerical experiment. Parent e2d903b.
+The [exact walk](../reports/2026-11-26--dispersive-horizon-three-step-transfer.md)
+and [intermediate readout](DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md)
+fix the rule, the interval and the time. The question is the signed
+finite-size contrast for L in {16,24,32,40,48,64,80,96,128}.
+
+Use the frozen compact bump for both scales, with a configurable
+compact Gaussian alternative. Report equal real spin amplitudes
+as requested and, separately, the frozen outgoing spinor for the
+same bump. Read the closed integer window at floor((L/3) log L).
+Embed the entire finite causal support with extra padding, without
+periodic wrapping. Check norm conservation at every step. Verify a
+small instance through an independent site-by-site apply. Retain the
+implementation and measured probabilities with provenance.
+
+If either discrete sample is empty, the norm check fails, or the
+independent update disagrees, stop interpreting the affected run.
+The finite data describe the measured contrast at the declared L
+values. They do not decide convergence or an experimental threshold.
+
+=== DOCUMENT 10: 2026-12-01--dispersive-horizon-finite-readout.md ===
+
+# Finite-L localized-emission readout
+
+Preregistration d8e265908438b52fa3592859242d9a8dfdae874f.
+Implementation 72cf61a6f934cf41da2b47444f4e9e02e52024a9.
+Author numerical diagnostic. NOVELTY = OPEN.
+
+Run from the branch root with Python 3.12.3 and NumPy 1.26.4.
+
+```sh
+python3 -B scripts/compute_dispersive_horizon_finite_readout.py \
+  --csv reports/2026-12-01--dispersive-horizon-finite-readout.csv
+```
+
+[Full CSV](2026-12-01--dispersive-horizon-finite-readout.csv).
+SHA-256 b502f3640c733abc5d44a27d4f6c85a0fdb884ac4401965a66a706065a14773f.
+
+The default bump is the fixed witness of the intermediate readout contract.
+The equal case uses the real spinor (1,1)/sqrt(2) at every site. The outgoing
+case uses the sitewise spinor (cos theta, sin theta). Each sampled state is
+normalized independently at time zero. The update uses real float64
+arithmetic and exact-rule departures, with no spatial or time continuum
+approximation. The finite grid contains the initial support enlarged by
+the full microscopic cone [−7m_L,5m_L], the detector and eight padding
+sites at each end. Open shifts introduce no wraparound.
+
+The independent sparse source-site comparison passed for three updates
+on a complex spinor, and both extreme one-step displacements were
+verified. All production updates passed the per-step squared-norm check.
+The largest observed absolute drift was 3.109e-15, below the preset
+5e-12 cutoff. No state reached the padded endpoints.
+
+Delta P is negative at all nine declared L in both polarizations and
+is nonmonotone. At L=128 it is −0.01191870 for equal spin amplitudes and
+−0.01429889 for the outgoing spinor. The largest absolute contrast is
+at L=80 in both cases. The finite data do not determine the asymptotic
+limit. They yield no separation of 0.05 in this readout at the sampled
+sizes. The equal-amplitude case and the outgoing-branch case are
+different preparations, so only the latter uses the frozen analytic
+polarization. No asymptotic or experimental-threshold verdict follows.
+
+=== DOCUMENT 11: 2026-12-01--dispersive-horizon-finite-readout.csv ===
+
+L,m_L,profile,polarization,detector_left,detector_right,ell_1_3,P_1_3,ell_1_2,P_1_2,delta_P,norm_drift_1_3,norm_drift_1_2,grid_sites_1_3,grid_sites_1_2
+16,14,bump,equal,4,8,2.5198420997897464,0.06362842456078094,4.0,0.0639446901765553,-0.0003162656157743582,1.2212453270876722e-15,4.440892098500626e-16,185,185
+16,14,bump,outgoing,4,8,2.5198420997897464,0.0624350078672565,4.0,0.06358676513174813,-0.0011517572644916263,7.771561172376096e-16,6.661338147750939e-16,185,185
+24,25,bump,equal,5,9,2.8844991406148166,0.03628188923077143,4.898979485566356,0.040533559264012926,-0.004251670033241499,6.661338147750939e-16,4.440892098500626e-16,318,318
+24,25,bump,outgoing,5,9,2.8844991406148166,0.03524587393650987,4.898979485566356,0.04264561503054287,-0.007399741094033005,8.881784197001252e-16,4.440892098500626e-16,318,318
+32,36,bump,equal,6,11,3.1748021039363987,0.036454674754120876,5.656854249492381,0.036985511036023974,-0.0005308362819030979,6.661338147750939e-16,4.440892098500626e-16,450,450
+32,36,bump,outgoing,6,11,3.1748021039363987,0.03370035898203454,5.656854249492381,0.03920746742637308,-0.005507108444338542,8.881784197001252e-16,8.881784197001252e-16,450,450
+40,49,bump,equal,7,12,3.4199518933533937,0.020569538167046666,6.324555320336759,0.030699711799683307,-0.01013017363263664,1.1102230246251565e-15,6.661338147750939e-16,605,608
+40,49,bump,outgoing,7,12,3.4199518933533937,0.018539890236019194,6.324555320336759,0.03374270418109536,-0.015202813945076166,1.5543122344752192e-15,1.1102230246251565e-15,605,608
+48,61,bump,equal,7,13,3.634241185664279,0.016251715840291513,6.928203230275509,0.03500794135840859,-0.018756225518117075,8.881784197001252e-16,6.661338147750939e-16,750,752
+48,61,bump,outgoing,7,13,3.634241185664279,0.015426556526060745,6.928203230275509,0.038056754593152865,-0.02263019806709212,6.661338147750939e-16,4.440892098500626e-16,750,752
+64,88,bump,equal,8,16,3.9999999999999996,0.021243840108755668,8.0,0.03532856695969905,-0.01408472685094338,2.6645352591003757e-15,1.2212453270876722e-15,1073,1075
+64,88,bump,outgoing,8,16,3.9999999999999996,0.02043035567448245,8.0,0.038720965095075874,-0.018290609420593424,1.5543122344752192e-15,6.661338147750939e-16,1073,1075
+80,116,bump,equal,9,17,4.308869380063767,0.011344024278872485,8.94427190999916,0.0328555212099073,-0.021511496931034813,1.1102230246251565e-15,8.881784197001252e-16,1410,1412
+80,116,bump,outgoing,9,17,4.308869380063767,0.010944889032436067,8.94427190999916,0.036359935400370975,-0.02541504636793491,1.5543122344752192e-15,1.1102230246251565e-15,1410,1412
+96,146,bump,equal,10,19,4.5788569702133275,0.011308695811757905,9.797958971132712,0.028601479005840938,-0.017292783194083033,8.881784197001252e-16,1.7763568394002505e-15,1771,1773
+96,146,bump,outgoing,10,19,4.5788569702133275,0.010649501165593923,9.797958971132712,0.031724537240382995,-0.021075036074789073,1.3322676295501878e-15,1.3322676295501878e-15,1771,1773
+128,207,bump,equal,12,22,5.039684199579492,0.00787058078397607,11.313708498984761,0.019789278416163146,-0.011918697632187076,3.1086244689504383e-15,2.220446049250313e-15,2502,2505
+128,207,bump,outgoing,12,22,5.039684199579492,0.007592865562010928,11.313708498984761,0.021891759202614398,-0.01429889364060347,2.7755575615628914e-15,1.5543122344752192e-15,2502,2505
+
+=== DOCUMENT 12: compute_dispersive_horizon_finite_readout.py ===
+
+#!/usr/bin/env python3
+"""Finite detector readings for the inhomogeneous six-coin horizon walk."""
+
+import argparse
+import csv
+import math
+from pathlib import Path
+
+import numpy as np
+
+
+DEFAULT_LENGTHS = (16, 24, 32, 40, 48, 64, 80, 96, 128)
+PADDING = 8
+NORM_TOLERANCE = 5e-12
+
+
+def envelope(z, profile):
+    """Both profiles have strictly interior support in the rescaled coordinate."""
+    values = np.zeros_like(z)
+    if profile == "bump":
+        radius = 4 * (z + 1.5)
+        inside = np.abs(radius) < 1
+        values[inside] = np.exp(-1 / (1 - radius[inside] ** 2))
+    else:
+        radius = z + 3
+        inside = np.abs(radius) < 2
+        values[inside] = np.exp(-radius[inside] ** 2 / 2)
+    return values
+
+
+def angles(sites, length):
+    return np.arccos(np.sqrt(3 / 8 + np.tanh(sites / length) / 16))
+
+
+def make_coins(theta):
+    # Precompute exact-rule coefficients at the sites of departure.
+    return tuple((np.cos(beta), np.sin(beta)) for beta in (-2 * theta, theta, theta))
+
+
+def step(state, coins):
+    """Apply W twice, then L_-. Slices implement open boundaries."""
+    for cosine, sine in coins + coins:
+        up, down = state
+        shifted = np.zeros_like(state)
+        shifted[0, 1:] = (cosine * up - sine * down)[:-1]
+        shifted[1, :-1] = (sine * up + cosine * down)[1:]
+        state = shifted
+    result = np.zeros_like(state)
+    result[:, :-1] = state[:, 1:]
+    return result
+
+
+def reference_step(state, left, length):
+    """Independent sparse scatter by source site for the orientation check."""
+    support = np.flatnonzero(np.any(state != 0, axis=0))
+    field = {left + j: tuple(state[:, j]) for j in support}
+    for factor in (-2, 1, 1, -2, 1, 1):
+        next_field = {}
+        for site, (up, down) in field.items():
+            theta = math.acos(math.sqrt(3 / 8 + math.tanh(site / length) / 16))
+            cosine, sine = math.cos(factor * theta), math.sin(factor * theta)
+            next_field.setdefault(site + 1, [0, 0])[0] += cosine * up - sine * down
+            next_field.setdefault(site - 1, [0, 0])[1] += sine * up + cosine * down
+        field = next_field
+    result = np.zeros_like(state)
+    for site, spinor in field.items():
+        result[:, site - 1 - left] = spinor
+    return result
+
+
+def check_update():
+    sites = np.arange(-26, 27)
+    state = np.zeros((2, sites.size), dtype=np.complex128)
+    state[:, 24:29] = [[1j, 2, -3j, 4, 1], [1, -2j, 3, 0, 1j]]
+    state /= np.linalg.norm(state)
+    coins = make_coins(angles(sites, 16))
+    reference = state.copy()
+    for _ in range(3):
+        state = step(state, coins)
+        reference = reference_step(reference, int(sites[0]), 16)
+        np.testing.assert_allclose(state, reference, rtol=0, atol=2e-14)
+    # Verify both extreme displacements on a state that excites both spins.
+    impulse = np.zeros_like(state)
+    impulse[:, 26] = 1 / math.sqrt(2)
+    nonzero = sites[np.any(step(impulse, coins) != 0, axis=0)]
+    if (nonzero[0], nonzero[-1]) != (-7, 5):
+        raise AssertionError("unexpected one-step causal support")
+
+
+def norm_squared(state):
+    return float(np.sum(np.abs(state) ** 2))
+
+
+def readout(length, width, time, profile, polarization, window):
+    candidates = np.arange(math.floor(-5 * width), 0)
+    weights = envelope(candidates / width, profile)
+    support = candidates[weights != 0]
+    if support.size == 0:
+        raise ValueError(f"empty sampled {profile}, L={length}, width={width}")
+
+    # The full-step support can expand by seven sites left and five right.
+    # Eight extra sites cover every intermediate substep, including W²
+    # before the global left shift. The window itself is included as well.
+    left = min(int(support[0]) - 7 * time, window[0]) - PADDING
+    right = max(int(support[-1]) + 5 * time, window[1]) + PADDING
+    sites = np.arange(left, right + 1)
+    theta = angles(sites, length)
+    coins = make_coins(theta)
+    weights = envelope(sites / width, profile)
+    if polarization == "equal":
+        state = np.stack((weights, weights)) / math.sqrt(2)
+    elif polarization == "outgoing":
+        state = np.stack((weights * np.cos(theta), weights * np.sin(theta)))
+    else:
+        state = np.stack((weights, np.zeros_like(weights)))
+
+    state /= math.sqrt(norm_squared(state))
+    max_drift = 0.0
+    for instant in range(1, time + 1):
+        state = step(state, coins)
+        drift = abs(norm_squared(state) - 1.0)
+        if not math.isfinite(drift) or drift > NORM_TOLERANCE:
+            raise FloatingPointError(f"norm drift {drift} at step {instant} for L={length}")
+        if np.any(state[:, [0, -1]] != 0):
+            raise AssertionError(f"state reached the padded grid edge at L={length}")
+        max_drift = max(max_drift, drift)
+
+    detector = slice(window[0] - left, window[1] - left + 1)
+    return norm_squared(state[:, detector]), max_drift, sites.size
+
+
+def results(lengths, profile, polarizations):
+    for length in lengths:
+        if length < 2:
+            raise ValueError("L must be an integer of at least two")
+        time = math.floor((length / 3) * math.log(length))
+        window = (math.isqrt(length - 1) + 1, math.isqrt(4 * length))
+        narrow, wide = length ** (1 / 3), math.sqrt(length)
+        for polarization in polarizations:
+            p_narrow, drift_narrow, sites_narrow = readout(
+                length, narrow, time, profile, polarization, window)
+            p_wide, drift_wide, sites_wide = readout(
+                length, wide, time, profile, polarization, window)
+            yield dict(
+                L=length, m_L=time, profile=profile, polarization=polarization,
+                detector_left=window[0], detector_right=window[1],
+                ell_1_3=narrow, P_1_3=p_narrow, ell_1_2=wide, P_1_2=p_wide,
+                delta_P=p_narrow - p_wide, norm_drift_1_3=drift_narrow,
+                norm_drift_1_2=drift_wide, grid_sites_1_3=sites_narrow,
+                grid_sites_1_2=sites_wide,
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lengths", nargs="+", type=int, default=DEFAULT_LENGTHS)
+    parser.add_argument("--profile", choices=("bump", "gaussian"), default="bump")
+    parser.add_argument("--polarizations", nargs="+",
+                        choices=("equal", "outgoing", "up"), default=("equal", "outgoing"))
+    parser.add_argument("--csv", type=Path, help="Save full numerical results as CSV")
+    args = parser.parse_args()
+    check_update()
+    rows = list(results(args.lengths, args.profile, args.polarizations))
+    if args.csv:
+        with args.csv.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=rows[0], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+    print("polarization     L   m_L   ell_1/3       P_1/3   ell_1/2       P_1/2     delta_P")
+    for row in rows:
+        print("{polarization:12s} {L:5d} {m_L:5d} {ell_1_3:9.4f} {P_1_3:11.8f}"
+              " {ell_1_2:9.4f} {P_1_2:11.8f} {delta_P:11.8f}".format(**row))
+    max_drift = max(max(row["norm_drift_1_3"], row["norm_drift_1_2"]) for row in rows)
+    print(f"Max per-step absolute norm-squared drift: {max_drift:.3e}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,122 @@
 # CURRENT_STATE
 
-**Date:** 2026-11-27
+**Date:** 2026-12-03
+
+**Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
+The user authorized freezing
+theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md, frozen at the commit
+adding this entry (base 2c6a168). Two predictions under the inherited
+protocol with f_*: P0, zero readout for the walk V_{0,L} whose horizon
+cubic coefficient is cancelled by an added ten-factor commutator; P2,
+equal positive limits for horizon coefficients 35/32 and 35/16 after
+cubic rescaling of ℓ and m. A P2 PASS would test only the transfer of
+the cubic scalar reduction, not universality against higher orders.
+Step 0 authorized («adelante con el paso 0») and executed:
+reports/2026-12-03--dispersive-horizon-cubic-readout-step0.md, verifier
+scripts/verify_dispersive_horizon_cubic_readout_step0.py, 39 checks,
+author verdict Step 0 PASS, unreviewed: at t = 3/8 the + sheet has
+Ω₊ = γ_ρk³ + O(k⁴), γ = (0, 35/32, 35/16), unchanged through k².
+Steps 1–2 authorized («adelante con los pasos 1 y 2») and executed:
+reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md, exact
+support scripts/verify_dispersive_horizon_cubic_readout_step2.py (15
+checks). Original author verdicts: **P0 PASS**
+(p_ex(V₀) → 0 at ℓ = L^{1/3}, m_L) and **P2 PASS** (V₁, V₂ converge to
+the same positive limit, τ → 35/48). Both rest on the A/B proof
+(Gemini-only review) and on the author's reading that it uses the scalar
+solution only through stated bounds. Review: OpenAI Codex, local, not
+blind (had the candidate's listed weak points; model version not
+recorded), reports/2026-12-03--dispersive-horizon-cubic-readout-codex-review.md
+(4477987): REPAIR_REQUIRED on bd9d64f. R1: three report displays had the
+wrong sign (constant term would add, not cancel); R2: off-horizon cubic
+coefficient is γ_orig(x) − s_ργ_h cos 2(θ_L−θ_h), so the frozen gate's
+values 435/256, −175/256 are wrong (gate bytes unchanged, corrected in
+the reports). Reviewer checked the A/B reuse, the zeroth-order U_L − I
+bound, the H⁗ bound and gave a C/K + o(1) momentum-tail bound; says the
+corrected argument supports P0 and P2. Repairs applied by the author
+(579c4e6). Bounded re-review by Grok (grok-4.7, revision-ciega sealed,
+one round, herramientas 4a4fcca), user «que lo haga Grok»:
+reports/reviews/2026-12-03-cubic-readout-repairs-grok/ on the repaired
+transfer report (sha256 8ac2a034…59cc): R1 PASS, R2 PASS, P0 supported,
+P2 supported; no further sign or factor error; reconstructed the q = 4
+H bound. Limits: the repaired report states the corrected sign, so the
+sign task was not blind to the answer; Grok accepted without
+reconstruction the route coefficients, the A/B q ≤ 3 summability, the
+U_L − I telescoping and the positivity of the scalar limit (list in its
+§5).
+
+**Promotion (2026-12-03).** The user delegated the promotion decision
+and asked to cover the inherited estimates before promotion. The
+wording of the delegation (given in the Codex session) is not in the
+record; the user confirmed it afterwards in the Claude Code session
+(«añade la cita de la delegación y sube la rama», 2026-12-03). Local
+Codex reconstruction in
+reports/2026-12-03--cubic-readout-inherited-estimates-audit.md (c6ce6ee)
+checks the retained route coefficients, zeroth-order U_L − I bound,
+summability of both A/B corrections including the primitive through
+q = 3, and strict positivity of the scalar limit. P0 and P2 are
+ESTABLISHED within the frozen protocol: for f_* at width L^{1/3}
+and m_L, V₀ has limiting readout zero while V₁ has positive limiting
+readout, and V₁ and V₂ have the same strictly positive limit at
+their respective cubic-rescaled widths and readout times. The
+reviews and their limits above remain part of the evidence record.
+This promotion is branch-local and concerns the declared intermediate
+window and witness. Higher-order scales, general universality,
+and NOVELTY remain OPEN.
+
+**Finite localized-emission readout — branch-local OPEN.** The user
+authorized the finite-size numerical protocol in
+theory/DISPERSIVE_HORIZON_FINITE_READOUT_GATE.md, frozen at the commit
+adding this entry. The protocol is a numerical diagnostic for the
+intermediate window. Executed in
+reports/2026-12-01--dispersive-horizon-finite-readout.md: Delta P < 0 at
+all nine L in {16,…,128}, no separation of 0.05. No asymptotic verdict.
+
+**Intermediate localized-emission readout — branch-local PASS (A and B),
+promoted 2026-12-02 by user decision «si».** Contract
+theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md (preregistration
+e2d903b), ending at the common readout I_L=[√L,2√L],
+m_L=⌊(L/3)log L⌋. Proof:
+reports/2026-12-01--localized-emission-intermediate-readout.md (6da6f0a,
+written with Codex, gpt-6.2-sol). Scope: for the exact walk
+U_L=L₋W² with t_L=3/8+tanh(x/L)/16, |p_ex−p_sc|=o(1) at ℓ=L^{1/3} and
+ℓ=L^{1/2} for each fixed admissible f; hence A (liminf p_ex>0 for f_*,
+and for each fixed nonzero admissible f) and B (p_ex→0 for each fixed
+admissible f).
+- Review: blind, Gemini (gemini-4-argon), two rounds,
+  reports/reviews/2026-12-02-intermediate-readout-deepseek/ (round 1,
+  0e1a5f1; redactions in REDACCION.md) and
+  reports/reviews/2026-12-02-intermediate-readout-gemini-r2/ (round 2,
+  b8b913b). Round 1 (no recorded reasoning tokens): B PASS, A REPAIR on a
+  sign of γ_h. Round 2 re-derived the expansion of e^{iΩ₊}: the objection
+  was the reviewer's convention error (Ω₊=vk+γk³, γ_h=+35/32, as in
+  reports/2026-11-27--dispersive-horizon-low-k-sheet-check.txt); final
+  verdicts A PASS, B PASS. Planned DeepSeek review not run (HTTP 402).
+- Limits: one reviewing house (Google); round-2 verdict reached after the
+  prompt pointed to the formulas of the objection; part of obligations
+  3–5, 7 rests on round 1; the Lean modules were not sent. The finite-L
+  contrast is not observed (entry above); the reviewer's explanation
+  (near-zero of Airy at the centre distance) is uncomputed.
+- Outside this result: macroscopic detector [L,2L] and n_L, half-line
+  transfer and its rate, (C3). NOVELTY = OPEN.
+
+**Localized-emission dynamic defect — branch-local OPEN.** User
+«Procede con la expansión» authorizes the analytic one-step calculation
+in theory/DISPERSIVE_HORIZON_DYNAMIC_DEFECT_GATE.md, frozen at the
+commit adding this entry. Propagation to the detector remains open.
+
+**Localized horizon emission — branch-local OPEN.** The user authorized
+freezing `theory/DISPERSIVE_HORIZON_LOCALIZED_EMISSION_GATE.md` with control B′.
+The contract is frozen at the commit adding this entry. Tests A and B
+concern one common scalar readout window and time. B′ separately tests
+total exterior mass at the second scale. Execution is pending separate
+authorization. NOVELTY = OPEN.
+
+**Auxiliary return-layer passage — branch-local OPEN.** User «autorizado»
+approved freezing and executing
+`theory/DISPERSIVE_HORIZON_AUXILIARY_PASSAGE_GATE.md`, frozen at the commit
+adding this entry. Base `dc9ef32`. The gate concerns the slow other-sheet
+mode in the walk with leads frozen at moving sections, at fixed positive
+μ = ωL. The full-profile matching and (C3) remain OPEN.
 
 **Dispersive-horizon channels gate chartered — 2026-11-26 (branch-local:
 `research/dispersive-horizon-channels`).** User decision «Autorizo
@@ -158,6 +274,44 @@ tanh profile of `reports/2026-11-26--dispersive-horizon-three-step-transfer.md`
       `T_RET_DECREASING_AT_COMPUTED_L`.** The charter is closed, with a
       balance in the report.
     - Not promoted. NOVELTY = OPEN.
+  - Merged into `main` 2026-11-27 (PR #32, `3774c0f`; user decision). Merging
+    is not promotion; no promotion yet (user «TODAVÍA NO»).
+  - Authorized: drafting an exploratory heuristic-prediction charter. The
+    first draft (`4c70757`, P1–P7) was superseded by a four-point draft
+    (`714b7dc`).
+- **Heuristic-prediction charter frozen 2026-11-27**
+  (`POST_RESULTS_EXPLORATORY`):
+  `theory/DISPERSIVE_HORIZON_HEURISTIC_PREDICTION_GATE.md`. User decision
+  «si» (design and thresholds approved as written).
+  - It tests X = 1/(1 + e^{4πωL}) against T_ret at four new points, N = 8L:
+    (s, L) = (1/80, 8), (1/40, 8), (1/80, 16), (1/40, 16). A truncation
+    control repeats (1/40, 16) at N = 192.
+  - A: ρ = T_ret/X ⊂ [0.8, 1.25] at every point; rejection if any ρ falls
+    outside [1/2, 2].
+  - B: the equal-ωL pair, as compatibility only.
+  - C (a functional law) is not testable here.
+  - Line verdicts: `HEURISTIC_WITHIN_TOLERANCE_AT_DECLARED_POINTS` /
+    `HEURISTIC_REJECTED_AT_DECLARED_POINTS` / `HEURISTIC_PARTIAL` /
+    `OPEN_AFTER_PREDICTION_TEST`.
+  - Verifier `scripts/verify_dispersive_horizon_heuristic_prediction.py`
+    was written on user authorization «1 autorizado» and committed before
+    any run; only `py_compile` has been done.
+  - Run 3 (`face673`, local WSL2) recorded after two failed runs (`858d1e7`,
+    `b319814`), neither of which reached a new point. Run 3 was beyond the
+    charter's single rerun, on a user decision with a prior harness test
+    (`13d83a9`).
+  - Report: `reports/2026-11-27--dispersive-horizon-heuristic-prediction.md`.
+  - Author verdicts, PRELIMINARY: Q1–Q4 `WITHIN_TOLERANCE`, with
+    ρ = 1.055, 1.037, 1.031 and 0.864; B `SCALING_CONSISTENT` (r = 1.0067);
+    Q4′ `TRUNCATION_CONTROLLED`.
+  - Line candidate: **`HEURISTIC_WITHIN_TOLERANCE_AT_DECLARED_POINTS`**.
+  - Not reviewed; not promoted. NOVELTY = OPEN.
+  - Not authorized: review sending (Astra 6.2 + Grok) and promotion.
+- **Turning-point conjecture note** (not a charter, `OPEN`):
+  `theory/DISPERSIVE_HORIZON_TURNING_POINT_CONJECTURE.md`.
+  - Amendment 1: statement repair after Astra 6.2 (web).
+  - Amendment 2: cross-sheet decoupling as the central obligation; the
+    observed leak is a risk for (C3).
   - Prior-art checks: `investigaciones/2026-11-26-dispersive-horizon-prior-art/comprobacion.md`.
 - TRANSMISSION = OPEN. NOVELTY = OPEN. Nothing here changes any other front.
 - Merge into `main` authorized by the user on 2026-11-27 (same message).

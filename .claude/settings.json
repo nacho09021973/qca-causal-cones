@@ -78,6 +78,10 @@
       "Bash(python3 -B scripts/verify_dispersive_horizon_transfer_matrix.py)",
       "Bash(python3 scripts/verify_dispersive_horizon_transfer_repairs.py)",
       "Bash(python3 -B scripts/verify_dispersive_horizon_transfer_repairs.py)",
+      "Bash(python3 scripts/verify_dispersive_horizon_cubic_readout_step0.py)",
+      "Bash(python3 -B scripts/verify_dispersive_horizon_cubic_readout_step0.py)",
+      "Bash(python3 scripts/verify_dispersive_horizon_cubic_readout_step2.py)",
+      "Bash(python3 -B scripts/verify_dispersive_horizon_cubic_readout_step2.py)",
       "Bash(python3 scripts/verify_dispersive_horizon_transfer_amendment2.py)",
       "Bash(python3 -B scripts/verify_dispersive_horizon_transfer_amendment2.py)",
       "Bash(python3 scripts/verify_dispersive_horizon_channels.py)",
@@ -91,7 +95,9 @@
       "Bash(python3 scripts/verify_dispersive_horizon_frequency_finite_l.py)",
       "Bash(python3 -B scripts/verify_dispersive_horizon_frequency_finite_l.py)",
       "Bash(python3 scripts/verify_dispersive_horizon_turning_branch.py)",
-      "Bash(python3 -B scripts/verify_dispersive_horizon_turning_branch.py)"
+      "Bash(python3 -B scripts/verify_dispersive_horizon_turning_branch.py)",
+      "Bash(python3 scripts/verify_dispersive_horizon_heuristic_prediction.py)",
+      "Bash(python3 -B scripts/verify_dispersive_horizon_heuristic_prediction.py)"
     ]
   }
 }
