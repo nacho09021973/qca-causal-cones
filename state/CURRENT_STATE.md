@@ -1,6 +1,19 @@
 # CURRENT_STATE
 
-**Date:** 2026-12-02
+**Date:** 2026-12-03
+
+**Cubic dispersion and the intermediate readout — branch-local OPEN.**
+The user authorized freezing
+theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md, frozen at the commit
+adding this entry (base 2c6a168). Two predictions under the inherited
+protocol with f_*: P0, zero readout for the walk V_{0,L} whose horizon
+cubic coefficient is cancelled by an added ten-factor commutator; P2,
+equal positive limits for horizon coefficients 35/32 and 35/16 after
+cubic rescaling of ℓ and m. A P2 PASS would test only the transfer of
+the cubic scalar reduction, not universality against higher orders.
+No computation run; execution, including the Step 0 exact sign and
+band verifier, is not authorized. Review must come from a family other
+than Google. NOVELTY = OPEN.
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in
