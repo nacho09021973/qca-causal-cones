@@ -32,8 +32,18 @@ coefficient is γ_orig(x) − s_ργ_h cos 2(θ_L−θ_h), so the frozen gate's
 values 435/256, −175/256 are wrong (gate bytes unchanged, corrected in
 the reports). Reviewer checked the A/B reuse, the zeroth-order U_L − I
 bound, the H⁗ bound and gave a C/K + o(1) momentum-tail bound; says the
-corrected argument supports P0 and P2. Repairs applied by the author,
-not re-reviewed. P0, P2 remain PRELIMINARY. NOVELTY = OPEN.
+corrected argument supports P0 and P2. Repairs applied by the author
+(579c4e6). Bounded re-review by Grok (grok-4.7, revision-ciega sealed,
+one round, herramientas 4a4fcca), user «que lo haga Grok»:
+reports/reviews/2026-12-03-cubic-readout-repairs-grok/ on the repaired
+transfer report (sha256 8ac2a034…59cc): R1 PASS, R2 PASS, P0 supported,
+P2 supported; no further sign or factor error; reconstructed the q = 4
+H bound. Limits: the repaired report states the corrected sign, so the
+sign task was not blind to the answer; Grok accepted without
+reconstruction the route coefficients, the A/B q ≤ 3 summability, the
+U_L − I telescoping and the positivity of the scalar limit (list in its
+§5). P0, P2 remain PRELIMINARY; promotion is a separate user decision.
+NOVELTY = OPEN.
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in

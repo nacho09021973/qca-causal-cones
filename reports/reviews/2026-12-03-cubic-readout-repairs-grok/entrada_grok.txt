@@ -1,0 +1,1588 @@
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+# Independent mathematical review — repairs to a transfer proof (single round)
+
+You have no tools. Use only the attached documents. Keep the written answer
+under 4,000 words; if you run short, give the verdicts first.
+
+## Documents
+1. theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md — frozen contract.
+2. reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md — the
+   candidate proof, already repaired (repairs listed at its top).
+3. reports/2026-12-03--dispersive-horizon-cubic-readout-codex-review.md — the
+   earlier review that asked for the repairs (another model family).
+4. reports/2026-12-03--dispersive-horizon-cubic-readout-step0.md — Step 0 report.
+5. scripts/verify_dispersive_horizon_cubic_readout_step0.py and
+6. its output reports/2026-12-03--dispersive-horizon-cubic-readout-step0.txt.
+7. scripts/verify_dispersive_horizon_cubic_readout_step2.py and
+8. its output reports/2026-12-03--dispersive-horizon-cubic-readout-step2.txt.
+9. reports/2026-12-01--localized-emission-intermediate-readout.md — the
+   inherited A/B proof that Document 2 reuses.
+10. reports/2026-12-01--localized-emission-dynamic-defect.md — the inherited
+    local defect computation.
+
+Documents 2 and 4 were written with Claude; Document 3 with OpenAI Codex.
+Treat neither as authority: derive what you check.
+
+## Tasks
+1. **Sign, derived from scratch.** From the definitions in Documents 2 and 7
+   (convention z^d ↔ g(x−d), the moment M_3 of the kernel of Ĝ_ρ, the defect
+   convention r = Φ_{j+1} − V_ρΦ_j, and the target change from Document 10),
+   derive the sign of each of the two leading cubic terms in Document 2 §2:
+   the one from the first bracket and the one from −U_L(Ĝ_ρ−I)(u₊F). State
+   whether they cancel at the horizon. Then say whether the three displays
+   in Document 2 §2 as now printed agree with your derivation.
+2. **Off-horizon cubic coefficient.** Derive the cubic coefficient of the
+   local + sheet of V_ρ at a point where θ_L(x) ≠ θ_h. Say whether Repair 2
+   in Document 2 states it correctly, and whether the residual bound in §2–§3
+   of Document 2 uses the right quantity.
+3. **Completeness of the repairs.** Do the repairs leave any other sign,
+   factor or bound in Document 2 wrong? Check in particular the table in §3
+   and the endpoint arguments of §4.
+4. **One further check of your choice** among: the claim in Document 2 §0 that
+   the A/B proof uses the scalar solution only through the bounds (a)–(c); the
+   zeroth-order bound on U_L − I; the q = 4 bound on H. Say which one you
+   checked and how far you reconstructed it.
+5. List any step you accepted without reconstructing it.
+
+## Verdicts
+- Repairs R1 and R2: PASS / REPAIR_REQUIRED / FAIL, with reasons.
+- P0 and P2 under the frozen contract: supported / not supported / OPEN, with
+  the decisive step for each.
+
+=== DOCUMENT 1: DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md ===
+
+# Cubic dispersion and the exact intermediate readout
+
+**Frozen contract.** Status OPEN. NOVELTY = OPEN.
+Branch research/dispersive-horizon-channels.
+Base 2c6a16845713613e6acc7f0205df27de7673b971.
+The user authorized freezing (2026-12-03, «congélalo y haz commit del
+contrato»). Execution, including Step 0, requires separate
+authorization.
+
+## Basis and question
+
+The [intermediate-readout result](../reports/2026-12-01--localized-emission-intermediate-readout.md)
+(`6da6f0a`, promoted in `587ad51`) gives positive limiting readout at
+width \(L^{1/3}\) and vanishing readout at width \(L^{1/2}\) for the original
+walk under the [frozen protocol](DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md).
+The [state record](../state/CURRENT_STATE.md) documents one reviewing
+house (Google Gemini) in two rounds. The second prompt pointed to the
+formulas behind the sign objection. Parts of obligations 3–5 and 7 rest
+on round one. The finite-size diagnostic gives \(\Delta P<0\) at all nine
+tested sizes. The promoted result concerns the asymptotic comparison.
+
+The original A already establishes a positive readout where the
+first-order scalar equation gives zero. Ask whether a modified exact
+walk with zero horizon cubic coefficient realizes that zero readout
+at the original scale. Separately, ask whether two walks with different
+positive horizon cubic coefficients have the same limiting readout
+after cubic rescaling.
+
+## Candidate rules and preparation
+
+Write \(U_L=L_-W^2\) for the inherited walk with
+\(t_L(x)=3/8+\tanh(x/L)/16\). Use its symbol convention
+\(e^{+i\Omega_+}\) and its polarization \(u_\pm(x)\). Set
+\(Q_h=(u_+(0),u_-(0))\) in the phase convention of the inherited coin
+frame. Use a constant frame for every added shift. With the inherited
+sign of \(k\), define the Laurent symbols
+\[
+ S_X=e^{ikX},\qquad S_B=e^{ik(\cos\phi\,X+\sin\phi\,Z)},\qquad
+ G_\phi=[[S_X,S_B],S_X^{-1}],\qquad [A,B]=ABA^{-1}B^{-1},
+\]
+where \(X,Y,Z\) are the standard Pauli matrices. Each exponential is
+implemented by the two unit translations with the corresponding
+spectral projectors in this symbol convention. Define
+\(V_{\rho,L}=U_L Q_h G_{\phi_\rho}Q_h^\dagger\), with the rightmost
+operator acting first, \(\phi_\rho=\arcsin((1-\rho)35/128)\) on the
+principal branch, and \(\rho\in\{0,1,2\}\). For \(\rho=1\) use \(U_L\)
+directly. The proposed horizon coefficients are
+\(\gamma_\rho=\rho(35/32)\), subject to Step 0.
+
+**Ordering of \(G_\phi\).** The candidate discussed before this draft
+used \(G_\phi=[S_X,[S_X,S_B]]\) in the horizon frame. Both orderings
+give \(I-4i\sin\phi\,Zk^3+O(k^4)\) (hand expansion, not yet a
+certificate) and differ from order \(k^4\) on. This draft fixes the
+ordering above. No argument made for the earlier ordering is
+inherited; every obligation below concerns the ordering fixed here.
+
+**Quantifiers.** One spatial dimension, internal dimension 2, no
+symmetry group imposed. Each factor \(e^{ikA}\) is a conditional
+translation of range 1 and \(G_\phi\) has ten factors, so the range of
+\(V_{\rho,L}\) is at most the range of \(U_L\) plus 10. The rule is
+translation-variant only through \(t_L\) in \(U_L\); the added factor
+is translation-invariant.
+
+**Horizon-only cancellation.** \(G_\phi\) is uniform, whereas the
+cubic coefficient of \(U_L\) varies with \(t_L(x)\) (inherited sheet
+check: \(715/256\), \(35/32\), \(105/256\) at \(t=5/16,3/8,7/16\)).
+Hence for \(\rho=0\) the cubic coefficient is
+\(\gamma_{\rm orig}(x)-35/32\): zero at the horizon, \(O(|x|/L)\) near it,
+\(435/256\) at \(t=5/16\) and \(-175/256\) at \(t=7/16\), changing sign
+across the horizon. The \(\rho=0\) arm is not a walk without cubic
+dispersion; it only has zero cubic coefficient at the horizon.
+
+Use the inherited vacuum and normalized lattice sample of
+\(f(x/\ell)u_+(x)\), including its Fourier-tail condition. For the
+primary comparisons take exactly the fixed witness \(f_*\) of the
+inherited contract. Use the same profile and sitewise polarization
+in all arms. The observable is the squared norm after restriction to
+both spin components at the integer sites of \(I_L=[\sqrt L,2\sqrt L]\).
+
+- **Cancellation.** Compare \(\rho=0,1\) with \(\ell=L^{1/3}\) and
+  \(m_L=\lfloor (L/3)\log L\rfloor\) for both.
+- **Positive cubic comparison.** Compare \(\rho=1,2\) with
+  \(\ell_{\rho,L}=\rho^{1/3}L^{1/3}\) and
+  \(m_{\rho,L}=\lfloor(L/\kappa)\log(\sqrt L/\ell_{\rho,L})\rfloor\),
+  \(\kappa=1/2\), for sufficiently large integer \(L\). This choice
+  holds the final dilated width at \(\sqrt L\) up to time rounding.
+  The proposed scalar comparison uses the common cubic ratio
+  \(\gamma_\rho L/\ell_{\rho,L}^3\). Derive the scalar limits and
+  account for rounding and finite rescaled time before comparing
+  exact readouts.
+
+## Ordered obligations
+
+0. **Exact sign and band check.** After authorization, add a permanent
+   fail-closed verifier under `scripts/`, with its documented scope
+   and exact allowlist entries. At constant \(t=3/8\), construct the
+   inherited walk and the added shifts from their exact matrices.
+   Derive the analytic sheet from the first-order eigenproblem of
+   the symbol at (k=0) and transport its eigenvector to (Q_h).
+   Check the phase convention directly against the inherited
+   symbol. Extract the phase through degree three from the exact
+   characteristic equation with the branch fixed by its derivative.
+   Cross-check the cubic change by projecting the cubic matrix
+   perturbation onto the first-order eigenspace. Require unchanged
+   coefficients through degree two and exact cubic coefficients
+   (0,35/32,35/16) in the three arms. Stop if either derivation
+   fails to give those values.
+1. **Control the rest of the spectrum.** Bound the contribution
+   to the two-component detector from outside the shrinking
+   momentum region used in the scalar approximation. If using a
+   cutoff \(K/\ell\), quantify the error in the ordered limits
+   \(L\to\infty\), then \(K\to\infty\). Account for the complementary
+   polarization, interband conversion and possible additional
+   propagating channels of the modified symbol. A full-lattice
+   norm approximation by a trajectory with controlled tails also
+   discharges this obligation. Initial Fourier tails alone give
+   no bound on dynamically generated tails.
+2. **Transfer.** Derive the modified scalar trajectory and its
+   correction in the full spatial profile. In particular bound
+   \(U_L(Q_hG_{\phi_\rho}Q_h^\dagger-I)(u_- H_j)\), where \(H_j\)
+   is the primitive in the inherited corrected-trajectory proof.
+   Include the action on the other correction and on the main
+   polarized envelope, the variation of the local basis away
+   from the horizon, and the changed shift sites. The two sheets
+   are degenerate at \(k=0\) (\(\lambda_+(0)=U_{--}(0)\) in the inherited
+   proof), with \(O(k)\) splitting. The cubic sheet shift is a valid
+   first-order perturbation at the horizon only because
+   \(Q_hZQ_h^\dagger\) is diagonal in \((u_+(0),u_-(0))\). Away from the
+   horizon its off-diagonal part in \((u_+(x),u_-(x))\) is \(O(|x|/L)\);
+   bound the resulting interband term explicitly, both in the defect
+   and in the channel obligation. Establish
+   \(o(1)\) initial and final lifting errors and a summable global
+   defect, or bound the accumulated defect after propagation to
+   the detector. Any global bound used for the channel obligation
+   must control the full exact walk up to the stated readout.
+3. **Review.** Before requesting promotion, obtain an authorized
+   independent review from a family other than Google. Give it
+   the exact verifier, the branch and phase conventions, the
+   modified transfer proof and the dependence on inherited A/B.
+   Record the reviewed hashes and the actual scope of review.
+
+## Proposed verdicts and stopping rule
+
+The two predictions under test are:
+
+- **P0 (zero arm).** For \(\rho=0\), \(\ell=L^{1/3}\), \(m_L\) and \(f_*\),
+  the scalar equation with zero horizon cubic coefficient (pure
+  dilation, support left of \(x=0\)) predicts \(p_{\rm ex}\to0\).
+- **P2 (positive comparison).** For \(\rho=1,2\) with
+  \(\ell_{\rho,L},m_{\rho,L}\) and \(f_*\), the cubic scalar equation
+  predicts the same strictly positive limit in both arms.
+
+Record a separate verdict for each. P0 is **PASS** if
+\(p_{\rm ex}(V_{0,L})\to0\) is proved; together with the inherited A
+this gives two finite-range rules with the same first-order profile
+and different limiting readouts under one protocol. P2 is **PASS** if
+both exact probabilities are proved to converge to the same strictly
+positive limit. A proved \(\limsup p_{\rm ex}(V_{0,L})>0\) gives
+**COUNTEREXAMPLE_VERIFIED** for P0. A proved difference of limiting
+readouts for \(\rho=1,2\) gives **COUNTEREXAMPLE_VERIFIED** for P2.
+A common zero limit for \(\rho=1,2\) also fails P2 and must be
+recorded explicitly if proved.
+
+**Scope of a P2 PASS.** By construction the cubic scalar equation
+gives identical predictions in the two arms (same \(\gamma_\rho
+L/\ell_{\rho,L}^3\), same final width, same window in units of that
+width). A P2 PASS therefore shows only that the cubic scalar
+reduction transfers to a second rule. It does not test a universal
+law against higher-order changes. That test needs rules the cubic
+theory does not decide in advance, for example the same \(\gamma_h\)
+with a different \(k^4\) term or a different profile \(\gamma(x)\),
+and a new charter.
+
+**Abandoning the line.** Separately from the per-prediction verdicts:
+abandon this pair of candidate rules if Step 0 fails. If P0
+receives **COUNTEREXAMPLE_VERIFIED**, abandon the added-commutator
+construction as a route to the question "does the first-order profile
+fail to determine the readout between finite-range rules" in this
+protocol; other constructions would need a new charter, and this
+outcome says nothing about them. Abandon the
+proposed scalar transfer for an arm if an order-one discrepancy with
+its scalar detector prediction is proved. If estimates leave a required
+comparison undecided, close the first analytic attempt as
+**OPEN_AFTER_CUBIC_READOUT_ANALYSIS**, giving the surviving term,
+its scale and the missing inequality. A size sweep cannot settle
+these limiting verdicts.
+
+The zero-cubic case concerns only the declared width and time.
+The first surviving higher-order dispersion and its possible
+preparation scale remain open. The positive comparison is restricted
+to this pair of rules and the fixed witness.
+
+=== DOCUMENT 2: 2026-12-03--dispersive-horizon-cubic-readout-transfer.md ===
+
+# Cubic readout gate, Steps 1–2: channels and transfer for V₀ and V₂
+
+Preregistration: 9d08b76 (theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md).
+Step 0: reports/2026-12-03--dispersive-horizon-cubic-readout-step0.md (54e0127).
+User authorization: «adelante con los pasos 1 y 2» (2026-12-03).
+Author verdicts: **P0 PASS**, **P2 PASS**, both PRELIMINARY, unreviewed.
+Written with Claude (Opus 5.5). NOVELTY = OPEN.
+
+**Repairs after the Codex review** (reports/2026-12-03--dispersive-horizon-cubic-readout-codex-review.md,
+REPAIR_REQUIRED on bd9d64f; applied by the author, not re-reviewed):
+
+- **Repair 1 (R1, sign).** The defect is r = Φ_{j+1} − V_ρΦ_j and K1 gives
+  (Ĝ_ρ−I)g ≈ −s_ργ_hẐg‴, so −U_L(Ĝ_ρ−I)(u₊F) carries +s_ργ_h. The two
+  displays under "Second bracket on the main envelope" and the residual
+  under "Cancellation" (§2) printed −s_ργ_h; they now read +s_ργ_h. As
+  printed before, the constant terms would have added, not cancelled. With
+  the corrected signs the constant cancels and §3 bounds the residual.
+  The verifier was correct; the error was in the report's displays.
+- **Repair 2 (R2, cubic coefficient away from the horizon).** On the local
+  + sheet the cubic coefficient of V_ρ is
+  γ_orig(x) − s_ργ_h cos(2(θ_L(x) − θ_h)), the diagonal expectation of the
+  added k³ term (K2), not γ_orig(x) − s_ργ_h. The off-horizon values
+  435/256 and −175/256 in the frozen contract's "Horizon-only
+  cancellation" paragraph are therefore wrong; the frozen text is left
+  unchanged and corrected here. Correct values at t = 5/16, 7/16 are not
+  computed. The horizon value (0, 35/32, 35/16) and the transfer argument,
+  which already uses the local projection cos 2δ, are unaffected.
+
+Exact support: `scripts/verify_dispersive_horizon_cubic_readout_step2.py`
+(15 checks after the 39 of Step 0; output in
+`reports/2026-12-03--dispersive-horizon-cubic-readout-step2.txt`).
+Labels K1–K4 below refer to it.
+
+## 0. Inherited inputs and what is new
+
+Inherited, used as stated:
+
+- [I1] the reviewed local defect of the exact walk U_L on u₊F, with the
+  scalar target entering only through the generator
+  G_γ = −a∂ₓ − a′/2 + γ∂ₓ³, a = κx/L, in the terms
+  (γ − γ(t) + v³/6)F‴ and E_j
+  ([dynamic-defect report](2026-12-01--localized-emission-dynamic-defect.md),
+  section "Remainder in lattice norm and comparison with the scalar step");
+- [I2] the two corrections αF′ and H_j of the
+  [A/B proof](2026-12-01--localized-emission-intermediate-readout.md)
+  (6da6f0a), §§2–4, with their estimates, the sampling inequality
+  ‖g‖²_lat ≤ ‖g‖₂² + 2‖g‖₂‖g′‖₂ on translated lattices, and the endpoint
+  argument;
+- [I3] A: for f_*, |p_ex(U_L) − p_sc| = o(1) at ℓ = L^{1/3} and
+  liminf p_ex > 0 (branch-local PASS, Gemini only; see CURRENT_STATE).
+
+The A/B proof uses the scalar solution F only through: (a) uniform
+weighted Schwartz bounds ‖x^p∂^qF_s‖₂ ≤ C w_s^{p−q} and their L¹ analogues;
+(b) the time-step bounds ‖F_{j+1}−F_j‖, ‖∂_sF‖₂ ≤ C(L⁻¹ + |γ|w⁻³),
+‖F′_{j+1}−F′_j‖_lat ≤ C(L⁻¹w⁻¹ + |γ|w⁻⁴); (c) the time-one identity
+F_{j+1} = F + G_γF + E_j with ‖E_j‖ ≤ C(L⁻² + L⁻¹w⁻³ + γ²w⁻⁶). I checked
+§§2–4 of the A/B proof and the comparison section of [I1] for any other use
+and found none. With γ replaced by γ_ρ ∈ {0, 2γ_h} and ℓ by ℓ_ρ, (a)–(c)
+hold with the same form: for γ = 0, F is the explicit dilation
+w_s^{−1/2}f(x/w_s)/‖f‖₂ (K3 with γ = 0, K4); for γ = 2γ_h, F is the
+rescaled cubic multiplier at effective time τ in a compact interval (K3).
+
+New: the added factor Ĝ_ρ = Q_hG_{φ_ρ}Q_hᵀ, with V_ρ = U_LĜ_ρ, Ĝ acting
+first.
+
+## 1. The added factor in real space
+
+Write (Ĝ_ρg)(x) = Σ_{|d|≤8} K_d g(x−d) (z^d ↔ g(x−d), from
+S|x,↑⟩ = |x+1,↑⟩ with symbol e^{ik}). K1 certifies the moments
+Σ K_d(−d)ⁿ/n! = I, 0, 0, −s_ργ_hẐ for n = 0, 1, 2, 3, with s₀ = +1,
+s₂ = −1, Ẑ = Q_hZQ_hᵀ, γ_h = 35/32. Taylor's formula with integral
+remainder and the translated sampling inequality give, for smooth g,
+\[
+ \|(\hat G_\rho-I)g+s_\rho\gamma_h\hat Z g'''\|_{\rm lat}
+   \le C\sup_{|e|\le 8}\|g''''(\cdot+e)\|_{\rm lat},
+ \qquad
+ \|(\hat G_\rho-I)g\|_{\rm lat}\le C\sup_{|e|\le 8}\|g'''(\cdot+e)\|_{\rm lat}.
+ \tag{1.1}
+\]
+Ĝ_ρ is translation invariant, so there are no "changed shift sites"
+beyond the range 8 in (1.1). In the local frame, K2 gives
+u₊ᵀẐu₊ = cos 2δ and u₋ᵀẐu₊ = −sin 2δ, δ = θ_L(x) − θ_h, |δ| ≤ C|x|/L.
+
+## 2. Defect decomposition
+
+Let F = F^{(ρ)} be the scalar solution with γ_ρ and the inherited data
+F₀ = ℓ_ρ^{−1/2}f_*(x/ℓ_ρ)/‖f_*‖₂, and let
+Φ_j = u₊F_j + u₋(αF′_j + H_j) be built from it exactly as in [I2]
+(H_j from h_s = θ′_LF_s/v₋, M = L^{5/6}). The defect is
+\[
+ r^{(\rho)}_j=\Phi_{j+1}-V_\rho\Phi_j
+   =\big[\Phi_{j+1}-U_L\Phi_j\big]-U_L(\hat G_\rho-I)\Phi_j .
+ \tag{2.1}
+\]
+(Defect convention of [I1]: target minus update.)
+
+**First bracket.** By [I1]–[I2] with (a)–(c), the first bracket equals
+its A/B value with γ_h replaced by γ_ρ in the generator, up to summable
+terms. The only change is the term (γ_ρ − γ_h)F‴_j u₊ from
+(γ − γ(t) + v³/6)F‴; E_j and the time-step remainders keep their
+summable bounds. So the first bracket is
+\[
+ (\gamma_\rho-\gamma_h)\,u_+F_j''' + \rho_j^{\rm AB},\qquad
+ \sum_{j<m}\|\rho_j^{\rm AB}\|_{\rm lat}=o(1),
+\]
+with γ_ρ − γ_h = −γ_h (ρ = 0) and +γ_h (ρ = 2), i.e. −s_ργ_h.
+
+**Second bracket on the main envelope.** By (1.1) with g = u₊F_j,
+\[
+ -U_L(\hat G_\rho-I)(u_+F_j)= +s_\rho\gamma_h\,U_L\hat Z(u_+F_j)''' + R_j ,
+ \qquad \|R_j\|_{\rm lat}\le C\sup_e\|(u_+F_j)''''(\cdot+e)\|_{\rm lat},
+\]
+using ‖U_L‖ = 1. Expanding the product, (u₊F)⁗ = u₊F⁗ + O(L⁻¹)·(lower
+derivatives), so ‖R_j‖ ≤ C(w_j⁻⁴ + L⁻¹w_j⁻³). Likewise
+(u₊F)‴ = u₊F‴ + O(L⁻¹w⁻²). For the leading term, U_L − I on a smooth
+slowly varying input g satisfies
+‖(U_L−I)g‖_lat ≤ C sup_{|d|≤7}‖g′(·+d)‖_lat + CL⁻¹‖g‖_lat (frozen symbol
+U(0) = I, Step 0 S2; coin and spinor products telescoped against frozen
+ones with factor differences O(L⁻¹), as in A/B §3). Hence
+\[
+ -U_L(\hat G_\rho-I)(u_+F_j)= +s_\rho\gamma_h\big(\cos 2\delta\,u_+
+   -\sin 2\delta\,u_-\big)F_j''' + R'_j ,
+ \quad \|R'_j\|_{\rm lat}\le C(w_j^{-4}+L^{-1}w_j^{-2}).
+\]
+
+**Cancellation.** Adding the two leading terms, −s_ργ_h u₊F‴ from the first bracket and
++s_ργ_hẐu₊F‴ from the second,
+\[
+ +s_\rho\gamma_h\big[(\cos 2\delta-1)\,u_+-\sin 2\delta\,u_-\big]F_j''' .
+\]
+The constant parts cancel exactly; this is the real-space form of Step 0
+(S4, S6) and of K1. What remains has coefficients O(δ²) and O(|δ|), so,
+by the weighted bounds (a) and sampling, its lattice norm is at most
+C(L⁻²‖x²F‴‖ + L⁻¹‖xF‴‖) ≤ C(L⁻²w_j⁻¹ + L⁻¹w_j⁻²). This term is the
+interband coupling away from the horizon named in obligation 2.
+
+**Second bracket on the corrections.** By (1.1), second form, and
+unitarity of U_L:
+
+- on u₋αF′_j: ‖(u₋αF′)‴‖_lat ≤ C(w_j⁻⁴ + L⁻¹w_j⁻³);
+- on u₋H_j: ‖(u₋H)‴‖_lat ≤ C(‖H‴‖ + L⁻¹‖H″‖ + L⁻²‖H′‖ + L⁻³‖H‖)_lat.
+  The A/B bounds ‖H^{(q)}‖₂ ≤ CL⁻¹(w^{1−q} + √w M^{1/2−q}) extend to
+  q = 4 by the same derivation (H⁗ = h‴ − aρ_M‴, ‖h‴‖₂ ≤ CL⁻¹w⁻³ since
+  θ′_L/v₋ has p-th derivative O(L^{−1−p}), and |a|‖ρ_M‴‖₂ ≤
+  CL⁻¹√w M^{−7/2}). With the sampling inequality,
+  ‖H‴‖_lat ≤ CL⁻¹(w⁻² + √w M^{−5/2}), ‖H″‖_lat ≤ CL⁻¹(w⁻¹ + √w M^{−3/2}),
+  ‖H′‖_lat ≤ CL⁻¹, ‖H‖_lat ≤ CL^{−1/4}.
+
+## 3. Sums
+
+Through the readout, m ≤ CL log L, ℓ_ρ ≤ w_j ≤ √L, and Σ_j w_j^{−q} =
+O(Lℓ^{−q}) for q > 0. With ℓ ≍ L^{1/3}:
+
+| term | per step | sum over j < m |
+| --- | --- | --- |
+| R′_j, (u₋αF′)‴ | w⁻⁴ + L⁻¹w⁻² | O(L^{−1/3}) |
+| interband, O(δ), O(δ²) | L⁻¹w⁻² + L⁻²w⁻¹ | O(L^{−2/3}) |
+| H‴ | L⁻¹(w⁻² + √w M^{−5/2}) | O(L^{−2/3} + L^{−11/6} log L) |
+| L⁻¹H″ | L⁻²(w⁻¹ + √w M^{−3/2}) | O(L^{−4/3} + L^{−2} log L) |
+| L⁻²H′, L⁻³H | L⁻³, L^{−13/4} | O(L^{−2} log L) |
+| ρ^{AB} | inherited | o(1) |
+
+So Σ_{j<m}‖r_j^{(ρ)}‖_lat = o(1) for ρ = 0 and ρ = 2.
+
+## 4. Endpoints, Step 1, and verdicts
+
+Initial lifting: the A/B estimate applies unchanged (raw versus
+normalized sample O(ℓ⁻¹); corrections O(w₀⁻¹ + L⁻¹√(Mℓ))). V_ρ is
+unitary, so the discrete Duhamel identity gives
+‖V_ρ^{m}ψ − Φ_m‖_lat = o(1) in the full two-component lattice norm.
+
+**Step 1 (channels).** The gate allows a full-lattice approximation by a
+trajectory with controlled tails to discharge Step 1. The bound above is
+in the full ℓ²(ℤ)⊗ℂ² norm of the exact walk. So it controls the
+complementary polarization, interband conversion, any further
+propagating channel of V_ρ, and dynamically generated momentum tails up
+to m. No separate cutoff argument is used.
+
+**P0 (ρ = 0, ℓ = L^{1/3}, m_L).** F^{(0)}_m is supported in
+(−2w_m, −w_m) with w_m ≤ √L, so u₊F_m and u₋αF′_m vanish on
+I_L = [√L, 2√L]. Only u₋H_m remains, with ‖H_m‖_lat ≤
+CL⁻¹√(Mw_m) = O(L^{−1/3}). Hence p_ex(V₀) ≤ (O(L^{−1/3}) + o(1))² → 0.
+**P0 PASS** (author). Together with [I3], two finite-range rules with
+the same horizon velocity profile and polarization through first order
+(Step 0 S5: V₀ − U = O(k³)) give different limiting readouts under one
+protocol.
+
+**P2 (ρ = 1, 2, ℓ_ρ = ρ^{1/3}L^{1/3}, m_ρ).** The endpoint argument of
+[I2] gives |p_ex(V₂) − p_sc^{(2)}| = o(1). By K3, p_sc^{(ρ)} =
+∫_{√L/w_m}^{2√L/w_m}|g(τ_m, y)|²dy with g the cubic evolution of
+f_*/‖f_*‖₂. With the floor in m_ρ, w_m = √L e^{−κε/L}, ε ∈ [0, 1), so
+the endpoints tend to 1 and 2. By K4, τ_m → 35/48 in both arms. L²
+continuity of the cubic multiplier in τ then gives
+p_sc^{(ρ)} → ∫₁²|g(35/48, y)|²dy for ρ = 1, 2. For ρ = 1 this is the
+limit of p_ex(U_L) by [I3], and it is strictly positive by [I3]. So both
+exact probabilities converge to the same strictly positive limit.
+**P2 PASS** (author).
+
+## 5. Limits and points for review
+
+- **Scope of P2.** By construction the cubic scalar equation predicts
+  the same limit in both arms (gate text). P2 PASS shows that this
+  reduction transfers to a second rule; it is not a universality test.
+- **P0 scope.** Only the declared width L^{1/3}, time m_L and witness.
+  The ρ = 0 walk has nonzero cubic coefficient away from the horizon
+  (gate text, corrected in Repair 2 below) and an unknown leading
+  higher-order dispersion at the
+  horizon; neither was computed.
+- **Dependence on [I3].** Both verdicts rest on the A/B proof, reviewed
+  only by Gemini, with the limits recorded in CURRENT_STATE. An error
+  there propagates here.
+- **The reuse claim in §0** (F enters the A/B proof only through
+  (a)–(c)) is a reading of the A/B text by the author. A reviewer should
+  check it first.
+- **The U_L − I estimate** on slowly varying input is stated in A/B §3
+  for first-order retention on u₋H. Here it is used at zeroth order on
+  Ẑu₊F‴. A reviewer should check the telescoping constant.
+- **The H bound at q = 4** is an extension, not inherited.
+- A sign error in the author's hand value of u₋ᵀẐu₊ (+ instead of −)
+  was caught by K2 before this report. Only |u₋ᵀẐu₊| ≤ 2|δ| is used.
+- Review (Step 3) must come from a family other than Google, with
+  the user's permission.
+
+=== DOCUMENT 3: 2026-12-03--dispersive-horizon-cubic-readout-codex-review.md ===
+
+# Independent review of the cubic readout transfer
+
+Reviewer: OpenAI Codex, independent of the Claude author of the
+candidate. Local review with access to the candidate and its stated
+weak points. Candidate base: `bd9d64f9e481ad675abe8605fe3e2ef9d3d38e2c`.
+Contract: `9d08b76`. Reviewed transfer report SHA256:
+`e9d057ad181e1ad6c1e34a3fd7c9b93b2da7e5f1cce1e18f7ade9d860f160970`.
+
+**Review verdict: REPAIR_REQUIRED.** The corrected transfer argument
+supports P0 and P2 under the frozen protocol. Three displayed signs in
+the transfer argument and the description of the frozen cubic
+coefficient away from the horizon require correction. The review
+does not promote either result.
+
+Verification run at the candidate base: the Step 2 verifier exited
+zero, with 39 Step 0 checks followed by 15 Step 2 checks. This covers
+the exact algebra and scalar rescaling identities, with the
+transfer estimates reviewed analytically below.
+
+## R1. Sign through the defect decomposition
+
+With the symbol convention \(z\leftrightarrow g(x-1)\), the cubic
+symbol \(-i s_\rho\gamma_h Z k^3\) corresponds to
+\(-s_\rho\gamma_h \hat Z\partial_x^3\). This follows either from the
+Taylor moment in K1 or directly from \(k=i\partial_x\). The definition
+of \(r=\Phi_{j+1}-V_\rho\Phi_j\) therefore gives
+\[
+ -U_L(\hat G_\rho-I)(u_+F)
+ = +s_\rho\gamma_h U_L\hat Z(u_+F)''' + R .
+\]
+Both displays under “Second bracket on the main envelope” in §2
+need a plus sign. The residual under “Cancellation” in the same
+section also has prefactor \(+s_\rho\gamma_h\), since the inherited
+bracket has coefficient \(-s_\rho\gamma_h\). The printed negative
+signs in the two second-bracket displays would double the constant
+term, with an order-one accumulated bound at \(\ell=L^{1/3}\).
+With the corrected signs the constant cancels and the bound in
+§3 applies to the residual. The verifier's K1 moment is correct.
+
+## R2. Cubic phase of the frozen symbol away from the horizon
+
+The contract's “Horizon-only cancellation” paragraph and the Step 0
+report's “Limits” give \(\gamma_{\rm orig}(x)-\gamma_h\) for the
+\(\rho=0\) walk. With the local first-order eigenvector \(u_+(x)\),
+the actual frozen phase shift is
+\[
+ \gamma_{\rho,+}(x)
+ = \gamma_{\rm orig}(x)-s_\rho\gamma_h\cos(2(\theta_L(x)-\theta_h)).
+\]
+To see this, divide the perturbation of the symbol by \(ik\) and
+regard the resulting \(O(k^2)\) change as a perturbation of the
+simple first-order velocity eigenvalue. Its coefficient is the
+diagonal expectation of \(-s_\rho\gamma_h\hat Z\), as also given
+by K2. The off-diagonal part can only affect the phase at higher orders.
+Diagonality at the horizon simplifies the expectation but is not
+required for the first-order eigenvalue perturbation formula.
+The horizon value is unchanged. The two stated asymptotic
+coefficients away from the horizon must be corrected accordingly.
+As the premise appears in a frozen contract, record the correction
+explicitly without silently editing the frozen text. The transfer
+report already uses the local projection and bounds its difference
+from the constant horizon value.
+
+## Reuse of A/B and the two added analytic bounds
+
+I traced the reuse through the local-defect comparison and §§2–4
+of the inherited report. The route expansion is independent of
+the scalar target. In the comparison with the scalar one-step
+solution, the new degree-three term is
+\((\gamma_\rho-\gamma_h)u_+F'''\). The time remainder follows by
+applying the generator twice: two dilation terms give \(L^{-2}\),
+the mixed terms \(L^{-1}w^{-3}\), and two dispersion terms
+\(w^{-6}\), up to constants for the fixed arms. The fourth and
+higher spatial derivatives of the profile-weighted envelope remain
+controlled by compact cubic time and Schwartz seminorms. In A/B §2
+the time difference on \(\alpha F'\) sums to
+\(O(\ell^{-1}+L\ell^{-4})\). The spatial cancellations in that
+section use \(D,B_c,v,v_-\) only. In A/B §3 the needed weighted
+\(L^1\) bound on \(\partial_s F\) follows directly from the
+same generator and weighted Schwartz estimates. In particular
+the time difference of the mean-subtracted primitive sums to
+\(O(L^{-1}\sqrt{MW}+\sqrt M\,\ell^{-5/2})\) and its broad bump
+residual to \(O(\sqrt{W/M})\), where \(W=O(\sqrt L)\). All vanish.
+The sampling and endpoint arguments are unchanged as estimates.
+This tests the reuse, without treating the candidate's assertion
+as evidence.
+
+For the zeroth-order bound write the finite route update as
+\(\sum_d A_d(x)g(x-d)\). Freezing the coins at arrival coordinate
+\(x\) gives coefficients \(A_d^{\rm fr}(x)\) with
+\(\sum_d A_d^{\rm fr}(x)=I\). Each route differs from its frozen
+product by \(O(L^{-1})\) uniformly because its coin sites are a
+bounded displacement from \(x\) and the factors have bounded
+norms. Thus \(\sum_d(A_d-A_d^{\rm fr})g(x-d)\) is bounded by
+\(C L^{-1}\|g\|_{\rm lat}\) using invariance under integer shifts.
+The remaining differences \(g(x-d)-g(x)\) are bounded by integrating
+\(g'\) over a bounded shift. This proves the claimed estimate for
+arbitrary smooth spinor input, including \(g=\hat Zu_+F'''\).
+Sampling the product gives the requisite \(O(w^{-4}+L^{-1}w^{-3})\)
+bound for \(g'\).
+
+For the fourth derivative put \(b=\theta_L'/v_-\).
+The product rule in \(h'''=(b F)'''\), with
+\(\|b^{(p)}\|_\infty\le C L^{-1-p}\), gives
+\(\|h'''\|_2\le C L^{-1}w^{-3}\) since \(w=O(\sqrt L)\).
+The scaled bump satisfies \(\|\rho_M'''\|_2=M^{-7/2}\|\rho'''\|_2\).
+Consequently \(\|H^{(4)}\|_2\le C L^{-1}(w^{-3}+\sqrt w M^{-7/2})\).
+The \(q=4\) bound is dominated by the \(q=3\) bound for \(w,M\ge1\),
+so the translated sampling estimate yields the claimed lattice bound
+for \(H'''\). This also verifies that all four derivatives in
+the Taylor remainder on the main envelope and all translated
+third derivatives on the corrections are admissible.
+
+## Channels and readout
+
+For Step 1, the global defect bound holds uniformly at every
+intermediate integer time by the partial Duhamel sums. To make
+the tail assertion explicit, sample \(u_+F\) and take one lattice
+difference. Its norm is \(O(w^{-1}+L^{-1})\) by the translated
+sampling bound on \((u_+F)'\). Discrete Plancherel bounds the
+mass in amplitude norm at \(|k|>K/\ell\) by \(C/K\), uniformly
+in time, because the difference multiplier is \(e^{ik}-1\),
+\(w\ge\ell\), and \(|e^{ik}-1|\ge 2|k|/\pi\) on the Brillouin
+zone. Both lift corrections are uniformly \(o(1)\) in norm.
+Thus the exact state has the same ordered tail bound
+\(C/K+o(1)\). The full-norm estimate controls the effect on the
+chosen detector of any omitted modes without a classification of
+the modified spectrum.
+
+For P0, the pure-dilation support and its derivatives remain on
+the negative half-line. The final primitive has norm \(O(L^{-1/3})\),
+and the transfer error is \(o(1)\). For P2, at the floored time
+\(w_m/\sqrt L=1+O(L^{-1})\). The effective time is
+\(\gamma_\rho L(1-(\ell_\rho/w_m)^3)/(3\kappa\ell_\rho^3)\),
+which tends to \(35/48\) for both arms. Strong \(L^2\) continuity
+of the cubic multiplier and absolute continuity of the integral
+over the moving endpoints give convergence to the common window
+mass. Its strict positivity is the inherited scalar positivity
+for the fixed witness. These conclusions concern only the frozen
+intermediate readout. The inherited A/B promotion retains its
+recorded review limitations.
+
+=== DOCUMENT 4: 2026-12-03--dispersive-horizon-cubic-readout-step0.md ===
+
+# Cubic readout gate, Step 0: sheet, sign and cubic coefficients
+
+Preregistration: 9d08b76 (theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md).
+User authorization: «adelante con el paso 0» (2026-12-03), Step 0 only.
+Author verdict: **Step 0 PASS**, unreviewed. Steps 1–3 not started.
+NOVELTY = OPEN.
+
+## Result
+
+Verifier: `scripts/verify_dispersive_horizon_cubic_readout_step0.py`,
+39 checks, exit 0; output with the script's SHA256 in
+`reports/2026-12-03--dispersive-horizon-cubic-readout-step0.txt`.
+
+At constant t = 3/8, in the inherited conventions (C(β)=e^{-iβσ_y},
+S(k)=diag(e^{ik},e^{-ik}), L₋(k)=e^{-ik}, eigenvalues e^{+iΩ}):
+
+- The symbol reproduces the inherited dispersion relation, and the + sheet
+  is the slope-0 branch of the first-order eigenproblem at the degenerate
+  point U(0)=I, with eigenvector u₊=C(θ_h)e₁. Hence Q_h=C(θ_h), real.
+- G_φ = I − 4i sinφ Z k³ + O(k⁴) exactly; its Laurent degree is 8, below
+  the gate's stated bound of 10.
+- Characteristic equation route: Ω₊ = γ_ρk³ + O(k⁴) with
+  γ = (0, 35/32, 35/16) for ρ = 0, 1, 2; linear and quadratic coefficients
+  are zero in all three arms, and V_ρ − U = O(k³) as matrices.
+- Projection route: Δγ = −35/32 (ρ=0), +35/32 (ρ=2); the k³ matrix
+  coefficient is diagonal in (u₊(0), u₋(0)).
+
+So the added factor cancels the horizon cubic coefficient in the e^{+iΩ}
+convention rather than doubling it, and the ρ=1 arm reproduces the
+inherited 35/32 (reports/2026-11-27--dispersive-horizon-low-k-sheet-check.txt)
+from the matrix symbol, a route independent of that check's scalar series.
+The gate's stop condition for Step 0 is not triggered.
+
+## Limits
+
+- Only t = 3/8. Away from the horizon the cubic coefficient of V₀ is
+  γ_orig(x) − (35/32) cos(2(θ_L(x) − θ_h)), not γ_orig(x) − 35/32 as
+  first written here and in the gate text (correction after the Codex
+  review, R2; see the transfer report, Repair 2). Not computed here.
+- Both routes are run by the same program written by the same author
+  (Claude); they are not an independent check of each other's inputs.
+- Range: the gate's bound "range of U_L plus 10" holds; the computed
+  Laurent degree 8 is sharper but is not used.
+- Nothing here bears on Steps 1–3 (channels, transfer with H_j, detector).
+
+=== DOCUMENT 5: verify_dispersive_horizon_cubic_readout_step0.py ===
+
+"""Exact verifier for Step 0 of theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md
+(frozen at 9d08b76): sheet, sign and cubic coefficients of the three arms
+
+    V_rho(k) = U(k) Q_h G_{phi_rho}(k) Q_h^dagger,   rho in {0, 1, 2},
+
+at constant t = 3/8, with sin(phi_rho) = (1 - rho) 35/128.
+
+Inherited definitions (reports/2026-11-26--dispersive-horizon-three-step-transfer.md
+Sec. 2 and Sec. 4), restated here, not imported:
+    C(beta) = exp(-i beta sigma_y),  S(k) = diag(e^{ik}, e^{-ik}),
+    L_-(k) = e^{-ik} I,  W = S C(theta) S C(theta) S C(-2 theta),
+    U = L_- W^2,  t = cos(theta)^2,  Floquet eigenvalues written e^{+i Omega}.
+Gate definitions: S_A(k) = e^{ikA} implemented as e^{ik} P_+^A + e^{-ik} P_-^A
+(the conditional shift of S in the eigenbasis of A), B = cos(phi) X + sin(phi) Z,
+G_phi = [[S_X, S_B], S_X^{-1}], [A, B] = A B A^{-1} B^{-1},
+Q_h = (u_+(0), u_-(0)) with u_pm = C(theta) e_pm (dynamic-defect report).
+
+All symbols are Laurent polynomials in z = e^{ik} with entries in
+Q(sqrt(3/8), sqrt(5/8), sqrt(15159)); k-series are exact truncations.
+No floating point. Fails closed.
+
+  S1  inherited symbol: W(0) = I; (1/2) tr W(k) = A cos 3k + (1 - A) cos k,
+      A = t(2t - 1) (inherited dispersion relation); U unitary.
+  S2  first-order eigenproblem at k = 0: U(0) = I (degenerate), V = -i U'(0)
+      has simple eigenvalues 0 = 8t - 3 and -2 = -(8t - 1); u_+ = C(theta) e_1
+      and u_- = C(theta) e_2 are the eigenvectors; so Q_h = C(theta_h).
+  S3  added factor: each S_A unitary of range 1; G_phi unitary, Laurent degree
+      at most 10 in z; G_phi(k) = I - 4 i sin(phi) Z k^3 + O(k^4) exactly
+      (no k, k^2 terms), for symbolic sin(phi) on the circle and for each arm.
+  S4  route 1, characteristic equation: for each arm, Omega_+(k) through k^3
+      from lambda^2 - tr(V) lambda + det(V) = 0 with lambda = e^{i Omega},
+      branch fixed by Omega_+'(0) = 0 (the other root has slope -2).
+      Require coefficients (0, 0, gamma_rho) with gamma = (0, 35/32, 35/16).
+  S5  arms agree with U through degree two as matrices: V_rho(k) - U(k) = O(k^3).
+  S6  route 2, projection: Delta gamma_rho = -i u_+^dag Q_h G3 Q_h^dag u_+ with
+      G3 the k^3 matrix coefficient; equals gamma_rho - 35/32. Off-diagonal
+      u_-^dag Q_h G3 Q_h^dag u_+ = 0 (diagonal in the horizon frame).
+
+What it does not certify: anything away from t = 3/8; the variable-profile
+walk; the transfer, channel or detector obligations (Steps 1-3 of the gate);
+the k^4 and higher terms of G_phi beyond its Laurent degree.
+"""
+import sys
+import time
+
+import sympy as sp
+from sympy import I, Matrix, Rational as R, eye, sqrt
+
+T0 = time.perf_counter()
+checks = []
+
+
+def ok(label, cond):
+    if not cond:
+        raise AssertionError(label)
+    checks.append(label)
+    print(f'PASS {label}  [{time.perf_counter() - T0:.1f}s]', flush=True)
+
+
+z, k = sp.symbols('z k')
+N = 5                                   # keep terms through k^N
+X = Matrix([[0, 1], [1, 0]])
+Y = Matrix([[0, -I], [I, 0]])
+Z = Matrix([[1, 0], [0, -1]])
+
+
+def C(c, s):                            # C(beta) with cos beta = c, sin beta = s
+    return Matrix([[c, -s], [s, c]])
+
+
+def simp(M):
+    return M.applyfunc(lambda e: sp.radsimp(sp.expand(e)))
+
+
+def zseries(M):
+    """Exact truncation through k^N of a Laurent-polynomial matrix in z = e^{ik}."""
+    ez = sum((I * k)**n / sp.factorial(n) for n in range(N + 1))
+    ezi = sum((-I * k)**n / sp.factorial(n) for n in range(N + 1))
+
+    def one(e):
+        e = sp.expand(e)
+        p = sp.Poly(sp.expand(e * z**20), z)
+        out = 0
+        for (deg,), c in p.terms():
+            m = deg - 20
+            base = ez**m if m >= 0 else ezi**(-m)
+            out += c * base
+        q = sp.Poly(sp.expand(out), k)
+        return sum(sp.radsimp(q.coeff_monomial(k**n)) * k**n for n in range(N + 1))
+    return M.applyfunc(one)
+
+
+def coeff(M, n):
+    return M.applyfunc(lambda e: sp.radsimp(sp.expand(e).coeff(k, n)))
+
+
+_w = sp.Symbol('w', real=True)          # placeholder so conjugate() leaves it fixed
+
+
+def adj_z(M):                           # adjoint on the unit circle: conj coefficients, z -> 1/z
+    return M.T.applyfunc(lambda e: sp.expand(sp.conjugate(e.subs(z, _w)).subs(_w, 1 / z)))
+
+
+def is_zero(M):
+    return all(sp.radsimp(sp.expand(e)) == 0 for e in M)
+
+
+# ---------------------------------------------------------------- S1
+t = R(3, 8)
+ct, st = sqrt(t), sqrt(1 - t)           # cos theta, sin theta, theta in (0, pi/2)
+c2, s2 = 2 * t - 1, 2 * ct * st          # cos 2theta, sin 2theta
+S = Matrix([[z, 0], [0, 1 / z]])
+Ct, Cm2 = C(ct, st), C(c2, -s2)
+W = simp(S * Ct * S * Ct * S * Cm2)
+U = simp(W * W / z)
+ok('S1 W(z=1) = I', is_zero(W.subs(z, 1) - eye(2)))
+A = t * (2 * t - 1)
+fz = A * (z**3 + z**-3) / 2 + (1 - A) * (z + 1 / z) / 2
+ok('S1 (1/2) tr W = A cos 3k + (1-A) cos k  (inherited dispersion relation)',
+   sp.expand(W.trace() / 2 - fz) == 0)
+ok('S1 U unitary on |z| = 1', is_zero(simp(adj_z(U) * U) - eye(2)))
+
+Uk = zseries(U)
+U0, U1 = coeff(Uk, 0), coeff(Uk, 1)
+ok('S2 U(0) = I (two sheets degenerate at k = 0)', is_zero(U0 - eye(2)))
+V = simp(-I * U1)
+up, um = Ct * Matrix([1, 0]), Ct * Matrix([0, 1])
+v, vm = 8 * t - 3, -(8 * t - 1)
+ok('S2 V u_+ = (8t-3) u_+ = 0', is_zero(simp(V * up - v * up)) and v == 0)
+ok('S2 V u_- = -(8t-1) u_- = -2 u_-', is_zero(simp(V * um - vm * um)) and vm == -2)
+ok('S2 eigenvalues of V simple (0 != -2)', v != vm)
+Qh = Ct
+ok('S2 Q_h = (u_+, u_-) = C(theta_h), real orthogonal',
+   is_zero(Qh[:, 0] - up) and is_zero(Qh[:, 1] - um) and is_zero(simp(Qh.T * Qh) - eye(2)))
+
+
+# ---------------------------------------------------------------- S3
+def proj(Ah):
+    return (eye(2) + Ah) / 2, (eye(2) - Ah) / 2
+
+
+def S_of(Ah):
+    Pp, Pm = proj(Ah)
+    return simp(z * Pp + Pm / z), simp(Pp / z + z * Pm)   # S_A, S_A^{-1}
+
+
+def comm(a, ai, b, bi):
+    return simp(a * b * ai * bi)
+
+
+def G_of(cphi, sphi):
+    Bm = cphi * X + sphi * Z
+    SX, SXi = S_of(X)
+    SB, SBi = S_of(Bm)
+    K1 = comm(SX, SXi, SB, SBi)
+    K1i = comm(SB, SBi, SX, SXi)             # inverse of [S_X, S_B]
+    return simp(K1 * SXi * K1i * SX), (SX, SXi, SB, SBi, Bm)
+
+
+cs, ss = sp.symbols('c s')
+Gsym, (SX, SXi, SBs, SBis, Bs) = G_of(cs, ss)
+Gsym_c = Gsym.applyfunc(lambda e: sp.expand(sp.expand(e).subs(cs**2, 1 - ss**2)))
+# reduce higher powers of c
+Gsym_c = Gsym_c.applyfunc(lambda e: sp.expand(sp.rem(sp.Poly(e, cs), sp.Poly(cs**2 + ss**2 - 1, cs)).as_expr()))
+ok('S3 S_X unitary, S_X S_X^{-1} = I, range 1',
+   is_zero(simp(SX * SXi) - eye(2)) and is_zero(simp(adj_z(SX) * SX) - eye(2)))
+Gk_sym = zseries(Gsym_c)
+G1, G2, G3 = (coeff(Gk_sym, n).applyfunc(
+    lambda e: sp.expand(sp.rem(sp.Poly(sp.expand(e), cs), sp.Poly(cs**2 + ss**2 - 1, cs)).as_expr()))
+    for n in (1, 2, 3))
+ok('S3 G_phi(0) = I (symbolic phi)', is_zero(coeff(Gk_sym, 0) - eye(2)))
+ok('S3 G_phi has no k and no k^2 term (symbolic phi)', is_zero(G1) and is_zero(G2))
+ok('S3 k^3 coefficient of G_phi = -4 i sin(phi) Z (symbolic phi)',
+   is_zero(simp(G3 + 4 * I * ss * Z)))
+
+GAMMA = {0: R(0), 1: R(35, 32), 2: R(35, 16)}
+arms = {}
+for rho in (0, 1, 2):
+    sphi = (1 - rho) * R(35, 128)
+    cphi = sqrt(1 - sphi**2)
+    if rho == 1:
+        Vr = U                               # gate: use U_L directly
+        G = eye(2)
+    else:
+        G, (SXr, SXir, SB, SBi, Bm) = G_of(cphi, sphi)
+        ok(f'S3 rho={rho}: B Hermitian involution, S_B unitary range 1',
+           is_zero(simp(Bm * Bm) - eye(2)) and is_zero(simp(adj_z(SB) * SB) - eye(2)))
+        ok(f'S3 rho={rho}: G unitary on |z| = 1', is_zero(simp(adj_z(G) * G) - eye(2)))
+        degs = [sp.Poly(sp.expand(e * z**20), z) for e in G if sp.expand(e) != 0]
+        maxdeg = max(max(abs(d - 20) for (d,) in p.monoms()) for p in degs)
+        ok(f'S3 rho={rho}: Laurent degree of G in z is {maxdeg} <= 10', maxdeg <= 10)
+        Vr = simp(U * Qh * G * Qh.T)         # Q_h real orthogonal: Q_h^dag = Q_h^T
+    arms[rho] = (sphi, G, zseries(Vr) if rho != 1 else Uk)
+
+# ---------------------------------------------------------------- S4 + S5
+a1, a2, a3, a4 = sp.symbols('a1:5')
+Om = a1 * k + a2 * k**2 + a3 * k**3 + a4 * k**4
+
+
+def trunc(e, n=N):
+    q = sp.Poly(sp.expand(e), k)
+    return sum(q.coeff_monomial(k**j) * k**j for j in range(n + 1))
+
+
+lam = trunc(sum((I * Om)**n / sp.factorial(n) for n in range(N + 1)))
+results = {}
+for rho in (0, 1, 2):
+    sphi, G, Vk = arms[rho]
+    tr = trunc(Vk.trace())
+    dt = trunc(sp.expand(Vk[0, 0] * Vk[1, 1] - Vk[0, 1] * Vk[1, 0]))
+    res = sp.Poly(trunc(sp.expand(lam**2 - tr * lam + dt)), k)
+    cfs = [sp.radsimp(sp.expand(res.coeff_monomial(k**j))) for j in range(N + 1)]
+    ok(f'S4 rho={rho}: orders k^0, k^1 vanish identically', cfs[0] == 0 and sp.expand(cfs[1]) == 0)
+    r1 = sp.solve(cfs[2], a1)
+    ok(f'S4 rho={rho}: order k^2 gives slopes {sorted(r1)} = [-2, 0]', sorted(r1) == [-2, 0])
+    s1 = {a1: 0}                              # branch of the + sheet: slope 8t-3 = 0
+    e3 = sp.expand(cfs[3].subs(s1))
+    r2 = sp.solve(e3, a2)
+    ok(f'S4 rho={rho}: order k^3 linear in a2 with unique root', len(r2) == 1)
+    s2_ = {a1: 0, a2: sp.radsimp(r2[0])}
+    e4 = sp.expand(cfs[4].subs(s2_))
+    r3 = sp.solve(e4, a3)
+    ok(f'S4 rho={rho}: order k^4 linear in a3 with unique root', len(r3) == 1)
+    g = sp.nsimplify(sp.radsimp(r3[0]))
+    results[rho] = (s2_[a2], g)
+    print(f'     rho={rho}: Omega_+ = 0*k + ({s2_[a2]}) k^2 + ({g}) k^3 + O(k^4)')
+    ok(f'S4 rho={rho}: Omega_+ coefficients (0, 0, {GAMMA[rho]})',
+       s2_[a2] == 0 and sp.simplify(g - GAMMA[rho]) == 0)
+
+for rho in (0, 2):
+    D = arms[rho][2] - Uk
+    ok(f'S5 rho={rho}: V_rho(k) - U(k) has no k^0, k^1, k^2 terms',
+       all(is_zero(coeff(D, n)) for n in (0, 1, 2)))
+
+# ---------------------------------------------------------------- S6
+for rho in (0, 2):
+    sphi, G, _ = arms[rho]
+    G3r = coeff(zseries(G), 3)
+    Gh = simp(Qh * G3r * Qh.T)
+    dg = sp.radsimp(sp.expand(-I * (up.T * Gh * up)[0, 0]))
+    off = sp.radsimp(sp.expand((um.T * Gh * up)[0, 0]))
+    print(f'     rho={rho}: projected Delta gamma = {dg}, off-diagonal = {off}')
+    ok(f'S6 rho={rho}: projected Delta gamma = gamma_rho - 35/32 = {GAMMA[rho] - R(35, 32)}',
+       sp.simplify(dg - (GAMMA[rho] - R(35, 32))) == 0)
+    ok(f'S6 rho={rho}: Q_h G3 Q_h^dag diagonal in (u_+, u_-)', off == 0)
+
+print(f'\nAll {len(checks)} checks passed.')
+sys.exit(0)
+
+=== DOCUMENT 6: 2026-12-03--dispersive-horizon-cubic-readout-step0.txt ===
+
+# Output of scripts/verify_dispersive_horizon_cubic_readout_step0.py, sha256 732ce885f81015ef748f71f6bc9c73d6eac25886c9b558cd83fe057c8b902048, 2026-12-03T08:49:59Z, base 9d08b76, sympy 1.14.0
+PASS S1 W(z=1) = I  [0.1s]
+PASS S1 (1/2) tr W = A cos 3k + (1-A) cos k  (inherited dispersion relation)  [0.1s]
+PASS S1 U unitary on |z| = 1  [0.1s]
+PASS S2 U(0) = I (two sheets degenerate at k = 0)  [0.3s]
+PASS S2 V u_+ = (8t-3) u_+ = 0  [0.3s]
+PASS S2 V u_- = -(8t-1) u_- = -2 u_-  [0.3s]
+PASS S2 eigenvalues of V simple (0 != -2)  [0.3s]
+PASS S2 Q_h = (u_+, u_-) = C(theta_h), real orthogonal  [0.3s]
+PASS S3 S_X unitary, S_X S_X^{-1} = I, range 1  [0.9s]
+PASS S3 G_phi(0) = I (symbolic phi)  [1.8s]
+PASS S3 G_phi has no k and no k^2 term (symbolic phi)  [1.8s]
+PASS S3 k^3 coefficient of G_phi = -4 i sin(phi) Z (symbolic phi)  [1.8s]
+PASS S3 rho=0: B Hermitian involution, S_B unitary range 1  [1.9s]
+PASS S3 rho=0: G unitary on |z| = 1  [2.1s]
+PASS S3 rho=0: Laurent degree of G in z is 8 <= 10  [2.1s]
+PASS S3 rho=2: B Hermitian involution, S_B unitary range 1  [9.1s]
+PASS S3 rho=2: G unitary on |z| = 1  [9.1s]
+PASS S3 rho=2: Laurent degree of G in z is 8 <= 10  [9.1s]
+PASS S4 rho=0: orders k^0, k^1 vanish identically  [16.2s]
+PASS S4 rho=0: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.2s]
+PASS S4 rho=0: order k^3 linear in a2 with unique root  [16.2s]
+PASS S4 rho=0: order k^4 linear in a3 with unique root  [16.2s]
+     rho=0: Omega_+ = 0*k + (0) k^2 + (0) k^3 + O(k^4)
+PASS S4 rho=0: Omega_+ coefficients (0, 0, 0)  [16.2s]
+PASS S4 rho=1: orders k^0, k^1 vanish identically  [16.3s]
+PASS S4 rho=1: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.3s]
+PASS S4 rho=1: order k^3 linear in a2 with unique root  [16.3s]
+PASS S4 rho=1: order k^4 linear in a3 with unique root  [16.3s]
+     rho=1: Omega_+ = 0*k + (0) k^2 + (35/32) k^3 + O(k^4)
+PASS S4 rho=1: Omega_+ coefficients (0, 0, 35/32)  [16.3s]
+PASS S4 rho=2: orders k^0, k^1 vanish identically  [16.5s]
+PASS S4 rho=2: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.5s]
+PASS S4 rho=2: order k^3 linear in a2 with unique root  [16.5s]
+PASS S4 rho=2: order k^4 linear in a3 with unique root  [16.5s]
+     rho=2: Omega_+ = 0*k + (0) k^2 + (35/16) k^3 + O(k^4)
+PASS S4 rho=2: Omega_+ coefficients (0, 0, 35/16)  [16.5s]
+PASS S5 rho=0: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.5s]
+PASS S5 rho=2: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.5s]
+     rho=0: projected Delta gamma = -35/32, off-diagonal = 0
+PASS S6 rho=0: projected Delta gamma = gamma_rho - 35/32 = -35/32  [17.2s]
+PASS S6 rho=0: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.2s]
+     rho=2: projected Delta gamma = 35/32, off-diagonal = 0
+PASS S6 rho=2: projected Delta gamma = gamma_rho - 35/32 = 35/32  [17.3s]
+PASS S6 rho=2: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.3s]
+
+All 39 checks passed.
+# exit code 0
+
+=== DOCUMENT 7: verify_dispersive_horizon_cubic_readout_step2.py ===
+
+"""Exact checks supporting Steps 1-2 of theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md
+(frozen at 9d08b76), used by reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md.
+
+Imports the Step 0 verifier's definitions by re-running it read-only (39 checks
+first). Exact SymPy, no floating point. Fails closed.
+
+  K1  real-space kernel of Ghat_rho = Q_h G_{phi_rho} Q_h^T, written
+      (Ghat g)(x) = sum_d K_d g(x - d) (z^d <-> g(x - d), since S|x,up> =
+      |x+1,up> has symbol e^{ik}): support |d| <= 8, and the Taylor moments
+      M_n = sum_d K_d (-d)^n / n! equal (I, 0, 0, -s_rho gamma_h Zhat) for
+      n = 0..3, with s_0 = +1, s_2 = -1, Zhat = Q_h Z Q_h^T, gamma_h = 35/32.
+      Hence Ghat - I = -s_rho gamma_h Zhat d^3/dx^3 + (fourth-order remainder)
+      on smooth samples, and the zeroth through second moments vanish.
+  K2  frame overlap: with u_pm(x) = C(theta(x)) e_pm and delta = theta(x) -
+      theta_h, u_+^T Zhat u_+ = cos(2 delta) and u_-^T Zhat u_+ = -sin(2 delta)
+      (symbolic angles).
+  K3  scalar rescaling: F(s,x) = w(s)^{-1/2} g(tau(s), x/w(s)), w = l e^{kappa s/L},
+      tau' = gamma w^{-3}, g_tau = g_yyy, solves
+      F_s = -(kappa x/L) F_x - kappa/(2L) F + gamma F_xxx  (generic g).
+  K4  tau(s) = gamma L/(3 kappa l^3) (1 - e^{-3 kappa s/L}); with kappa = 1/2 and
+      gamma_rho l_rho^{-3} = gamma_h / L for rho = 1, 2 (l_rho^3 = rho L), the
+      limit of tau at w = sqrt(L) is 35/48 in both arms; for rho = 0, tau = 0.
+
+What it does not certify: the analytic estimates of the transfer report.
+"""
+import importlib.util
+import pathlib
+import time
+
+import sympy as sp
+from sympy import Rational as R, eye
+
+HERE = pathlib.Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location(
+    'step0', HERE / 'verify_dispersive_horizon_cubic_readout_step0.py')
+s0 = importlib.util.module_from_spec(spec)
+try:
+    spec.loader.exec_module(s0)          # runs the 39 Step 0 checks
+except SystemExit as e:
+    if e.code not in (0, None):
+        raise
+
+T0 = time.perf_counter()
+checks = []
+
+
+def ok(label, cond):
+    if not cond:
+        raise AssertionError(label)
+    checks.append(label)
+    print(f'PASS {label}  [{time.perf_counter() - T0:.1f}s]', flush=True)
+
+
+z = s0.z
+Qh, Zm = s0.Qh, s0.Z
+gh = R(35, 32)
+Zhat = s0.simp(Qh * Zm * Qh.T)
+
+# ---------------------------------------------------------------- K1
+for rho, sgn in ((0, 1), (2, -1)):
+    G = s0.arms[rho][1]
+    Gh = s0.simp(Qh * G * Qh.T)
+    K = {}
+    for i in range(2):
+        for j in range(2):
+            p = sp.Poly(sp.expand(Gh[i, j] * z**20), z)
+            for (deg,), c in p.terms():
+                d = deg - 20
+                K.setdefault(d, sp.zeros(2, 2))
+                K[d][i, j] += c
+    ok(f'K1 rho={rho}: kernel support within |d| <= 8', max(abs(d) for d in K) <= 8)
+    Ms = []
+    for n in range(4):
+        Mn = sp.zeros(2, 2)
+        for d, Kd in K.items():
+            Mn += Kd * sp.Integer(-d)**n / sp.factorial(n)
+        Ms.append(s0.simp(Mn))
+    ok(f'K1 rho={rho}: M_0 = I', s0.is_zero(Ms[0] - eye(2)))
+    ok(f'K1 rho={rho}: M_1 = M_2 = 0', s0.is_zero(Ms[1]) and s0.is_zero(Ms[2]))
+    ok(f'K1 rho={rho}: M_3 = {-sgn}*(35/32) Zhat',
+       s0.is_zero(s0.simp(Ms[3] + sgn * gh * Zhat)))
+
+# ---------------------------------------------------------------- K2
+th, thh = sp.symbols('theta theta_h', real=True)
+
+
+def Cang(a):
+    return sp.Matrix([[sp.cos(a), -sp.sin(a)], [sp.sin(a), sp.cos(a)]])
+
+
+Zh_s = Cang(thh) * Zm * Cang(thh).T
+upx, umx = Cang(th) * sp.Matrix([1, 0]), Cang(th) * sp.Matrix([0, 1])
+dlt = th - thh
+ok('K2 u_+^T Zhat u_+ = cos(2 delta)',
+   sp.simplify(sp.expand_trig((upx.T * Zh_s * upx)[0, 0] - sp.cos(2 * dlt))) == 0)
+ok('K2 u_-^T Zhat u_+ = -sin(2 delta)',
+   sp.simplify(sp.expand_trig((umx.T * Zh_s * upx)[0, 0] + sp.sin(2 * dlt))) == 0)
+
+# ---------------------------------------------------------------- K3
+s, x, L, kap, gam, l = sp.symbols('s x L kappa gamma ell', positive=True)
+w = l * sp.exp(kap * s / L)
+tau = gam * L / (3 * kap * l**3) * (1 - sp.exp(-3 * kap * s / L))
+ok('K3 tau(0) = 0 and tau\' = gamma w^-3',
+   tau.subs(s, 0) == 0 and sp.simplify(sp.diff(tau, s) - gam * w**-3) == 0)
+g = sp.Function('g')
+T_, Yv = sp.symbols('T Y')   # T stands for tau(s), Y for x / w(s)
+# F_s by the chain rule, with g_T replaced by g_YYY
+gY = lambda n: sp.diff(g(T_, Yv), Yv, n)
+Fs = (sp.diff(w**R(-1, 2), s) * g(T_, Yv)
+      + w**R(-1, 2) * (gY(3) * sp.diff(tau, s) + gY(1) * sp.diff(x / w, s)))
+Fx = lambda n: w**R(-1, 2) * w**(-n) * gY(n)
+rhs2 = -(kap * x / L) * Fx(1) - kap / (2 * L) * w**R(-1, 2) * g(T_, Yv) + gam * Fx(3)
+ok('K3 F = w^{-1/2} g(tau, x/w) with g_T = g_YYY solves the scalar equation',
+   sp.simplify(sp.expand(Fs - rhs2)) == 0)
+
+# ---------------------------------------------------------------- K4
+for rho in (1, 2):
+    lr3 = rho * L
+    gr = rho * gh
+    tau_end = gr * L / (3 * R(1, 2) * lr3) * (1 - lr3 / L**R(3, 2))   # at w = sqrt(L)
+    lim = sp.limit(tau_end, L, sp.oo)
+    ok(f'K4 rho={rho}: tau at final width sqrt(L) -> 35/48', lim == R(35, 48))
+ok('K4 rho=0: gamma = 0 gives tau = 0 (pure dilation)', tau.subs(gam, 0) == 0)
+
+print(f'\nAll {len(checks)} Step-2 checks passed (after the 39 Step 0 checks).')
+
+=== DOCUMENT 8: 2026-12-03--dispersive-horizon-cubic-readout-step2.txt ===
+
+# Output of scripts/verify_dispersive_horizon_cubic_readout_step2.py, sha256 598d3f0cfd7d0e7753a5e071ef004dca98705969027eb360e88aee70221a6568, imports scripts/verify_dispersive_horizon_cubic_readout_step0.py sha256 732ce885f81015ef748f71f6bc9c73d6eac25886c9b558cd83fe057c8b902048, 2026-12-03T08:58:16Z, base 54e0127, sympy 1.14.0
+PASS S1 W(z=1) = I  [0.1s]
+PASS S1 (1/2) tr W = A cos 3k + (1-A) cos k  (inherited dispersion relation)  [0.1s]
+PASS S1 U unitary on |z| = 1  [0.1s]
+PASS S2 U(0) = I (two sheets degenerate at k = 0)  [0.3s]
+PASS S2 V u_+ = (8t-3) u_+ = 0  [0.3s]
+PASS S2 V u_- = -(8t-1) u_- = -2 u_-  [0.3s]
+PASS S2 eigenvalues of V simple (0 != -2)  [0.3s]
+PASS S2 Q_h = (u_+, u_-) = C(theta_h), real orthogonal  [0.3s]
+PASS S3 S_X unitary, S_X S_X^{-1} = I, range 1  [0.9s]
+PASS S3 G_phi(0) = I (symbolic phi)  [1.8s]
+PASS S3 G_phi has no k and no k^2 term (symbolic phi)  [1.8s]
+PASS S3 k^3 coefficient of G_phi = -4 i sin(phi) Z (symbolic phi)  [1.8s]
+PASS S3 rho=0: B Hermitian involution, S_B unitary range 1  [1.9s]
+PASS S3 rho=0: G unitary on |z| = 1  [2.1s]
+PASS S3 rho=0: Laurent degree of G in z is 8 <= 10  [2.1s]
+PASS S3 rho=2: B Hermitian involution, S_B unitary range 1  [9.3s]
+PASS S3 rho=2: G unitary on |z| = 1  [9.3s]
+PASS S3 rho=2: Laurent degree of G in z is 8 <= 10  [9.3s]
+PASS S4 rho=0: orders k^0, k^1 vanish identically  [16.8s]
+PASS S4 rho=0: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.8s]
+PASS S4 rho=0: order k^3 linear in a2 with unique root  [16.8s]
+PASS S4 rho=0: order k^4 linear in a3 with unique root  [16.8s]
+     rho=0: Omega_+ = 0*k + (0) k^2 + (0) k^3 + O(k^4)
+PASS S4 rho=0: Omega_+ coefficients (0, 0, 0)  [16.8s]
+PASS S4 rho=1: orders k^0, k^1 vanish identically  [16.9s]
+PASS S4 rho=1: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.9s]
+PASS S4 rho=1: order k^3 linear in a2 with unique root  [16.9s]
+PASS S4 rho=1: order k^4 linear in a3 with unique root  [16.9s]
+     rho=1: Omega_+ = 0*k + (0) k^2 + (35/32) k^3 + O(k^4)
+PASS S4 rho=1: Omega_+ coefficients (0, 0, 35/32)  [16.9s]
+PASS S4 rho=2: orders k^0, k^1 vanish identically  [17.1s]
+PASS S4 rho=2: order k^2 gives slopes [-2, 0] = [-2, 0]  [17.1s]
+PASS S4 rho=2: order k^3 linear in a2 with unique root  [17.1s]
+PASS S4 rho=2: order k^4 linear in a3 with unique root  [17.1s]
+     rho=2: Omega_+ = 0*k + (0) k^2 + (35/16) k^3 + O(k^4)
+PASS S4 rho=2: Omega_+ coefficients (0, 0, 35/16)  [17.1s]
+PASS S5 rho=0: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [17.1s]
+PASS S5 rho=2: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [17.1s]
+     rho=0: projected Delta gamma = -35/32, off-diagonal = 0
+PASS S6 rho=0: projected Delta gamma = gamma_rho - 35/32 = -35/32  [17.9s]
+PASS S6 rho=0: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.9s]
+     rho=2: projected Delta gamma = 35/32, off-diagonal = 0
+PASS S6 rho=2: projected Delta gamma = gamma_rho - 35/32 = 35/32  [17.9s]
+PASS S6 rho=2: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.9s]
+
+All 39 checks passed.
+PASS K1 rho=0: kernel support within |d| <= 8  [0.1s]
+PASS K1 rho=0: M_0 = I  [0.1s]
+PASS K1 rho=0: M_1 = M_2 = 0  [0.1s]
+PASS K1 rho=0: M_3 = -1*(35/32) Zhat  [0.1s]
+PASS K1 rho=2: kernel support within |d| <= 8  [0.3s]
+PASS K1 rho=2: M_0 = I  [0.3s]
+PASS K1 rho=2: M_1 = M_2 = 0  [0.3s]
+PASS K1 rho=2: M_3 = 1*(35/32) Zhat  [0.3s]
+PASS K2 u_+^T Zhat u_+ = cos(2 delta)  [0.4s]
+PASS K2 u_-^T Zhat u_+ = -sin(2 delta)  [0.5s]
+PASS K3 tau(0) = 0 and tau' = gamma w^-3  [0.5s]
+PASS K3 F = w^{-1/2} g(tau, x/w) with g_T = g_YYY solves the scalar equation  [0.5s]
+PASS K4 rho=1: tau at final width sqrt(L) -> 35/48  [0.5s]
+PASS K4 rho=2: tau at final width sqrt(L) -> 35/48  [0.5s]
+PASS K4 rho=0: gamma = 0 gives tau = 0 (pure dilation)  [0.5s]
+
+All 15 Step-2 checks passed (after the 39 Step 0 checks).
+# exit code 0
+
+=== DOCUMENT 9: 2026-12-01--localized-emission-intermediate-readout.md ===
+
+# Exact intermediate readout for localized horizon emission
+
+Preregistration: e2d903b87b24d68e8e9ed742b30fc2fad9626682.
+Author verdict: **PASS for A and B**, preliminary pending independent
+review. NOVELTY = OPEN.
+
+We use the full tanh walk, the physical preparation, and the common
+\((I_L,m_L)\) of the [frozen contract](../theory/DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md).
+We prove a global summable defect for a corrected approximate trajectory.
+The corrections are proof devices; Alice starts in the frozen state.
+
+## 1. Data and norm conventions
+
+Write \(F_j=F(j,\cdot)\) for the normalized scalar solution and
+\(w_j=\ell e^{\kappa j/L}\).
+Let \(u_\pm(x)=C(\theta_L(x))e_\pm\), \(D=8t_L-2\),
+\(v=D-1\), \(v_-=-1-D\), \(B_c=8t_L\sin(2\theta_L)\), and
+\(\alpha=B_c/(2D)\). A constant phase of the frame can be chosen to
+match Alice's preparation. All these coefficients and the inverse of
+\(v_-\) are uniformly bounded. Each spatial derivative of order \(p\)
+of a profile coefficient is \(O(L^{-p})\).
+
+Below \(\|\cdot\|_{\rm lat}\) means
+the norm of sampled values, and \(\|\cdot\|_p\) denotes a continuum
+norm. We use the [sampling note](2026-12-01--localized-emission-sampling-and-detector-defect.md)
+also on translated lattices:
+\[
+ \|g\|_{\rm lat}^2\le\|g\|_2^2+2\|g\|_2\|g'\|_2 .
+\]
+This handles integral Taylor remainders with bounded shifts. From the
+scalar factorization, the rescaled envelopes form a bounded family
+in Schwartz space, uniformly in nonnegative scalar time at both
+scales. Thus the usual weighted derivative estimates hold, with
+weights measured in units of \(w_s=\ell e^{\kappa s/L}\) also at
+continuous time \(s\). In particular
+\[
+ \|\partial_x^q F(s)\|_2\le C_{q,f}w_s^{-q},\qquad
+ \|(1+|x|/w_s)^p\partial_x^q F(s)\|_1
+ \le C_{p,q,f} w_s^{1/2-q}.
+\]
+The bounds follow by changing coordinates and differentiating the
+cubic Fourier multiplier, whose effective time lies in a fixed
+compact interval. On \(0\le s\le m_L+1\),
+\(\ell\le w_s\le W\) with \(W=C L^{2/3}\).
+For \(q>0\), \(\sum_{j<m_L}w_j^{-q}=O(L\ell^{-q})\); for \(q>0\)
+also \(\sum_{j<m_L}w_j^{q}=O(L W^q)\).
+
+## 2. First correction, from the frozen symbol
+
+The [reviewed local defect](2026-12-01--localized-emission-dynamic-defect.md)
+of \(u_+F_j\) has, up to \(o(1)\) in summed lattice norm, components
+\[
+ r_{+,j}^{(0)}=(B_c^2/2D) F_j''',\qquad
+ r_{-,j}^{(0)}=B_c F_j''+B_c F_j'''-\theta_L' F_j .
+\]
+In the local frame \(U_{-+}(k)=B_c k^2-iB_c k^3+O(k^4)\) and
+\(\lambda_+(k)-U_{--}(k)=2iDk+2Dk^2+O(k^3)\).
+Hence the lower component of the eigenvector with upper component
+one is \(-i\alpha k+O(k^3)\); the quadratic term vanishes.
+With \(k=i\partial_x\) this gives the first correction \(u_-\alpha F_j'\).
+
+To check its effect directly, use the frozen coefficients on the
+corrected input and then restore the spatial variation. The leading
+variation errors on this input are bounded by \(C_fL^{-1}w_j^{-1}\):
+every shifted change in the smooth frame or coefficients is \(O(L^{-1})\),
+and the correction already has one envelope derivative. At frozen
+coefficients the minus-to-plus coefficient in front of \(\partial_x^2\)
+is \(B_c\). This follows from the real antisymmetric \(k^2\) entry of
+the frozen symbol in the reviewed expansion. The minus-to-minus
+coefficients through quadratic order are \(1,-v_-,v_-^2/2\);
+the diagonal quadratic coefficient follows from the square of the
+first-order velocity matrix. Higher terms here have at least four
+envelope derivatives. Consequently the change in the defect from this
+correction is
+\[
+ \Delta r_{+,j}=-B_c\alpha F_j''',\qquad
+ \Delta r_{-,j}=\alpha(F_{j+1}'-F_j')+
+          v_-\alpha F_j''-(v_-^2/2)\alpha F_j'''
+\]
+up to a summed \(o(1)\). Substituting
+\(F_{j+1}'-F_j'=-v F_j''+(v^2/2)F_j'''+\text{summable remainder}\)
+is legitimate in the summed norm. Indeed the scalar generator
+\(-(\kappa x/L)\partial_x-\kappa/(2L)+\gamma_h\partial_x^3\)
+and a time integral give
+\(\|F_{j+1}'-F_j'\|_{\rm lat}\le C_f(L^{-1}w_j^{-1}+w_j^{-4})\).
+The two inserted terms are individually summable since
+\(|v(x)|\le C |x|/L\), yielding bounds \(C_f L^{-1}w_j^{-1}\)
+and \(C_f L^{-2}w_j^{-1}\). The statement also follows from
+the frozen comparison with the eigenvector ratio above.
+
+The two derivative coefficients in the minus correction are now
+\((v_--v)\alpha=-B_c\) and
+\((v^2-v_-^2)\alpha/2=-B_c\), and \(B_c\alpha=B_c^2/(2D)\).
+Thus the only remaining term with a potentially nonvanishing direct
+sum is \(-u_-\theta_L' F_j\). Orders discarded here sum to \(o(1)\):
+in particular \(w_j^{-4}\) sums to \(O_f(L\ell^{-4})\), and
+\(L^{-1}w_j^{-1}\) to \(O_f(\ell^{-1})\).
+
+## 3. Second correction, for the undifferentiated gradient
+
+Set \(M=L^{5/6}\). Fix a real smooth compactly supported bump \(\rho\)
+with integral one, \(\rho_M(x)=M^{-1}\rho(x/M)\), and define
+\[
+ h_s(x)=\frac{\theta_L'(x)}{v_-(x)}F(s,x),\qquad
+ a_s=\int h_s(x)\,dx,\qquad
+ H_s(x)=\int_{-\infty}^x(h_s(y)-a_s\rho_M(y))\,dy .
+\]
+The sign is fixed by the exact linear term \(-v_-\partial_x\) in
+the minus update: the correction \(u_- H_j\) contributes \(+v_- H_j'\)
+to its defect. Subtraction of the mean gives an \(L^2\) primitive,
+and the missed source is a broad, small-norm bump.
+
+Here are bounds for this construction, uniform through the readout.
+Let \(S_M(x)=\int_{-\infty}^x\rho_M\). The representation
+\(H_s(x)=\int h_s(y)(\mathbf1_{x\ge y}-S_M(x))\,dy\) and
+\(\|\mathbf1_{x\ge y}-S_M(x)\|_2\le C\sqrt{M+|y|}\)
+give, by Minkowski and the weighted envelope bound,
+\[
+ |a_s|\le C_f L^{-1}\sqrt{w_s},\qquad
+ \|H_s\|_2\le C_f L^{-1}\sqrt{M w_s}.
+\]
+We used \(W\le M\) for large \(L\). From \(H_s'=h_s-a_s\rho_M\),
+for \(1\le q\le3\),
+\[
+ \|H_s^{(q)}\|_2\le C_f L^{-1}
+       (w_s^{1-q}+\sqrt{w_s}\,M^{1/2-q}).
+\]
+The same bounds with adjusted constants hold on the lattice for
+\(q\le2\) by the sampling inequality. In particular
+\(\|H_s\|_{\rm lat}=O_f(L^{-1}\sqrt{MW})=O_f(L^{-1/4})\).
+
+The scalar equation gives
+\[
+ \|(1+|x|/w_s)^p\partial_s F(s)\|_1
+ \le C_{p,f}\sqrt{w_s}(L^{-1}+w_s^{-3}),\qquad
+ \|\partial_s F(s)\|_2\le C_f(L^{-1}+w_s^{-3}).
+\]
+Applying the primitive argument and the one-derivative sampling
+estimate to \(\partial_s H_s\) proves
+\(\|\partial_s H_s\|_{\rm lat}\le
+ C_f L^{-1}\sqrt{Mw_s}(L^{-1}+w_s^{-3})\).
+Integration over unit intervals and the geometric sums then give
+\[
+ \sum_{j<m_L}\|H_{j+1}-H_j\|_{\rm lat}
+ \le C_f\left(\frac{\sqrt{MW}}{L}+\sqrt M\,\ell^{-5/2}\right)=o(1).
+\]
+
+To check the spatial update, apply the exact finite route sum to
+\(u_-H_j\), retaining frozen terms through first order.
+The frozen zeroth-order operator is the identity and the first-order
+velocity is diagonal in this frame, so the retained update is
+\(u_-(H_j-v_-H'_j)\).
+The error in the full two-component lattice norm is at most
+\[
+ C\sup_{|d|\le7}\|H_j''(\cdot+d)\|_{\rm lat}
+ + C L^{-1}\sup_{|d|\le7}\|H_j(\cdot+d)\|_{\rm lat}.
+\]
+The first term is the integral Taylor remainder of the sampled
+envelope. The second follows by telescoping the exact coin and spinor
+products against the frozen products, with each factor difference
+\(O(L^{-1})\). Thus this estimate includes the mixing generated by
+the correction, in either component. The bounds above also hold
+uniformly on shifted lattices. The sum of the first term is
+\(O_f(\ell^{-1}+\sqrt W M^{-3/2})\); the second sums to
+\(O_f(L^{-1}\sqrt{MW})\). Both vanish.
+
+Combining time and space, the new defect is \(u_- v_-H'_j\) up to
+summable errors. Its first part is \(\theta_L' F_j u_-\), cancelling
+the undifferentiated gradient; its remainder is
+\(-u_-v_-a_j\rho_M\). This final source has lattice norm
+\(O_f(L^{-1}\sqrt{w_j/M})\), with sum \(O_f(\sqrt{W/M})=O_f(L^{-1/12})\).
+This is control in the whole state norm and includes whatever later
+reconversion or passage to \(I_L\) occurs under the exact walk.
+
+## 4. Endpoints and the verdict
+
+Take the approximate state
+\[
+ \Phi_j=u_+F_j+u_-(\alpha F_j'+H_j)
+\]
+sampled on the lattice. The added norm is
+\(O_f(w_j^{-1}+L^{-1}\sqrt{M w_j})=o(1)\) uniformly up to the readout.
+Initially the raw sample of \(u_+F_0\) differs from its normalized
+physical version by \(O_f(\ell^{-1})\).
+Thus the initial mismatch after both corrections is \(o(1)\).
+At \(m_L\), both spin components are measured and the two local
+polarizations are orthogonal. The correction changes the window
+mass by at most
+\(O_f((w_{m_L}^{-1}+L^{-1}\sqrt{M w_{m_L}})^2)=o(1)\).
+The raw sample reproduces the scalar mass by the existing sampling
+bound. No time-dependent rescaling is used.
+
+Sections 2–3 give \(\sum_{j<m_L}\|r_j\|_{\rm lat}=o(1)\) at both scales.
+Unitarity and the discrete Duhamel identity then give
+\(\|U_L^{m_L}\psi_{L,\ell,f}-\Phi_{m_L}\|_{\rm lat}=o(1)\).
+The corrected trajectory norms are bounded, so the corresponding
+difference of window probabilities is \(o(1)\).
+This argument uses the norm inequality behind the Lean bridge;
+the trajectory-specific estimates and the endpoint comparison are
+analytic, rather than a Lean instantiation of that theorem.
+
+- **A — PASS.** At \(\ell_1\) the exact probability for the frozen
+  witness \(f_*\) converges to the strictly positive scalar limit.
+  The same proof gives convergence to the scalar limit for each
+  fixed admissible profile.
+- **B — PASS.** At \(\ell_2\) the exact probability in the same
+  \(I_L\) at the same \(m_L\) tends to zero for each fixed admissible
+  profile, in particular \(f_*\).
+
+This report decides the frozen intermediate readout at author level.
+The macroscopic detector, a superpolynomial rate for the exact walk,
+and (C3) are outside this result.
+
+=== DOCUMENT 10: 2026-12-01--localized-emission-dynamic-defect.md ===
+
+# Localized emission: cubic expansion of the one-step defect
+
+Preregistration: aba4388c5cf3dfb905f94ef98d720aba379246f8.
+Author verdict: **PASS for the local expansion**, PRELIMINARY.
+The exact-walk detector estimate remains OPEN.
+
+## Route coefficients and all terms of degree at most three
+
+Use the [exact six-stage word](2026-11-26--dispersive-horizon-three-step-transfer.md)
+and write \(J=C'(0)\), \(Z=\operatorname{diag}(1,-1)\),
+\(b=(-2,1,1,-2,1,1)\), and \(s_a=\sum_{i\le a} b_i\).
+The positive and complementary spinors can be taken as
+\(u_\pm(x)=C(\theta(x))e_\pm\). Indeed, with \(R_a=C(s_a\theta)\),
+the frozen velocity matrix is \(\sum_a R_a^{-1}ZR_a-I\), which in this
+rotated basis is \(DZ-I\), \(D=2(1+2\cos 2\theta)=8t-2>0\).
+The positive spinor satisfies the parallel-transport gauge. A constant
+phase common to the spinors does not change any coefficient below.
+
+For a route \(\sigma\in\{-1,1\}^6\), set \(d_6=1\) and
+\(d_{a-1}=d_a-\sigma_a\). The source is \(x+d_0\).
+Define the following finite, explicit coefficients at each \(x\):
+\[
+ B_{\pm,\sigma,p}=[z^p]\,
+ u_\pm(x)^*
+ \prod_{a=6,\ldots,1}
+ \left(P_{\sigma_a} C\left(b_a
+ \sum_{h=0}^3 \frac{(z d_{a-1})^h}{h!}\theta^{(h)}(x)\right)\right)
+ C\left(\sum_{h=0}^3\frac{(z d_0)^h}{h!}\theta^{(h)}(x)\right)e_+ ,
+ \quad
+ T_{\pm,pq}=\sum_\sigma B_{\pm,\sigma,p}\frac{d_0^q}{q!}.
+\]
+The product is ordered as displayed and coefficient extraction is
+ordinary Taylor coefficient extraction at zero. In particular a coin
+with angle increment \(z a_1+z^2 a_2+z^3 a_3\) contributes coefficients
+\(I,a_1J,a_2J+a_1^2 J^2/2,a_3J+a_1a_2J^2+a_1^3J^3/6\) after its
+undisplaced rotation. This makes the formula explicit in the six coins
+and includes the spinor as the last rotation.
+
+In \(u_\pm\) coordinates the exact update is the following polynomial
+plus a remainder:
+\[
+\begin{array}{c|l}
+\text{degree}&u_\pm^*U_L(Fu_+)\\ \hline
+0&T_{\pm,00}F\\
+1&T_{\pm,01}F'+T_{\pm,10}F\\
+2&T_{\pm,02}F''+T_{\pm,11}F'+T_{\pm,20}F\\
+3&T_{\pm,03}F'''+T_{\pm,12}F''+T_{\pm,21}F'+T_{\pm,30}F .
+\end{array}
+\]
+Here \(T_{+,00}=1\), \(T_{-,00}=0\), \(T_{+,01}=-v\),
+\(T_{-,01}=0\), where \(v=D-1\).
+The scalar *frozen* multiplier to subtract is
+\[
+ e^{i\Omega_+(k;x)}
+ =1+ivk-v^2k^2/2+i(\gamma(t)-v^3/6)k^3+O(k^4).
+\]
+Since \(k=i\partial_x\), its second and third derivative coefficients
+are \(v^2/2\) and \(\gamma(t)-v^3/6\). Thus the pure frozen residuals
+for **update minus comparison** are
+\[
+ (T_{+,02}-v^2/2)F''+(T_{+,03}-\gamma(t)+v^3/6)F''',
+ \qquad T_{-,02}F''+T_{-,03}F''' .
+\]
+The variable-coefficient terms are exactly the six entries with \(p>0\)
+in the table, in each component. To express the defect \(r_j\), reverse
+the update-minus-comparison sign and add scalar-step minus comparison
+in the positive component as described below.
+
+## First gradient and leading frozen mixing
+
+For the first gradient it suffices to replace each conditional shift
+by \(1-Z\partial_x\) at first order. Applying the product rule before
+freezing, the resulting first-order update is
+\[
+ F u_+ + (I-\sum_a R_a^{-1}ZR_a)(Fu_+)'
+       -\theta'\sum_a s_a R_a^{-1}ZR_a J\,Fu_+ .
+\]
+The final global shift contributes the \(+I\) in the derivative
+coefficient. To see the product rule directly, insert the derivative at
+stage \(a\): the partial coin word to its right is \(R_a\), so the
+term is \(-R_a^{-1}Z\,\partial_x(R_a F u_+)\).
+Each of the prefix weights \(-2,-1,0\) occurs twice. In the spinor frame,
+\(R_a^{-1}ZR_a\) is \(C(-(s_a+1)\theta)ZC((s_a+1)\theta)\).
+Its product with \(Je_+\) has coordinates
+\((-\sin(2(s_a+1)\theta),-\cos(2(s_a+1)\theta))\).
+Summing these entries gives
+\[
+ T_{+,10}=-v'/2,\qquad \boxed{T_{-,10}=\theta'} .
+\]
+In particular the complementary defect contains \(-\theta' F\), of
+order \(L^{-1}\) and without an envelope derivative. It is nonzero
+for the tanh profile. A direct sum of norms only bounds it by
+\(O_f(\log L)\).
+
+For a second check on the frozen coefficients, the frozen word in
+momentum is \(e^{-ik}\prod_{a=6,\ldots,1}\exp(ik R_a^{-1}ZR_a)\).
+Each conjugated \(Z\) squares to \(I\), and the ordered product
+of two axes at angles \(\alpha,\beta\) is \(C(2(\alpha-\beta))\).
+In the coefficient of \(k^2\), the symmetric part of the ordered
+products is fixed by the square of the first-order velocity matrix.
+The antisymmetric part is \(B J\), where
+\(B=2(2\sin 2\theta+\sin 4\theta)=8t\sin 2\theta\).
+Indeed the within-triplet angle differences are \(-\theta,-2\theta,
+-\theta\), each triplet occurs twice, and the cross-triplet
+commutator sum vanishes. Hence
+\[
+ T_{+,02}=v^2/2,\qquad T_{-,02}=-B .
+\]
+For the positive cubic coefficient, the diagonal gap starts at
+\(2iD k\) and the product of off-diagonal entries starts at
+\(-B^2 k^4\). The two-by-two characteristic equation gives
+\(\lambda_+=U_{++}+i B^2 k^3/(2D)+O(k^4)\). Converting to derivatives
+yields
+\[
+ T_{+,03}=\gamma(t)-v^3/6-B^2/(2D).
+\]
+The complementary cubic coefficient can also be evaluated without
+enumerating routes. In the spinor frame the three frozen axes of \(W\),
+in left-to-right order, have angles \(-\theta,0,\theta\).
+Their sum is diagonal and their product is \(Z\), since a triple
+product of axes at angles \(\alpha,\beta,\eta\) is the axis at
+\(\alpha-\beta+\eta\). Expanding each exponential as
+\(\cos k\,I+i\sin k\,Z_a\), only the two-axis terms contribute to
+the lower off-diagonal entry. Thus
+\[
+ W_{-+}=(2\sin 2\theta+\sin 4\theta)\cos k\,\sin^2 k.
+\]
+The trace of \(W\) is even and is \(2\) at zero. Since \(\det W=1\),
+Cayley–Hamilton gives \((W^2)_{-+}=(\operatorname{tr}W)W_{-+}\).
+Therefore \(U_{-+}=B k^2-iB k^3+O(k^4)\), confirming the sign of
+\(T_{-,02}\) and giving \(T_{-,03}=-B\) in the derivative expansion.
+These coefficients describe the fixed zero-momentum polarization.
+
+## Remainder in lattice norm and comparison with the scalar step
+
+All derivatives \(\theta^{(p)}\) through \(p=4\) are bounded by
+\(C_p L^{-p}\) on the full profile. Taylor expand the exact route with
+all spatial offsets multiplied by one parameter, then set it to one.
+The product rule and integral remainder bound the lattice error by
+\[
+ C_f\sum_{p+q=4} L^{-p}w_j^{-q}.
+\]
+For the envelope factors this uses the uniformly translated sampling
+estimate
+\(\|h(\cdot+a)|_{\mathbb Z}\|_{\ell^2}^2\le
+\|h\|_2^2+2\|h\|_2\|h'\|_2\), obtained by integrating the derivative
+of \(|h|^2\) on the translated unit cells. Apply it to
+\(h=F_j^{(q)}\), whose continuum derivative norms are
+\(w_j^{-q}\|f^{(q)}\|_2\) for normalized \(f\).
+Coefficient bounds are uniform at all shifted evaluation points.
+This covers the whole profile and the Fourier tails.
+For \(q>0\), summing \(w_j^{-q}\) gives \(O(L\ell^{-q})\); the
+pure fourth-order sum at the smaller scale is \(O_f(L^{-1/3})\).
+The \(p=4,q=0\) term sums to \(O_f(L^{-3}\log L)\).
+Every retained mixed term \(p>0\) other than \((p,q)=(1,0)\)
+also has a vanishing summed norm.
+
+For comparison with the **actual** scalar time-one step, put
+\(a(x)=\kappa x/L\) and \(\gamma_h=35/32\).
+The real-space scalar generator is
+\(G=-a\partial_x-a'/2+\gamma_h\partial_x^3\).
+For \(F=F_j\), the time-one identity is
+\(F_{j+1}=F+GF+E_j\), with sampled norm
+\[
+ \|E_j\|_{\ell^2}\le C_f(L^{-2}+L^{-1}w_j^{-3}+w_j^{-6}).
+\]
+Indeed the time Taylor remainder integrates
+\(G^2F_{j+\xi}\), \(0\le\xi\le1\). Weighted derivative norms satisfy
+\(\|x^p\partial_x^q F_{j+\xi}\|_2\le C_{p,q,f}w_{j+\xi}^{p-q}\),
+since the cubic times stay in a compact interval and its multiplier
+preserves the Schwartz space with bounded seminorms on that interval.
+Product differentiation of \(G^2\) gives the displayed rates; a
+further spatial derivative used for sampling gives an extra
+\(w_{j+\xi}^{-1}\). The bound is summable.
+
+Subtracting the actual scalar step adds the following differences to
+the positive **defect**, on top of the negatives of the frozen
+residuals and of the variable terms in the table:
+\[
+ (v-a)F'-a'F/2-v^2F''/2+
+ (\gamma_h-\gamma(t)+v^3/6)F'''+E_j .
+\]
+Pair \(-a'F/2\) with \(-T_{+,10}F\), obtaining \((v'-a')F/2\).
+The two profile differences are bounded by
+\(C(|x|/L)^3\) for \(v-a\) and \(C x^2/L^3\) for \(v'-a'\), globally.
+They contribute \(O_f(w_j^2/L^3)\) per step by weighted sampling.
+Also \(|v|\le C|x|/L\) and
+\(|\gamma(t)-\gamma_h|\le C|x|/L\) by smoothness of the signed
+frozen phase near zero on the compact profile range.
+Thus the remaining scalar comparison contributions are bounded by
+\(C_f(L^{-2}+L^{-1}w_j^{-2}+L^{-3})\) per step, in addition to
+\(E_j\). With \(w_j\le C L^{2/3}\) through the common readout, all
+these sums vanish.
+
+## Terms requiring another estimate
+
+The terms not controlled to zero by the direct sum bound are, in the
+defect convention of the contract,
+\[
+ r_{+,j}:\quad (B^2/(2D)) F_j''',
+ \qquad
+ r_{-,j}:\quad B F_j''-\theta' F_j+B F_j''' .
+\]
+The cubic terms are directly summable for \(\ell=L^{1/2}\) and bounded
+at order one by this estimate for \(\ell=L^{1/3}\). The quadratic
+complementary term gives a bound \(O_f(L\ell^{-2})\), and the first-gradient
+complementary term gives \(O_f(\log L)\) at both scales.
+These are upper bounds, so they do not establish nonzero detector
+error. Controlling the listed terms requires a corrected lift or a
+propagation estimate into \(I_L\); no detector comparison or (C3)
+verdict follows from the one-step calculation.
