@@ -34,7 +34,9 @@ The gate's stop condition for Step 0 is not triggered.
 ## Limits
 
 - Only t = 3/8. Away from the horizon the cubic coefficient of V₀ is
-  γ_orig(x) − 35/32 (gate text); not computed here.
+  γ_orig(x) − (35/32) cos(2(θ_L(x) − θ_h)), not γ_orig(x) − 35/32 as
+  first written here and in the gate text (correction after the Codex
+  review, R2; see the transfer report, Repair 2). Not computed here.
 - Both routes are run by the same program written by the same author
   (Claude); they are not an independent check of each other's inputs.
 - Range: the gate's bound "range of U_L plus 10" holds; the computed

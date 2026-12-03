@@ -6,6 +6,26 @@ User authorization: «adelante con los pasos 1 y 2» (2026-12-03).
 Author verdicts: **P0 PASS**, **P2 PASS**, both PRELIMINARY, unreviewed.
 Written with Claude (Opus 5.5). NOVELTY = OPEN.
 
+**Repairs after the Codex review** (reports/2026-12-03--dispersive-horizon-cubic-readout-codex-review.md,
+REPAIR_REQUIRED on bd9d64f; applied by the author, not re-reviewed):
+
+- **Repair 1 (R1, sign).** The defect is r = Φ_{j+1} − V_ρΦ_j and K1 gives
+  (Ĝ_ρ−I)g ≈ −s_ργ_hẐg‴, so −U_L(Ĝ_ρ−I)(u₊F) carries +s_ργ_h. The two
+  displays under "Second bracket on the main envelope" and the residual
+  under "Cancellation" (§2) printed −s_ργ_h; they now read +s_ργ_h. As
+  printed before, the constant terms would have added, not cancelled. With
+  the corrected signs the constant cancels and §3 bounds the residual.
+  The verifier was correct; the error was in the report's displays.
+- **Repair 2 (R2, cubic coefficient away from the horizon).** On the local
+  + sheet the cubic coefficient of V_ρ is
+  γ_orig(x) − s_ργ_h cos(2(θ_L(x) − θ_h)), the diagonal expectation of the
+  added k³ term (K2), not γ_orig(x) − s_ργ_h. The off-horizon values
+  435/256 and −175/256 in the frozen contract's "Horizon-only
+  cancellation" paragraph are therefore wrong; the frozen text is left
+  unchanged and corrected here. Correct values at t = 5/16, 7/16 are not
+  computed. The horizon value (0, 35/32, 35/16) and the transfer argument,
+  which already uses the local projection cos 2δ, are unaffected.
+
 Exact support: `scripts/verify_dispersive_horizon_cubic_readout_step2.py`
 (15 checks after the 39 of Step 0; output in
 `reports/2026-12-03--dispersive-horizon-cubic-readout-step2.txt`).
@@ -87,7 +107,7 @@ with γ_ρ − γ_h = −γ_h (ρ = 0) and +γ_h (ρ = 2), i.e. −s_ργ_h.
 
 **Second bracket on the main envelope.** By (1.1) with g = u₊F_j,
 \[
- -U_L(\hat G_\rho-I)(u_+F_j)= -s_\rho\gamma_h\,U_L\hat Z(u_+F_j)''' + R_j ,
+ -U_L(\hat G_\rho-I)(u_+F_j)= +s_\rho\gamma_h\,U_L\hat Z(u_+F_j)''' + R_j ,
  \qquad \|R_j\|_{\rm lat}\le C\sup_e\|(u_+F_j)''''(\cdot+e)\|_{\rm lat},
 \]
 using ‖U_L‖ = 1. Expanding the product, (u₊F)⁗ = u₊F⁗ + O(L⁻¹)·(lower
@@ -98,14 +118,15 @@ slowly varying input g satisfies
 U(0) = I, Step 0 S2; coin and spinor products telescoped against frozen
 ones with factor differences O(L⁻¹), as in A/B §3). Hence
 \[
- -U_L(\hat G_\rho-I)(u_+F_j)= -s_\rho\gamma_h\big(\cos 2\delta\,u_+
+ -U_L(\hat G_\rho-I)(u_+F_j)= +s_\rho\gamma_h\big(\cos 2\delta\,u_+
    -\sin 2\delta\,u_-\big)F_j''' + R'_j ,
  \quad \|R'_j\|_{\rm lat}\le C(w_j^{-4}+L^{-1}w_j^{-2}).
 \]
 
-**Cancellation.** Adding the two leading terms,
+**Cancellation.** Adding the two leading terms, −s_ργ_h u₊F‴ from the first bracket and
++s_ργ_hẐu₊F‴ from the second,
 \[
- -s_\rho\gamma_h\big[(\cos 2\delta-1)\,u_+-\sin 2\delta\,u_-\big]F_j''' .
+ +s_\rho\gamma_h\big[(\cos 2\delta-1)\,u_+-\sin 2\delta\,u_-\big]F_j''' .
 \]
 The constant parts cancel exactly; this is the real-space form of Step 0
 (S4, S6) and of K1. What remains has coefficients O(δ²) and O(|δ|), so,
@@ -182,7 +203,8 @@ exact probabilities converge to the same strictly positive limit.
   reduction transfers to a second rule; it is not a universality test.
 - **P0 scope.** Only the declared width L^{1/3}, time m_L and witness.
   The ρ = 0 walk has nonzero cubic coefficient away from the horizon
-  (gate text) and an unknown leading higher-order dispersion at the
+  (gate text, corrected in Repair 2 below) and an unknown leading
+  higher-order dispersion at the
   horizon; neither was computed.
 - **Dependence on [I3].** Both verdicts rest on the A/B proof, reviewed
   only by Gemini, with the limits recorded in CURRENT_STATE. An error

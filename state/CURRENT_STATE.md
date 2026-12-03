@@ -23,8 +23,17 @@ checks). Author verdicts, PRELIMINARY, unreviewed: **P0 PASS**
 (p_ex(V₀) → 0 at ℓ = L^{1/3}, m_L) and **P2 PASS** (V₁, V₂ converge to
 the same positive limit, τ → 35/48). Both rest on the A/B proof
 (Gemini-only review) and on the author's reading that it uses the scalar
-solution only through stated bounds. Step 3 (review) not authorized;
-must come from a family other than Google. NOVELTY = OPEN.
+solution only through stated bounds. Review: OpenAI Codex, local, not
+blind (had the candidate's listed weak points; model version not
+recorded), reports/2026-12-03--dispersive-horizon-cubic-readout-codex-review.md
+(4477987): REPAIR_REQUIRED on bd9d64f. R1: three report displays had the
+wrong sign (constant term would add, not cancel); R2: off-horizon cubic
+coefficient is γ_orig(x) − s_ργ_h cos 2(θ_L−θ_h), so the frozen gate's
+values 435/256, −175/256 are wrong (gate bytes unchanged, corrected in
+the reports). Reviewer checked the A/B reuse, the zeroth-order U_L − I
+bound, the H⁗ bound and gave a C/K + o(1) momentum-tail bound; says the
+corrected argument supports P0 and P2. Repairs applied by the author,
+not re-reviewed. P0, P2 remain PRELIMINARY. NOVELTY = OPEN.
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in
