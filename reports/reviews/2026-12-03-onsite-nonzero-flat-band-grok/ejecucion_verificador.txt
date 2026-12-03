@@ -1,0 +1,22 @@
+PASS: full support: for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}
+PASS: all 256 sub-supports containing 0: no other pair for ell in N3
+PASS: mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)
+PASS: T_{-h} = -e^{2iφ}T_h^dagger solves conj(α)T_h + α T_{-h}^dagger = 0
+PASS: e^(-iφ)V + (e^(-iφ)V)^dagger = 0 for generic T_h, s = 2
+PASS: negative control: with +e^{2iφ}T_h^dagger the sum is nonzero
+PASS: e^(-iφ)V + (e^(-iφ)V)^dagger = 0 for generic T_h, s = 3
+PASS: B = qA - q̄A^dagger: dagger(B) = -B (noncommutative A, any size)
+PASS: (W + W^† - 2ρ)W - (W^2 - 2ρW + I) = W^†W - I (noncommutative)
+PASS: tr sum_h T_h^† T_h = sum of squares of all real/imag parts, s = 2
+PASS: tr sum_h T_h^† T_h = sum of squares of all real/imag parts, s = 3
+PASS: ρ ± i sqrt(1-ρ^2) are the two roots of z^2 - 2ρz + 1
+PASS: ρ^2 + (1-ρ^2) = 1: modulus 1 for 0<ρ<1; roots and e^{iφ} contain no k
+PASS: λ = 0 counterexample has zero constant coefficient: outside the class (α ≠ 0)
+
+14/14 checks passed
+
+real	0m1.474s
+user	0m1.418s
+sys	0m0.032s
+exit=0
+da78c9c05659f0c76b71c14a5991078dc40bf6587d70760468e18b8336a5ef86  scripts/verify_onsite_nonzero_scalar_flat_band.py

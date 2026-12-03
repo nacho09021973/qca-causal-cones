@@ -1,0 +1,617 @@
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+Revisa adversarialmente esta afirmación: en d=3, con soporte contenido en
+S = N3 ∪ {0}, N3 = (±1,±1,±1)/sqrt3, todo símbolo unitario
+U(k) = α I + sum_{h in N3} e^{-ik.h} T_h sobre C^s (s finito cualquiera),
+con α = ρ e^{iφ} ≠ 0 y algún T_h ≠ 0, cumple 0 < ρ < 1 y
+spec U(k) ⊂ e^{iφ}{ρ ± i sqrt(1-ρ^2)} para todo k (bandas planas), y por
+tanto no tiene cono isotrópico con c_0 > 0. Corolario condicional: para
+T3, O3, O4 con término en el sitio y los ocho desplazamientos activos,
+ningún símbolo tiene cono con c_0 > 0 (α = 0 por un resultado anterior
+citado, α ≠ 0 por el lema).
+
+Contexto: una versión previa del lema que admitía α = 0 fue refutada con
+el contraejemplo s = 2
+U(k) = exp(-ik_xσ_x/sqrt3) exp(-ik_yσ_y/sqrt3) exp(-ik_zσ_z/sqrt3).
+Tu objetivo es encontrar un error, un supuesto oculto o un hueco real en la
+versión α ≠ 0, o explicar por qué se sostiene. Si puedes, busca un
+contraejemplo explícito dentro de la clase declarada. No aceptes el
+recuento 14/14 como prueba.
+
+Comprueba desde las definiciones:
+(1) que de U^dagger U = I para todo k real se siguen las identidades de
+    coeficientes, y que en ℓ = h ∈ N3 solo contribuyen (0,h) y (-h,0),
+    también si algunos T_h son nulos; que de ahí sale
+    T_{-h} = -e^{2iφ} T_h^dagger;
+(2) la eliminación de fase W = e^{-iφ}U, la antihermiticidad de V para
+    todo s, y la identidad (W + W^dagger - 2ρ)W = W^2 - 2ρW + I usando solo
+    W^dagger W = I; que el espectro queda fijado puntualmente sin
+    continuidad;
+(3) el rango 0 < ρ < 1, en particular el caso ρ = 1;
+(4) el corolario: Schur para R unitaria irreducible (lineal o proyectiva),
+    que Schur no da α ≠ 0, y que la rama α = 0 solo está cubierta con los
+    ocho desplazamientos activos;
+(5) si cada comprobación del script prueba lo que el informe dice, cuáles
+    son tautológicas o débiles, y qué queda solo argumentado a mano;
+(6) si el alcance declarado es correcto o se excede, y si el testigo de
+    existencia no reclamado de la Sec. 2(e) del contrato es correcto.
+
+Se adjuntan contrato, informe, script nuevo, el script revisado del que
+importa funciones auxiliares, y el registro de ejecución. No tienes acceso
+al repositorio ni puedes ejecutar código. Distingue lo que derivas a mano
+de lo que solo inspeccionas.
+
+Entrega en español: veredicto (se sostiene / reparación necesaria /
+refutado / no decidido), derivaciones críticas, objeciones ordenadas por
+gravedad con sección y reparación concreta, y el alcance exacto que
+aceptarías. Si no hay fallos, dilo sin inventar objeciones. Ninguna
+propuesta de protocolo o búsqueda adicional es necesaria.
+
+=== DOCUMENT 1: ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md ===
+
+# Nonzero scalar on-site term on N3 ∪ {0}: flat-band lemma
+
+2026-12-03. Author: Claude Code (Claude Opus 5.5). Initial status
+**OPEN / NOT EXECUTED**. Drafted at the user's request («redacta el
+contrato nuevo con α ≠ 0», 2026-12-03) and frozen by this commit on the
+user's choice «1» (option "congelarlo con un commit de prerregistro",
+2026-12-03). Freezing authorizes nothing else: execution of Sec. 3 and the
+external review (including the choice of reviewer) each need a separate
+explicit authorization. The repository pause (`cff4bd9`) stays in force
+except for this freezing.
+
+Successor of [`ONSITE_SCALAR_FLAT_BAND_GATE.md`](ONSITE_SCALAR_FLAT_BAND_GATE.md)
+(frozen `b2ffcdc`), promoted as `COUNTEREXAMPLE_VERIFIED` at `λ = 0`
+(`a80a4f5`). That gate's abandonment clause keeps no partial version: this
+contract is a new gate, not an amendment, and reuses nothing from it as
+proved.
+
+## Known, question, abandonment
+
+Known (read in this session, with source):
+- The predecessor's universal claim fails at `λ = 0`: the s=2 symbol
+  `exp(-ik_xσ_x/sqrt3) exp(-ik_yσ_y/sqrt3) exp(-ik_zσ_z/sqrt3)` has support
+  `N_3`, `T_0 = 0`, eight nonzero `T_h` and non-constant spectrum
+  (`reports/2026-12-03--onsite-flat-band-review-and-lambda0-counterexample.md`;
+  certificate `scripts/verify_onsite_flat_band_lambda0_counterexample.py`,
+  9/9, `8d1db48`).
+- The sealed GPT-6 Astra review (`700763d`,
+  `reports/reviews/2026-12-03-onsite-flat-band-astra/informe_astra.md`)
+  found no algebraic gap for `T_0` scalar and nonzero, and proposed the
+  scope of Sec. 2. That review is AI text: it locates the claim, it does
+  not prove it here.
+- T3/O3/O4 are `EMPTY_CLASS` on `N_3` with all eight displacements active
+  and no on-site term (`theory/IRREDUCIBLE_ISOTROPY_MATCHING_GATE.md`, read
+  with `git show 28c686e:<path>`, its Sec. 2 table: "all eight displacements
+  active … no on-site term"; promoted `5424771` on
+  `research/inverse-gravity-design`).
+
+Question: on a support contained in `S = N_3 ∪ {0}`, with on-site
+coefficient `T_0 = αI`, `α ≠ 0`, and at least one nonzero `T_h`, does every
+unitary symbol have flat quasienergy bands?
+
+Abandonment: if an exact check of Sec. 3 fails for a reason other than a
+documented implementation defect, or the review finds an exact unitary
+symbol of the declared class with non-constant spectrum, or a contributing
+pair at `ℓ = h ∈ N_3` that Sec. 2(b) omits, the lemma is withdrawn and the
+line returns to OPEN. No partial version is kept.
+
+## 1. Frozen declaration
+
+| Item | Declaration |
+| --- | --- |
+| Geometry | d=3; `N_3 = {(±1,±1,±1)/sqrt3}`; support contained in `S = N_3 ∪ {0}`; at least one `T_h ≠ 0`, `h ∈ N_3` (full activity not required); one complete update per time unit; `U(k) = αI + sum_{h in N_3} e^{-ik.h} T_h` on `C^s`, any finite `s >= 1`; `U(k)` unitary for every real `k` |
+| On-site term | `T_0 = αI`, `α ∈ C`, **`α ≠ 0`**. Write `α = ρ e^{iφ}`, `ρ > 0`. No phase is fixed in the statement; Sec. 2 removes it explicitly |
+| Route to the scalar (Corollary only) | `G` a group of linear maps of `R^3` fixing `0`, `R` a **unitary** representation (linear or projective) on `C^s`, covariance `T_{gh} = R_g T_h R_g^dagger`. Then `T_0` commutes with every `R_g`; if `R` is irreducible, Schur gives `T_0 = αI`. Schur does **not** give `α ≠ 0` |
+| Not covered | `α = 0` (refuted in general, predecessor); non-scalar `T_0`; other supports; d ≠ 3; interactions; existence questions beyond Sec. 2(e) |
+
+## 2. Claim under test (hand derivation, PRELIMINARY)
+
+(a) **Range of ρ.** The `ℓ = 0` coefficient of `U^dagger U = I` gives
+`ρ^2 I + sum_h T_h^dagger T_h = I`. Hence `ρ <= 1`, and `ρ = 1` forces
+`tr sum_h T_h^dagger T_h = 0`, i.e. every `T_h = 0`, contradicting the
+declaration. So `0 < ρ < 1`.
+
+(b) **Vertex identities.** Coordinates of differences within `N_3` lie in
+`{0, ±2}/sqrt3`, those of `N_3` in `±1/sqrt3`. For `ℓ = h ∈ N_3` the only
+pairs `(h_1, h_2) ∈ S × S` with `h_2 - h_1 = ℓ` are `(0, h)` and `(-h, 0)`
+(pairs involving an absent displacement contribute zero). The coefficient
+identity `sum_{h_2-h_1=ℓ} T_{h_1}^dagger T_{h_2} = δ_{ℓ0} I` reads
+`ᾱ T_h + α T_{-h}^dagger = 0`, i.e. `T_{-h} = -e^{2iφ} T_h^dagger`.
+Coefficient identities follow from `U^dagger U = I` for all real `k` by
+independence of the characters `e^{-ik.ℓ}`.
+
+(c) **Phase removal.** Put `W = e^{-iφ} U`, `A_h = e^{-iφ} T_h`. Then
+`W = ρI + V`, `V = sum_h e^{-ik.h} A_h`, `A_{-h} = -A_h^dagger`. Pairwise,
+with `q = e^{-ik.h}`, `qA_h + q̄A_{-h} = qA_h - q̄A_h^dagger = B` and
+`B^dagger = -B` for matrices of any size; so `V^dagger = -V` and
+`W + W^dagger = 2ρI`.
+
+(d) **Quadratic relation, one-sided.** `(W + W^dagger - 2ρI) W = W^2 + W^dagger W - 2ρW = W^2 - 2ρW + I`,
+using only `W^dagger W = I`. So `W^2 - 2ρW + I = 0` for every `k`, and every
+eigenvalue of `U(k)` lies in `e^{iφ}{ρ + i sqrt(1-ρ^2), ρ - i sqrt(1-ρ^2)}`,
+pointwise in `k`, without continuity. Second route: `W^dagger W =
+(ρ - V)(ρ + V) = ρ^2 - V^2 = I`, so `V^2 = -(1-ρ^2) I`.
+
+(e) **Conclusion.** Every symbol of the declared class has flat
+quasienergy bands, zero group velocity everywhere, and no isotropic cone
+with `c_0 > 0`. Existence is not part of the claim; a non-claimed witness
+is noted only as a sanity check: `s = 2`, one pair `±h_0`,
+`U = ρI + β(e^{-ik.h_0} σ_+ - e^{ik.h_0} σ_-)`, `ρ^2 + β^2 = 1`, `β > 0`
+(not certified, not promoted).
+
+**Corollary (conditional).** For T3, O3, O4 with an on-site term, all eight
+displacements active and the unitary irreducible `R` of the predecessor:
+`T_0 = αI` by Schur; `α = 0` is the predecessor's `EMPTY_CLASS`
+(cited, not recertified); `α ≠ 0` falls under (e). Hence no symbol of those
+classes with on-site term has a cone with `c_0 > 0`. The corollary holds
+only as far as the predecessor holds; with some `T_h = 0` the `α = 0`
+branch is not covered by the predecessor and stays OPEN.
+
+## 3. Execution (authorized only after freezing)
+
+One permanent verifier `scripts/verify_onsite_nonzero_scalar_flat_band.py`,
+exact SymPy, fail-closed, run from the repository root. The reviewed
+`verify_onsite_scalar_flat_band.py` is not modified; its helpers may be
+imported read-only.
+
+1. Support combinatorics on `N_3 ∪ {0}`: for each `ℓ ∈ N_3` the pairs are
+   exactly `{(0,ℓ), (-ℓ,0)}`; also for every sub-support containing `0`
+   (all `2^8` subsets of `N_3`), no pair other than these appears.
+2. Mutation control: one extra displacement creating a third pair is
+   detected.
+3. Phase step: with symbolic `α = ρe^{iφ}` (`ρ > 0`, `φ` real) and generic
+   complex `s × s` entries (`s = 2, 3`), `ᾱT_h + αT_{-h}^dagger = 0` imposed
+   as `T_{-h} = -e^{2iφ}T_h^dagger` gives
+   `e^{-iφ}V + (e^{-iφ}V)^dagger = 0`; wrong-sign negative control.
+4. All-`s` step: for noncommutative symbols `A`, `A^dagger` and `|q| = 1`,
+   `B = qA - q̄A^dagger` satisfies `B + B^dagger = 0` as a noncommutative
+   identity.
+5. One-sided identity: `(W + W^dagger - 2ρ)W - (W^2 - 2ρW + I) = W^dagger W - I`
+   as a noncommutative identity.
+6. `ρ = 1` case: at `s = 2, 3`, `ρ^2 I + sum_h T_h^dagger T_h = I` with
+   `ρ = 1` forces the trace of `sum_h T_h^dagger T_h` to be a sum of
+   `|entries|^2` equal to zero.
+7. Roots: `z^2 - 2ρz + 1` has roots `ρ ± i sqrt(1-ρ^2)`, modulus 1 for
+   `0 < ρ < 1`, no `k`.
+8. Counterexample control: the `λ = 0` symbol of
+   `verify_onsite_flat_band_lambda0_counterexample.py` violates the
+   declaration only through `α = 0` (checked: its `T_0 = 0`), so it is
+   outside the class.
+
+Report `reports/YYYY-MM-DD--onsite-nonzero-scalar-flat-band.md`.
+
+## 4. Outcomes
+
+| Outcome | Meaning |
+| --- | --- |
+| `PROVED_UNDER_FROZEN_CONTRACT` | Sec. 2(a)-(e) hold for the declared class; the Corollary holds conditionally on the predecessor |
+| `COUNTEREXAMPLE_VERIFIED` | An exact unitary symbol of the declared class with non-constant spectrum |
+| `OPEN_AFTER_LEMMA_CHECK` | A check fails or the review finds a gap; the line stays OPEN |
+
+Ceilings: nothing about `α = 0` outside T3/O3/O4 with full activity,
+non-scalar on-site terms, other supports, interactions or nature.
+`NOVELTY = OPEN`; the lemma is elementary and may be known; no literature
+search is authorized by this contract.
+
+## 5. Review
+
+PRELIMINARY until a sealed review by a model of a different family
+(`revision-ciega`), citing the SHA-256 of contract, report and verifier
+and the base commit; the reviewer is confirmed by the user before sending.
+Because the scope of Sec. 2 was proposed by GPT-6 Astra, an Astra review
+of this gate is not independent of its own proposal: prefer another family
+(Grok, DeepSeek, Gemini) or a person; if Astra is used, record that
+limitation. Promotion to `CURRENT_STATE.md` is a separate commit.
+
+=== DOCUMENT 2: 2026-12-03--onsite-nonzero-scalar-flat-band.md ===
+
+# Nonzero scalar on-site term on N3 ∪ {0}: flat-band lemma — execution
+
+**Date:** 2026-12-03. **Author:** Claude Code (Claude Opus 5.5).
+**Contract:** [`ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md`](../theory/ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md),
+preregistration commit `3944083` (SHA-256 `acad9636…`). Execution authorized
+by the user «1» (option "autorizar la ejecución de la Sec. 3", 2026-12-03).
+**Author verdict:** `PROVED_UNDER_FROZEN_CONTRACT` — **PRELIMINARY**, pending the
+different-family review of contract Sec. 5. Not promoted.
+
+## 1. Result
+
+In d=3, for a support contained in `S = N_3 ∪ {0}`, every unitary symbol
+`U(k) = αI + sum_{h in N_3} e^{-ik.h} T_h` on `C^s` (any finite `s`) with
+`α = ρe^{iφ} ≠ 0` and some `T_h ≠ 0` has `0 < ρ < 1` and
+`spec U(k) ⊂ e^{iφ}{ρ + i sqrt(1-ρ^2), ρ - i sqrt(1-ρ^2)}` for every `k`:
+flat bands, zero group velocity, no isotropic cone with `c_0 > 0`.
+Existence is not claimed.
+
+Corollary (conditional on the predecessor `EMPTY_CLASS`, `5424771`): for
+T3, O3, O4 with an on-site term and all eight displacements active, no
+symbol has a cone with `c_0 > 0`.
+
+## 2. Proof
+
+Contract Sec. 2(a)-(e), unchanged. In short:
+
+1. `ℓ = 0`: `ρ^2 I + sum_h T_h^dagger T_h = I`; `ρ = 1` makes the trace of
+   the sum, a sum of squares (check 6), vanish, so `0 < ρ < 1`.
+2. `ℓ = h ∈ N_3`: only `(0,h)`, `(-h,0)` contribute, also on every
+   sub-support (checks 1-2), so `ᾱT_h + αT_{-h}^dagger = 0`, i.e.
+   `T_{-h} = -e^{2iφ}T_h^dagger` (check 3).
+3. `W = e^{-iφ}U = ρI + V` with `V^dagger = -V`, pair by pair and for any
+   `s` (checks 3-4).
+4. `(W + W^dagger - 2ρ)W = W^2 - 2ρW + I` using only `W^dagger W = I`
+   (check 5); eigenvalues are the roots `ρ ± i sqrt(1-ρ^2)` times `e^{iφ}`,
+   unit modulus, no `k` (check 7). No continuity argument.
+
+The step from `U^dagger U = I` for all real `k` to the coefficient identities
+is independence of the characters `e^{-ik.ℓ}` over distinct `ℓ`; argued, not
+executed.
+
+## 3. Certificate
+
+`scripts/verify_onsite_nonzero_scalar_flat_band.py`, SHA-256
+`da78c9c05659f0c76b71c14a5991078dc40bf6587d70760468e18b8336a5ef86`.
+Python 3.12, SymPy 1.14.0, from the repository root, 2026-12-03:
+**14/14 checks passed**, exit 0, about 1.5 s
+([run 1](onsite-nonzero/run1.txt)). First and only run.
+
+Not certified by the script: Schur's lemma, unitarity of `R` and the
+T3/O3/O4 `EMPTY_CLASS` (Corollary premises, cited); existence of a symbol
+in the class (the s = 2 witness of contract Sec. 2(e) is unchecked);
+the character-independence step. Check 4 writes the dagger of
+`B = qA - q̄A^dagger` by hand, so it records rather than derives that step.
+Check 8 confirms the λ = 0 counterexample lies outside the class; it is a
+consistency control, not a test of the claim.
+
+## 4. Scope and limits
+
+- Only scalar nonzero `T_0`. `α = 0` is refuted in general (`a80a4f5`) and
+  is covered only for T3/O3/O4 with full activity, via the predecessor.
+- Only supports inside `N_3 ∪ {0}`.
+- Nothing about interactions, other dimensions or nature.
+- `NOVELTY = OPEN`; the lemma is elementary and may be known; no literature
+  search was made.
+
+## 5. Next step
+
+Contract Sec. 5: sealed review by a model of a different family, citing
+this report's SHA-256, the verifier's SHA-256 and the base commit. The
+reviewer is chosen by the user; the contract advises against GPT-6 Astra,
+which proposed the scope.
+
+=== DOCUMENT 3: verify_onsite_nonzero_scalar_flat_band.py ===
+
+#!/usr/bin/env python3
+"""Exact certificate for theory/ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md (frozen 3944083).
+
+Claim: on a support contained in S = N3 ∪ {0} in d=3 (N3 = (±1,±1,±1)/sqrt3),
+a unitary symbol U(k) = αI + sum_h e^{-ik.h} T_h with α = ρ e^{iφ} ≠ 0 and some
+T_h ≠ 0 satisfies 0 < ρ < 1, T_{-h} = -e^{2iφ} T_h^dagger, and, with
+W = e^{-iφ}U, W^2 - 2ρW + I = 0: flat bands, no cone with c_0 > 0.
+
+Checks (contract Sec. 3):
+ 1. support combinatorics on N3 ∪ {0} and on every sub-support containing 0;
+ 2. mutation control: an extra displacement creates a third pair, detected;
+ 3. phase step: T_{-h} = -e^{2iφ}T_h^dagger solves ᾱT_h + αT_{-h}^dagger = 0,
+    and gives e^{-iφ}V + (e^{-iφ}V)^dagger = 0 for generic complex entries,
+    s = 2, 3, real k (plus a wrong-sign negative control);
+ 4. all-s step: B = qA - q̄A^dagger has B + B^dagger = 0 (noncommutative A, |q| = 1);
+ 5. one-sided identity (W + W^dagger - 2ρ)W - (W^2 - 2ρW + I) = W^dagger W - I;
+ 6. ρ = 1 case: tr sum_h T_h^dagger T_h is the sum of squared real and
+    imaginary parts of all entries (s = 2, 3, eight generic T_h);
+ 7. roots ρ ± i sqrt(1-ρ^2) of z^2 - 2ρz + 1, modulus 1, no k;
+ 8. counterexample control: the λ = 0 symbol of
+    verify_onsite_flat_band_lambda0_counterexample.py has zero constant
+    Fourier coefficient (α = 0), so it is outside the declared class.
+
+Reuses read-only the helpers sub, neg, pairs_for of the reviewed
+verify_onsite_scalar_flat_band.py (not modified).
+
+Does NOT certify: Schur's lemma, unitarity of R or the T3/O3/O4 EMPTY_CLASS
+(cited from the predecessor) used by the Corollary; existence of any symbol
+in the class (the s = 2 witness of Sec. 2(e) is not checked); the
+independence-of-characters step from U^dagger U = I to coefficient identities
+(standard, argued by hand). Fails closed: any failed check or exception exits
+nonzero.
+"""
+import itertools
+import sys
+
+import sympy as sp
+
+from verify_onsite_scalar_flat_band import neg, pairs_for, sub
+
+RESULTS = []
+
+
+def check(name, ok):
+    RESULTS.append((name, bool(ok)))
+    print(f"{'PASS' if ok else 'FAIL'}: {name}")
+
+
+def zero_matrix(m):
+    return all(sp.simplify(sp.expand(e)) == 0 for e in m)
+
+
+def generic(tag, s):
+    return sp.Matrix([[sp.Symbol(f"{tag}_{p}{q}_r", real=True)
+                       + sp.I * sp.Symbol(f"{tag}_{p}{q}_i", real=True)
+                       for q in range(s)] for p in range(s)])
+
+
+def main():
+    zero = (0, 0, 0)
+    n3 = [tuple(s) for s in itertools.product((1, -1), repeat=3)]
+    support = n3 + [zero]
+
+    # 1. support combinatorics
+    check("full support: for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}",
+          all(pairs_for(support, ell) == {(zero, ell), (neg(ell), zero)} for ell in n3))
+    ok = True
+    for r in range(len(n3) + 1):
+        for subset in itertools.combinations(n3, r):
+            supp = list(subset) + [zero]
+            for ell in n3:
+                ok &= pairs_for(supp, ell) <= {(zero, ell), (neg(ell), zero)}
+    check("all 256 sub-supports containing 0: no other pair for ell in N3", ok)
+
+    # 2. mutation control
+    ell = (1, 1, 1)
+    check("mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)",
+          pairs_for(support + [(2, 0, 0)], ell)
+          == {(zero, ell), (neg(ell), zero), ((1, -1, -1), (2, 0, 0))})
+
+    # 3. phase step
+    rho = sp.Symbol("rho", positive=True)
+    phi = sp.Symbol("phi", real=True)
+    alpha = rho * sp.exp(sp.I * phi)
+    kx, ky, kz = sp.symbols("k_x k_y k_z", real=True)
+    k = (kx, ky, kz)
+    plus = [h for h in n3 if h > neg(h)]
+    if len(plus) != 4 or set(plus) | {neg(h) for h in plus} != set(n3):
+        raise RuntimeError("bad split of N3 into ± pairs")
+
+    def phase(h):
+        return sp.exp(-sp.I * sum(ki * hi for ki, hi in zip(k, h)) / sp.sqrt(3))
+
+    A2 = generic("t", 2)
+    Tm = -sp.exp(2 * sp.I * phi) * A2.H
+    check("T_{-h} = -e^{2iφ}T_h^dagger solves conj(α)T_h + α T_{-h}^dagger = 0",
+          zero_matrix(sp.conjugate(alpha) * A2 + alpha * Tm.H))
+    for s in (2, 3):
+        mats = [generic(f"a{j}", s) for j in range(4)]
+        V = sp.zeros(s, s)
+        Vbad = sp.zeros(s, s)
+        for h, A in zip(plus, mats):
+            V += phase(h) * A + phase(neg(h)) * (-sp.exp(2 * sp.I * phi) * A.H)
+            Vbad += phase(h) * A + phase(neg(h)) * (sp.exp(2 * sp.I * phi) * A.H)
+        X = sp.exp(-sp.I * phi) * V
+        check(f"e^(-iφ)V + (e^(-iφ)V)^dagger = 0 for generic T_h, s = {s}",
+              zero_matrix(X + X.H))
+        if s == 2:
+            Y = sp.exp(-sp.I * phi) * Vbad
+            check("negative control: with +e^{2iφ}T_h^dagger the sum is nonzero",
+                  not zero_matrix(Y + Y.H))
+
+    # 4. all-s step (dagger: A <-> Ad, q <-> qb, reverses no products here)
+    A, Ad = sp.symbols("A Ad", commutative=False)
+    q, qb = sp.symbols("q qb")
+    B = q * A - qb * Ad
+    Bd = qb * Ad - q * A  # dagger of B: conj(q) A^dagger - q A
+    Bd_built = B.subs({A: sp.Symbol("TMP", commutative=False)}).subs({Ad: A}) \
+        .subs({sp.Symbol("TMP", commutative=False): Ad}).subs({q: sp.Symbol("TMPq")}) \
+        .subs({qb: q}).subs({sp.Symbol("TMPq"): qb})
+    check("B = qA - q̄A^dagger: dagger(B) = -B (noncommutative A, any size)",
+          sp.expand(Bd_built - Bd) == 0 and sp.expand(B + Bd) == 0)
+
+    # 5. one-sided identity
+    W, Wd = sp.symbols("W Wd", commutative=False)
+    lhs = (W + Wd - 2 * rho) * W - (W * W - 2 * rho * W + 1)
+    check("(W + W^† - 2ρ)W - (W^2 - 2ρW + I) = W^†W - I (noncommutative)",
+          sp.expand(lhs - (Wd * W - 1)) == 0)
+
+    # 6. ρ = 1 forces T_h = 0
+    for s in (2, 3):
+        Ts = [generic(f"h{j}", s) for j in range(8)]
+        tr = sp.expand(sum(((T.H * T).trace() for T in Ts), sp.Integer(0)))
+        sq = sum((sym**2 for T in Ts for e in T for sym in e.free_symbols), sp.Integer(0))
+        check(f"tr sum_h T_h^† T_h = sum of squares of all real/imag parts, s = {s}",
+              sp.expand(tr - sq) == 0)
+
+    # 7. roots
+    z = sp.Symbol("z")
+    mu = sp.sqrt(1 - rho**2)
+    roots = [rho + sp.I * mu, rho - sp.I * mu]
+    poly = z**2 - 2 * rho * z + 1
+    check("ρ ± i sqrt(1-ρ^2) are the two roots of z^2 - 2ρz + 1",
+          sp.expand((z - roots[0]) * (z - roots[1]) - poly) == 0)
+    check("ρ^2 + (1-ρ^2) = 1: modulus 1 for 0<ρ<1; roots and e^{iφ} contain no k",
+          sp.expand(rho**2 + mu**2 - 1) == 0
+          and all(not ((r * sp.exp(sp.I * phi)).free_symbols & set(k)) for r in roots))
+
+    # 8. counterexample control
+    ux, uy, uz = sp.symbols("u_x u_y u_z", real=True)
+    sig = [sp.Matrix([[0, 1], [1, 0]]), sp.Matrix([[0, -sp.I], [sp.I, 0]]),
+           sp.Matrix([[1, 0], [0, -1]])]
+    I2 = sp.eye(2)
+    Uc = I2
+    for v, sg in zip((ux, uy, uz), sig):
+        Uc = Uc * (sp.exp(-sp.I * v) * (I2 + sg) / 2 + sp.exp(sp.I * v) * (I2 - sg) / 2)
+    const = Uc.applyfunc(lambda e: sp.integrate(sp.expand(e), (ux, 0, 2 * sp.pi),
+                                                (uy, 0, 2 * sp.pi), (uz, 0, 2 * sp.pi))
+                         / (2 * sp.pi) ** 3)
+    check("λ = 0 counterexample has zero constant coefficient: outside the class (α ≠ 0)",
+          zero_matrix(const))
+
+    failed = [n for n, ok in RESULTS if not ok]
+    print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:  # fail closed
+        print(f"FAIL: exception {exc!r}")
+        sys.exit(2)
+
+=== DOCUMENT 4: verify_onsite_scalar_flat_band.py ===
+
+#!/usr/bin/env python3
+"""Exact certificate for theory/ONSITE_SCALAR_FLAT_BAND_GATE.md (frozen b2ffcdc).
+
+Claim: on the support S = N3 ∪ {0} in d=3 (N3 = (±1,±1,±1)/sqrt3), a unitary
+symbol U(k) = λ I + sum_h e^{-ik.h} T_h with scalar on-site term has
+T_{-h} = -T_h^dagger, hence U + U^dagger = 2λ I, hence every eigenvalue is a
+root of z^2 - 2λ z + 1, independent of k (flat bands, no cone with c_0 > 0).
+
+Checks (contract Sec. 3):
+ 1. support combinatorics (integer coordinates; the 1/sqrt3 scale is common);
+ 2. mutation control: an extra displacement creates a third pair, detected;
+ 3. V + V^dagger = 0 after imposing T_{-h} = -T_h^dagger (plus a wrong-sign
+    negative control), generic complex
+    entries, s = 2 and s = 3, real k;
+ 4. noncommutative identity U^2 - 2λU + I - U(U + U^dagger - 2λI) = I - U U^dagger,
+    and roots of z^2 - 2λ z + 1 have modulus 1 and contain no k.
+
+Does NOT certify: Schur's lemma or the irreducibility of the T3/O3/O4
+representations (cited from the predecessor gate); existence of any symbol
+in the class; anything about non-scalar on-site terms or other supports.
+Fails closed: any failed check or exception exits nonzero.
+"""
+import itertools
+import sys
+
+import sympy as sp
+
+RESULTS = []
+
+
+def check(name, ok):
+    RESULTS.append((name, bool(ok)))
+    print(f"{'PASS' if ok else 'FAIL'}: {name}")
+
+
+def sub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def neg(a):
+    return tuple(-x for x in a)
+
+
+def pairs_for(support, ell):
+    return {(h1, h2) for h1 in support for h2 in support if sub(h2, h1) == ell}
+
+
+def main():
+    zero = (0, 0, 0)
+    n3 = [tuple(s) for s in itertools.product((1, -1), repeat=3)]
+    support = n3 + [zero]
+
+    # 1. support combinatorics
+    diffs_n3 = {sub(b, a) for a in n3 for b in n3}
+    check("|N3 - N3| = 27 and coordinates in {0,±2}",
+          len(diffs_n3) == 27 and all(c in (0, 2, -2) for d in diffs_n3 for c in d))
+    check("N3 ∩ (N3 - N3) = ∅", not (set(n3) & diffs_n3))
+    check("for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}",
+          all(pairs_for(support, ell) == {(zero, ell), (neg(ell), zero)} for ell in n3))
+    check("for ell in (N3 - N3) minus 0, no pair involves the origin",
+          all(zero not in p for ell in diffs_n3 - {zero} for p in pairs_for(support, ell)))
+    check("ell = 0 pairs are the nine diagonal pairs (h,h), h in S",
+          pairs_for(support, zero) == {(h, h) for h in support})
+    all_diffs = {sub(b, a) for a in support for b in support}
+    check("difference set of S is (N3 - N3) ∪ N3, 35 vectors",
+          all_diffs == diffs_n3 | set(n3) and len(all_diffs) == 35)
+
+    # 2. mutation control
+    mutated = support + [(2, 0, 0)]
+    ell = (1, 1, 1)
+    check("mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)",
+          pairs_for(mutated, ell) == {(zero, ell), (neg(ell), zero), ((1, -1, -1), (2, 0, 0))})
+
+    # 3. V + V^dagger = 0 with T_{-h} = -T_h^dagger
+    kx, ky, kz = sp.symbols("k_x k_y k_z", real=True)
+    k = (kx, ky, kz)
+    plus =[h for h in n3 if (h[0], h[1], h[2]) > neg(h)]
+    if len(plus) != 4 or {neg(h) for h in plus} | set(plus) != set(n3):
+        raise RuntimeError("bad split of N3 into ± pairs")
+
+    def phase(h):
+        return sp.exp(-sp.I * sum(ki * hi for ki, hi in zip(k, h)) / sp.sqrt(3))
+
+    for s in (2, 3):
+        mats = []
+        for j in range(4):
+            ent = [[sp.Symbol(f"a{j}_{p}{q}_r", real=True) + sp.I * sp.Symbol(f"a{j}_{p}{q}_i", real=True)
+                    for q in range(s)] for p in range(s)]
+            mats.append(sp.Matrix(ent))
+        V = sp.zeros(s, s)
+        for h, A in zip(plus, mats):
+            V += phase(h) * A + phase(neg(h)) * (-A.H)
+        M = (V + V.H).applyfunc(lambda e: sp.simplify(sp.expand(e)))
+        check(f"V + V^dagger = 0 for generic T_h, s = {s}", M == sp.zeros(s, s))
+        if s == 2:
+            W = sp.zeros(s, s)
+            for h, A in zip(plus, mats):
+                W += phase(h) * A + phase(neg(h)) * A.H
+            Mw = (W + W.H).applyfunc(lambda e: sp.simplify(sp.expand(e)))
+            check("negative control: with T_{-h} = +T_h^dagger, V + V^dagger != 0",
+                  Mw != sp.zeros(s, s))
+
+    # 4. polynomial identity and roots
+    U, Ud = sp.symbols("U Ud", commutative=False)
+    lam = sp.Symbol("lambda", positive=True)
+    lhs = U * U - 2 * lam * U + 1 - U * (U + Ud - 2 * lam)
+    check("U^2 - 2λU + I - U(U + U^† - 2λ) = I - U U^† (noncommutative)",
+          sp.expand(lhs - (1 - U * Ud)) == 0)
+    z = sp.Symbol("z")
+    mu = sp.sqrt(1 - lam**2)
+    expected = [lam + sp.I * mu, lam - sp.I * mu]
+    poly = z**2 - 2 * lam * z + 1
+    check("λ ± i sqrt(1-λ^2) are the two roots of z^2 - 2λz + 1",
+          all(sp.expand(poly.subs(z, r)) == 0 for r in expected)
+          and sp.expand((z - expected[0]) * (z - expected[1]) - poly) == 0)
+    # for 0<λ<1, mu is real, so |λ ± i mu|^2 = λ^2 + mu^2
+    check("λ^2 + (1-λ^2) = 1, so both roots have modulus 1 for 0<λ<1",
+          sp.expand(lam**2 + mu**2 - 1) == 0)
+    check("roots contain no k symbol", all(not (r.free_symbols & set(k)) for r in expected))
+
+    failed = [n for n, ok in RESULTS if not ok]
+    print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:  # fail closed
+        print(f"FAIL: exception {exc!r}")
+        sys.exit(2)
+
+=== DOCUMENT 5: ejecucion_verificador.txt ===
+
+PASS: full support: for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}
+PASS: all 256 sub-supports containing 0: no other pair for ell in N3
+PASS: mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)
+PASS: T_{-h} = -e^{2iφ}T_h^dagger solves conj(α)T_h + α T_{-h}^dagger = 0
+PASS: e^(-iφ)V + (e^(-iφ)V)^dagger = 0 for generic T_h, s = 2
+PASS: negative control: with +e^{2iφ}T_h^dagger the sum is nonzero
+PASS: e^(-iφ)V + (e^(-iφ)V)^dagger = 0 for generic T_h, s = 3
+PASS: B = qA - q̄A^dagger: dagger(B) = -B (noncommutative A, any size)
+PASS: (W + W^† - 2ρ)W - (W^2 - 2ρW + I) = W^†W - I (noncommutative)
+PASS: tr sum_h T_h^† T_h = sum of squares of all real/imag parts, s = 2
+PASS: tr sum_h T_h^† T_h = sum of squares of all real/imag parts, s = 3
+PASS: ρ ± i sqrt(1-ρ^2) are the two roots of z^2 - 2ρz + 1
+PASS: ρ^2 + (1-ρ^2) = 1: modulus 1 for 0<ρ<1; roots and e^{iφ} contain no k
+PASS: λ = 0 counterexample has zero constant coefficient: outside the class (α ≠ 0)
+
+14/14 checks passed
+
+real	0m1.474s
+user	0m1.418s
+sys	0m0.032s
+exit=0
+da78c9c05659f0c76b71c14a5991078dc40bf6587d70760468e18b8336a5ef86  scripts/verify_onsite_nonzero_scalar_flat_band.py
