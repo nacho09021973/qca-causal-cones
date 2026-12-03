@@ -16,8 +16,15 @@ reports/2026-12-03--dispersive-horizon-cubic-readout-step0.md, verifier
 scripts/verify_dispersive_horizon_cubic_readout_step0.py, 39 checks,
 author verdict Step 0 PASS, unreviewed: at t = 3/8 the + sheet has
 Ω₊ = γ_ρk³ + O(k⁴), γ = (0, 35/32, 35/16), unchanged through k².
-Steps 1–3 not authorized. Review must come from a family other than
-Google. NOVELTY = OPEN.
+Steps 1–2 authorized («adelante con los pasos 1 y 2») and executed:
+reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md, exact
+support scripts/verify_dispersive_horizon_cubic_readout_step2.py (15
+checks). Author verdicts, PRELIMINARY, unreviewed: **P0 PASS**
+(p_ex(V₀) → 0 at ℓ = L^{1/3}, m_L) and **P2 PASS** (V₁, V₂ converge to
+the same positive limit, τ → 35/48). Both rest on the A/B proof
+(Gemini-only review) and on the author's reading that it uses the scalar
+solution only through stated bounds. Step 3 (review) not authorized;
+must come from a family other than Google. NOVELTY = OPEN.
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in

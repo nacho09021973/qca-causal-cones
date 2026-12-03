@@ -914,3 +914,24 @@ Does **not** certify: anything at t ≠ 3/8 or for the variable profile; the
 interband term away from the horizon; Steps 1–3 of the gate (channels,
 transfer, detector); the k⁴ and higher terms of G_φ. Not independently
 reviewed.
+
+## Dispersive-horizon cubic readout, Steps 1–2 support (2026-12-03)
+
+`verify_dispersive_horizon_cubic_readout_step2.py` supports
+`reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md` under
+[`DISPERSIVE_HORIZON_CUBIC_READOUT_GATE`](../theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md)
+(`9d08b76`). Imports the Step 0 verifier read-only (its 39 checks run
+first), then 15 checks, about 20 s. Exact SymPy. Output:
+`reports/2026-12-03--dispersive-horizon-cubic-readout-step2.txt`.
+
+Certified:
+- **K1.** Real-space kernel of Ĝ_ρ = Q_hG_{φ_ρ}Q_hᵀ (z^d ↔ g(x−d)): support
+  |d| ≤ 8; Taylor moments (I, 0, 0, ∓(35/32)Ẑ) for ρ = 0, 2.
+- **K2.** u₊ᵀẐu₊ = cos 2δ, u₋ᵀẐu₊ = −sin 2δ (symbolic angles).
+- **K3.** F = w^{−1/2} g(τ, x/w), τ′ = γw⁻³, g_τ = g_yyy solves the scalar
+  equation (generic g).
+- **K4.** τ at final width √L tends to 35/48 for ρ = 1, 2; τ = 0 for γ = 0.
+
+Does **not** certify the analytic estimates of the transfer report (defect
+bounds, reuse of the A/B proof, endpoint arguments). Not independently
+reviewed.
