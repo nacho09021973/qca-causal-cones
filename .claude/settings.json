@@ -83,7 +83,9 @@
       "Bash(python3 scripts/verify_onsite_scalar_flat_band.py)",
       "Bash(python3 -B scripts/verify_onsite_scalar_flat_band.py)",
       "Bash(python3 scripts/verify_onsite_flat_band_lambda0_counterexample.py)",
-      "Bash(python3 -B scripts/verify_onsite_flat_band_lambda0_counterexample.py)"
+      "Bash(python3 -B scripts/verify_onsite_flat_band_lambda0_counterexample.py)",
+      "Bash(python3 scripts/verify_onsite_nonzero_scalar_flat_band.py)",
+      "Bash(python3 -B scripts/verify_onsite_nonzero_scalar_flat_band.py)"
     ]
   }
 }

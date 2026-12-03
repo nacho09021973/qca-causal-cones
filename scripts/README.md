@@ -1,5 +1,27 @@
 # Scripts
 
+## Nonzero scalar on-site flat-band lemma (2026-12-03)
+
+`verify_onsite_nonzero_scalar_flat_band.py` certifies Sec. 3 of
+[`ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md`](../theory/ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md)
+(frozen `3944083`). 14 exact SymPy 1.14.0 checks, under 2 s: pair
+combinatorics of `N_3 ∪ {0}` and of all 256 sub-supports containing `0`, a
+mutation control, the phase step `T_{-h} = -e^{2iφ}T_h^dagger` with symbolic
+`α = ρe^{iφ}` and `e^{-iφ}V` anti-Hermitian for generic complex `T_h` at
+`s = 2, 3` (wrong-sign negative control), the pairwise all-`s` identity, the
+one-sided noncommutative identity behind `W^2 - 2ρW + I = 0`, the `ρ = 1`
+trace as a sum of squares, the unit-modulus `k`-free roots, and a control
+that the λ = 0 counterexample has zero constant coefficient. Imports `sub`,
+`neg`, `pairs_for` read-only from `verify_onsite_scalar_flat_band.py`. Does
+not certify Schur's lemma, unitarity of `R`, the T3/O3/O4 `EMPTY_CLASS` used
+by the Corollary, existence of any symbol in the class, or the step from
+`U^dagger U = I` to coefficient identities. Check 4 encodes the dagger of
+`B` by hand: it records the identity, it does not derive it independently.
+
+```sh
+python3 -B scripts/verify_onsite_nonzero_scalar_flat_band.py
+```
+
 ## On-site flat-band lemma: λ = 0 counterexample (2026-12-03)
 
 `verify_onsite_flat_band_lambda0_counterexample.py` certifies, in the declared
