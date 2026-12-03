@@ -935,3 +935,28 @@ Certified:
 Does **not** certify the analytic estimates of the transfer report (defect
 bounds, reuse of the A/B proof, endpoint arguments). Not independently
 reviewed.
+
+## Dispersive-horizon V₀ surviving term (2026-12-03)
+
+`verify_dispersive_horizon_v0_surviving_term.py` supports
+[`DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE`](../theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md)
+(`b3202f5`). Imports the cubic Step 0 verifier read-only (39 checks run
+first), then 14 checks, about 45 s. Exact SymPy. Output:
+`reports/2026-12-03--dispersive-horizon-v0-surviving-term.txt`.
+
+Certified, at t = 3/8 only, for the horizon + sheet (slope 0):
+- **C1–C2 (control U).** Ω₊ through k⁷ from the characteristic equation:
+  35/32 at k³, −1897/2048 at k⁵, 218161/196608 at k⁷, even orders zero; k⁵
+  and k⁷ agree with the series of −k + 2E, cos E = f_{3/8}.
+- **P1–P3 (V₀).** Ω₊ through k⁷: zero through k⁴ and at k⁶;
+  c₅ = 9793/2048 + 315√25265/16384 (minimal polynomial
+  268435456x² − 2567176192x + 3630862711); c₇ ≠ 0. Route 2 (Rayleigh–
+  Schrödinger series for A(k) = (V − I)/k) agrees with route 1 through k⁷,
+  for V₀ and for U; the route-1 series satisfies the characteristic
+  equation through k⁸.
+- **V.** Zero/nonzero of c₄…c₇ decided by exact minimal polynomials:
+  LEADING_TERM_K5.
+
+Does **not** certify: anything off the horizon or for the variable
+profile; any detector statement; orders above k⁷. c₅ depends on the
+commutator ordering fixed in the cubic gate. Not independently reviewed.

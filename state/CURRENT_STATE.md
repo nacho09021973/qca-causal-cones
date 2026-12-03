@@ -8,8 +8,14 @@ authorized freezing theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md
 99496cd). Question: the first nonzero coefficient c_n, n ≥ 4, of the
 horizon + sheet phase of V₀ at t = 3/8, exact, with U as control.
 Verdicts LEADING_TERM_K4…K7 or OPEN_AFTER_ORDER_7. Horizon symbol only;
-the detector at the scale it indicates needs its own charter. No
-computation run; Step 0 not authorized. NOVELTY = OPEN.
+the detector at the scale it indicates needs its own charter. Step 0
+authorized («adelante con el paso 0») and executed:
+reports/2026-12-03--dispersive-horizon-v0-surviving-term.md, verifier
+scripts/verify_dispersive_horizon_v0_surviving_term.py (14 checks after
+the 39 cubic Step 0 checks). Author verdict, unreviewed:
+**LEADING_TERM_K5**, c₄ = c₆ = 0,
+c₅ = 9793/2048 + 315√25265/16384 ≈ 7.84 (U control: −1897/2048), two
+routes agree through k⁷. c₅ is specific to this commutator. NOVELTY = OPEN.
 
 **Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
 The user authorized freezing

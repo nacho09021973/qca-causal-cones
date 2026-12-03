@@ -1,0 +1,76 @@
+# Output of scripts/verify_dispersive_horizon_v0_surviving_term.py, sha256 b18c3f3a05bc6e8b972fe8f61b37447dba64e13838087e830e2f7cf29c0b2fcd, imports scripts/verify_dispersive_horizon_cubic_readout_step0.py sha256 732ce885f81015ef748f71f6bc9c73d6eac25886c9b558cd83fe057c8b902048, 2026-12-03T10:36:18Z, base b3202f5, sympy 1.14.0
+PASS S1 W(z=1) = I  [0.1s]
+PASS S1 (1/2) tr W = A cos 3k + (1-A) cos k  (inherited dispersion relation)  [0.1s]
+PASS S1 U unitary on |z| = 1  [0.1s]
+PASS S2 U(0) = I (two sheets degenerate at k = 0)  [0.3s]
+PASS S2 V u_+ = (8t-3) u_+ = 0  [0.3s]
+PASS S2 V u_- = -(8t-1) u_- = -2 u_-  [0.3s]
+PASS S2 eigenvalues of V simple (0 != -2)  [0.3s]
+PASS S2 Q_h = (u_+, u_-) = C(theta_h), real orthogonal  [0.3s]
+PASS S3 S_X unitary, S_X S_X^{-1} = I, range 1  [0.8s]
+PASS S3 G_phi(0) = I (symbolic phi)  [1.8s]
+PASS S3 G_phi has no k and no k^2 term (symbolic phi)  [1.8s]
+PASS S3 k^3 coefficient of G_phi = -4 i sin(phi) Z (symbolic phi)  [1.8s]
+PASS S3 rho=0: B Hermitian involution, S_B unitary range 1  [1.9s]
+PASS S3 rho=0: G unitary on |z| = 1  [2.1s]
+PASS S3 rho=0: Laurent degree of G in z is 8 <= 10  [2.1s]
+PASS S3 rho=2: B Hermitian involution, S_B unitary range 1  [9.2s]
+PASS S3 rho=2: G unitary on |z| = 1  [9.2s]
+PASS S3 rho=2: Laurent degree of G in z is 8 <= 10  [9.2s]
+PASS S4 rho=0: orders k^0, k^1 vanish identically  [16.5s]
+PASS S4 rho=0: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.5s]
+PASS S4 rho=0: order k^3 linear in a2 with unique root  [16.5s]
+PASS S4 rho=0: order k^4 linear in a3 with unique root  [16.5s]
+     rho=0: Omega_+ = 0*k + (0) k^2 + (0) k^3 + O(k^4)
+PASS S4 rho=0: Omega_+ coefficients (0, 0, 0)  [16.5s]
+PASS S4 rho=1: orders k^0, k^1 vanish identically  [16.6s]
+PASS S4 rho=1: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.6s]
+PASS S4 rho=1: order k^3 linear in a2 with unique root  [16.6s]
+PASS S4 rho=1: order k^4 linear in a3 with unique root  [16.6s]
+     rho=1: Omega_+ = 0*k + (0) k^2 + (35/32) k^3 + O(k^4)
+PASS S4 rho=1: Omega_+ coefficients (0, 0, 35/32)  [16.6s]
+PASS S4 rho=2: orders k^0, k^1 vanish identically  [16.8s]
+PASS S4 rho=2: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.8s]
+PASS S4 rho=2: order k^3 linear in a2 with unique root  [16.8s]
+PASS S4 rho=2: order k^4 linear in a3 with unique root  [16.8s]
+     rho=2: Omega_+ = 0*k + (0) k^2 + (35/16) k^3 + O(k^4)
+PASS S4 rho=2: Omega_+ coefficients (0, 0, 35/16)  [16.8s]
+PASS S5 rho=0: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.8s]
+PASS S5 rho=2: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.8s]
+     rho=0: projected Delta gamma = -35/32, off-diagonal = 0
+PASS S6 rho=0: projected Delta gamma = gamma_rho - 35/32 = -35/32  [17.5s]
+PASS S6 rho=0: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.5s]
+     rho=2: projected Delta gamma = 35/32, off-diagonal = 0
+PASS S6 rho=2: projected Delta gamma = gamma_rho - 35/32 = 35/32  [17.6s]
+PASS S6 rho=2: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.6s]
+
+All 39 checks passed.
+     control U:  Omega_+ = (0) k^1 + (0) k^2 + (35/32) k^3 + (0) k^4 + (-1897/2048) k^5 + (0) k^6 + (218161/196608) k^7
+PASS C1 control: k^3 coefficient = 35/32  [24.0s]
+PASS C1 control: k, k^2, k^4, k^6 coefficients zero  [24.0s]
+PASS P3 control: route-1 series satisfies the characteristic equation through k^8  [24.0s]
+PASS C2 E'(0) = 4t - 1 = 1/2 (positive branch)  [24.2s]
+     control E-route: slope 0 , k^3 35/32 , k^5 -1897/2048 , k^7 218161/196608
+PASS C2 E-route slope 0 and k^3 = 35/32  [24.2s]
+PASS C2 control k^5 agrees between routes  [24.2s]
+PASS C2 control k^7 agrees between routes  [24.2s]
+PASS P2 control: route 2 has mu(0) = 0, gap -2i  [24.4s]
+PASS P2 control: route 2 agrees with route 1 through k^7  [24.4s]
+     V_0:        Omega_+ = (0) k^1 + (0) k^2 + (0) k^3 + (0) k^4 + (315*sqrt(25265)/16384 + 9793/2048) k^5 + (0) k^6 + (-588347635/100663296 + (-940800*sqrt(25265) + 42875*sqrt(15159) + 4116000*sqrt(15))/33554432) k^7
+PASS P1 V_0: coefficients through k^3 are zero (consistent with cubic Step 0)  [42.2s]
+PASS P3 V_0: route-1 series satisfies the characteristic equation through k^8  [42.2s]
+PASS P2 V_0: route 2 has mu(0) = 0, gap -2i  [42.5s]
+PASS P2 V_0: route 2 agrees with route 1 through k^7  [42.5s]
+     c_4(V_0) = 0
+     c_5(V_0) = 315*sqrt(25265)/16384 + 9793/2048  ~ 7.83771657928 [orientation only]
+     c_6(V_0) = 0
+     c_7(V_0) = -588347635/100663296 + (-940800*sqrt(25265) + 42875*sqrt(15159) + 4116000*sqrt(15))/33554432  ~ -9.66893686266 [orientation only]
+     minimal polynomial of c_4: x
+     minimal polynomial of c_5: 268435456*x**2 - 2567176192*x + 3630862711
+     minimal polynomial of c_6: x
+     minimal polynomial of c_7: 25669924654621645380308239908864*x**4 + 600132920788718735349696021135360*x**3 + 4228853403189986626509600089702400*x**2 + 8499411998658589825803428560896000*x + 4954727539132548671696492954580625
+PASS V zero/nonzero of each c_n, n = 4..7, decided by its exact minimal polynomial  [42.5s]
+
+VERDICT (author, unreviewed): LEADING_TERM_K5
+All 14 checks passed (after the 39 cubic Step 0 checks).
+# exit code 0
