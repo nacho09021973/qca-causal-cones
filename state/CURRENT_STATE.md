@@ -2,6 +2,15 @@
 
 **Date:** 2026-12-03
 
+**First surviving dispersion term of V₀ — branch-local OPEN.** The user
+authorized freezing theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md
+(«AUTORIZO CONTRATO»), frozen at the commit adding this entry (base
+99496cd). Question: the first nonzero coefficient c_n, n ≥ 4, of the
+horizon + sheet phase of V₀ at t = 3/8, exact, with U as control.
+Verdicts LEADING_TERM_K4…K7 or OPEN_AFTER_ORDER_7. Horizon symbol only;
+the detector at the scale it indicates needs its own charter. No
+computation run; Step 0 not authorized. NOVELTY = OPEN.
+
 **Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
 The user authorized freezing
 theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md, frozen at the commit
