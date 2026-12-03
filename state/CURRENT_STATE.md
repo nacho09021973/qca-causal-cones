@@ -4243,3 +4243,29 @@ on the predecessor's `EMPTY_CLASS` (`5424771`). Not authorized: execution
 of Sec. 3, the external review and the choice of reviewer. The repository
 pause stays in force otherwise. Branch-local on
 `research/thirring-isolated-spectator`.
+
+**Nonzero scalar on-site flat-band gate promoted — 2026-12-03:** user
+«promocionar». Contract `3944083`; execution `5996966`
+(`reports/2026-12-03--onsite-nonzero-scalar-flat-band.md`, certificate
+`scripts/verify_onsite_nonzero_scalar_flat_band.py`, 14/14, SHA-256
+`da78c9c0…`); sealed review Grok (xAI, grok-4.7, `revision-ciega grok`,
+`~/herramientas` `4a4fcca`) recorded at `561a5dd`, verdict "se sostiene",
+no repair. Promoted outcome: **`PROVED_UNDER_FROZEN_CONTRACT`,
+ESTABLISHED in the declared class**: in d=3, for a support contained in
+`N_3 ∪ {0}`, any finite `s`, every unitary symbol with `T_0 = αI`,
+`α = ρe^{iφ} ≠ 0`, and some `T_h ≠ 0` has `0 < ρ < 1` and
+`spec U(k) ⊂ e^{iφ}{ρ ± i sqrt(1-ρ^2)}` for every `k`: flat bands, zero
+group velocity, no isotropic cone with `c_0 > 0`. **Corollary, ESTABLISHED
+conditionally** on Schur for a unitary irreducible `R` and on the
+predecessor's `EMPTY_CLASS` (`5424771`, cited, not recertified): T3/O3/O4
+with an on-site term and all eight displacements active have no symbol
+with a cone of `c_0 > 0`. Reviewer independence: the scope was proposed by
+GPT-6 Astra (`700763d`), reviewed by Grok; one reviewing family for the
+execution. Not promoted: existence of any symbol in the class (the
+Sec. 2(e) witness was checked by hand by author and reviewer, not
+certified); the reviewer's added remark that the Fourier support of `U^n`
+does not grow with `n`; `α = 0` outside T3/O3/O4 with full activity
+(refuted in general, `a80a4f5`); with some `T_h = 0` the `α = 0` branch of
+T3/O3/O4, which stays OPEN; non-scalar `T_0`, other supports, d ≠ 3,
+interactions. `NOVELTY = OPEN`. The repository pause stays in force
+otherwise. Branch-local on `research/thirring-isolated-spectator`.
