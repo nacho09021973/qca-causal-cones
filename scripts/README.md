@@ -960,3 +960,28 @@ Certified, at t = 3/8 only, for the horizon + sheet (slope 0):
 Does **not** certify: anything off the horizon or for the variable
 profile; any detector statement; orders above k⁷. c₅ depends on the
 commutator ordering fixed in the cubic gate. Not independently reviewed.
+
+## Dispersive-horizon V₀ quintic readout, Step 0 (2026-12-03)
+
+`verify_dispersive_horizon_v0_quintic_readout_step0.py` supports Step 0 of
+[`DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE`](../theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md)
+(`1bbaef4`). Imports the surviving-term verifier read-only (its 14 checks
+and the 39 cubic Step 0 checks run first). Exact SymPy. Output:
+`reports/2026-12-03--dispersive-horizon-v0-quintic-readout-step0.txt`.
+
+Certified, at t = 3/8 only:
+- **F1–F3.** Eigenvector series ψ±(k) of the horizon symbol of V₀ through
+  k⁷, with V ψ± = λ± ψ± through k⁷, λ₊ = e^{iΩ₊} with the certified Ω₊
+  (c₅ leading), and ψ₋†ψ₊ = 0 through k⁷ for real k. So
+  T(k) = (ψ₊, ψ₋) = (u₊, u₋) + O(k) block-diagonalizes the symbol through k⁷.
+- **F4.** Records exactly the off-diagonal blocks through k⁶ and the frame
+  components u₋ᵀψ₊ through k⁶ (no pass condition beyond exactness).
+- **S1.** Sign convention: the symbol factor e^{ick^n} corresponds to the
+  generator i c (i∂ₓ)^n; +γ∂ₓ³ for n = 3 (the inherited generator) and
+  −c₅∂ₓ⁵ for n = 5.
+- **T1.** τ = (2/5)c₅(1 − L^{−3/2}) at ℓ = L^{1/5} with the dilation readout;
+  35/48 for the cubic control.
+
+Does **not** certify: Lemmas A–C, the endpoints, the scalar limit or its
+positivity, anything off the horizon symbol, any detector statement. Not
+independently reviewed.
