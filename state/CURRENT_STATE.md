@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03
 
-**Cubic dispersion and the intermediate readout — branch-local OPEN.**
+**Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
 The user authorized freezing
 theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md, frozen at the commit
 adding this entry (base 2c6a168). Two predictions under the inherited
@@ -19,7 +19,7 @@ author verdict Step 0 PASS, unreviewed: at t = 3/8 the + sheet has
 Steps 1–2 authorized («adelante con los pasos 1 y 2») and executed:
 reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md, exact
 support scripts/verify_dispersive_horizon_cubic_readout_step2.py (15
-checks). Author verdicts, PRELIMINARY, unreviewed: **P0 PASS**
+checks). Original author verdicts: **P0 PASS**
 (p_ex(V₀) → 0 at ℓ = L^{1/3}, m_L) and **P2 PASS** (V₁, V₂ converge to
 the same positive limit, τ → 35/48). Both rest on the A/B proof
 (Gemini-only review) and on the author's reading that it uses the scalar
@@ -42,8 +42,23 @@ H bound. Limits: the repaired report states the corrected sign, so the
 sign task was not blind to the answer; Grok accepted without
 reconstruction the route coefficients, the A/B q ≤ 3 summability, the
 U_L − I telescoping and the positivity of the scalar limit (list in its
-§5). P0, P2 remain PRELIMINARY; promotion is a separate user decision.
-NOVELTY = OPEN.
+§5).
+
+**Promotion (2026-12-03).** The user delegated the promotion decision
+and asked to cover the inherited estimates before promotion. Local
+Codex reconstruction in
+reports/2026-12-03--cubic-readout-inherited-estimates-audit.md (c6ce6ee)
+checks the retained route coefficients, zeroth-order U_L − I bound,
+summability of both A/B corrections including the primitive through
+q = 3, and strict positivity of the scalar limit. P0 and P2 are
+ESTABLISHED within the frozen protocol: for f_* at width L^{1/3}
+and m_L, V₀ has limiting readout zero while V₁ has positive limiting
+readout, and V₁ and V₂ have the same strictly positive limit at
+their respective cubic-rescaled widths and readout times. The
+reviews and their limits above remain part of the evidence record.
+This promotion is branch-local and concerns the declared intermediate
+window and witness. Higher-order scales, general universality,
+and NOVELTY remain OPEN.
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in
