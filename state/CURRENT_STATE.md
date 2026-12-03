@@ -45,7 +45,10 @@ U_L − I telescoping and the positivity of the scalar limit (list in its
 §5).
 
 **Promotion (2026-12-03).** The user delegated the promotion decision
-and asked to cover the inherited estimates before promotion. Local
+and asked to cover the inherited estimates before promotion. The
+wording of the delegation (given in the Codex session) is not in the
+record; the user confirmed it afterwards in the Claude Code session
+(«añade la cita de la delegación y sube la rama», 2026-12-03). Local
 Codex reconstruction in
 reports/2026-12-03--cubic-readout-inherited-estimates-audit.md (c6ce6ee)
 checks the retained route coefficients, zeroth-order U_L − I bound,
