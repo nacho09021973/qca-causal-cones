@@ -11,9 +11,13 @@ cubic coefficient is cancelled by an added ten-factor commutator; P2,
 equal positive limits for horizon coefficients 35/32 and 35/16 after
 cubic rescaling of ℓ and m. A P2 PASS would test only the transfer of
 the cubic scalar reduction, not universality against higher orders.
-No computation run; execution, including the Step 0 exact sign and
-band verifier, is not authorized. Review must come from a family other
-than Google. NOVELTY = OPEN.
+Step 0 authorized («adelante con el paso 0») and executed:
+reports/2026-12-03--dispersive-horizon-cubic-readout-step0.md, verifier
+scripts/verify_dispersive_horizon_cubic_readout_step0.py, 39 checks,
+author verdict Step 0 PASS, unreviewed: at t = 3/8 the + sheet has
+Ω₊ = γ_ρk³ + O(k⁴), γ = (0, 35/32, 35/16), unchanged through k².
+Steps 1–3 not authorized. Review must come from a family other than
+Google. NOVELTY = OPEN.
 
 **Finite localized-emission readout — branch-local OPEN.** The user
 authorized the finite-size numerical protocol in

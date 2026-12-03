@@ -1,0 +1,48 @@
+# Output of scripts/verify_dispersive_horizon_cubic_readout_step0.py, sha256 732ce885f81015ef748f71f6bc9c73d6eac25886c9b558cd83fe057c8b902048, 2026-12-03T08:49:59Z, base 9d08b76, sympy 1.14.0
+PASS S1 W(z=1) = I  [0.1s]
+PASS S1 (1/2) tr W = A cos 3k + (1-A) cos k  (inherited dispersion relation)  [0.1s]
+PASS S1 U unitary on |z| = 1  [0.1s]
+PASS S2 U(0) = I (two sheets degenerate at k = 0)  [0.3s]
+PASS S2 V u_+ = (8t-3) u_+ = 0  [0.3s]
+PASS S2 V u_- = -(8t-1) u_- = -2 u_-  [0.3s]
+PASS S2 eigenvalues of V simple (0 != -2)  [0.3s]
+PASS S2 Q_h = (u_+, u_-) = C(theta_h), real orthogonal  [0.3s]
+PASS S3 S_X unitary, S_X S_X^{-1} = I, range 1  [0.9s]
+PASS S3 G_phi(0) = I (symbolic phi)  [1.8s]
+PASS S3 G_phi has no k and no k^2 term (symbolic phi)  [1.8s]
+PASS S3 k^3 coefficient of G_phi = -4 i sin(phi) Z (symbolic phi)  [1.8s]
+PASS S3 rho=0: B Hermitian involution, S_B unitary range 1  [1.9s]
+PASS S3 rho=0: G unitary on |z| = 1  [2.1s]
+PASS S3 rho=0: Laurent degree of G in z is 8 <= 10  [2.1s]
+PASS S3 rho=2: B Hermitian involution, S_B unitary range 1  [9.1s]
+PASS S3 rho=2: G unitary on |z| = 1  [9.1s]
+PASS S3 rho=2: Laurent degree of G in z is 8 <= 10  [9.1s]
+PASS S4 rho=0: orders k^0, k^1 vanish identically  [16.2s]
+PASS S4 rho=0: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.2s]
+PASS S4 rho=0: order k^3 linear in a2 with unique root  [16.2s]
+PASS S4 rho=0: order k^4 linear in a3 with unique root  [16.2s]
+     rho=0: Omega_+ = 0*k + (0) k^2 + (0) k^3 + O(k^4)
+PASS S4 rho=0: Omega_+ coefficients (0, 0, 0)  [16.2s]
+PASS S4 rho=1: orders k^0, k^1 vanish identically  [16.3s]
+PASS S4 rho=1: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.3s]
+PASS S4 rho=1: order k^3 linear in a2 with unique root  [16.3s]
+PASS S4 rho=1: order k^4 linear in a3 with unique root  [16.3s]
+     rho=1: Omega_+ = 0*k + (0) k^2 + (35/32) k^3 + O(k^4)
+PASS S4 rho=1: Omega_+ coefficients (0, 0, 35/32)  [16.3s]
+PASS S4 rho=2: orders k^0, k^1 vanish identically  [16.5s]
+PASS S4 rho=2: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.5s]
+PASS S4 rho=2: order k^3 linear in a2 with unique root  [16.5s]
+PASS S4 rho=2: order k^4 linear in a3 with unique root  [16.5s]
+     rho=2: Omega_+ = 0*k + (0) k^2 + (35/16) k^3 + O(k^4)
+PASS S4 rho=2: Omega_+ coefficients (0, 0, 35/16)  [16.5s]
+PASS S5 rho=0: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.5s]
+PASS S5 rho=2: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.5s]
+     rho=0: projected Delta gamma = -35/32, off-diagonal = 0
+PASS S6 rho=0: projected Delta gamma = gamma_rho - 35/32 = -35/32  [17.2s]
+PASS S6 rho=0: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.2s]
+     rho=2: projected Delta gamma = 35/32, off-diagonal = 0
+PASS S6 rho=2: projected Delta gamma = gamma_rho - 35/32 = 35/32  [17.3s]
+PASS S6 rho=2: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.3s]
+
+All 39 checks passed.
+# exit code 0

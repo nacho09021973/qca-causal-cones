@@ -885,3 +885,32 @@ interior edge (written arguments).
 ```sh
 python3 -B scripts/verify_dispersive_horizon_transfer_amendment3.py
 ```
+
+## Dispersive-horizon cubic readout, Step 0 (2026-12-03)
+
+`verify_dispersive_horizon_cubic_readout_step0.py` supports Step 0 of
+[`DISPERSIVE_HORIZON_CUBIC_READOUT_GATE`](../theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md)
+(`9d08b76`). Standalone (restates the inherited symbol, imports nothing),
+39 checks, about 20 s. Exact SymPy over Q(√(3/8), √(5/8), √15159); no
+floating point. Output:
+`reports/2026-12-03--dispersive-horizon-cubic-readout-step0.txt`.
+
+Certified, at constant t = 3/8 only:
+- **S1.** The symbol U = e^{-ik}W², W = S C(θ) S C(θ) S C(−2θ), reproduces
+  the inherited dispersion relation ½ tr W = A cos 3k + (1−A) cos k; U unitary.
+- **S2.** U(0) = I; V = −iU′(0) has simple eigenvalues 0 and −2 with
+  eigenvectors u_± = C(θ)e_±, so Q_h = C(θ_h).
+- **S3.** G_φ = [[S_X,S_B],S_X⁻¹] unitary, Laurent degree 8 in e^{ik}
+  (within the gate's bound 10), G_φ = I − 4i sinφ Z k³ + O(k⁴) for
+  symbolic φ.
+- **S4.** From the exact characteristic equation, branch fixed by slope 0
+  (other slope −2): Ω₊ = γ_ρ k³ + O(k⁴) with γ = (0, 35/32, 35/16) for
+  ρ = 0, 1, 2, and zero k, k² coefficients.
+- **S5.** V_ρ(k) − U(k) = O(k³) as matrices.
+- **S6.** Second route: projection of the k³ matrix coefficient on u₊ gives
+  Δγ = ∓35/32; its u₋u₊ entry is 0.
+
+Does **not** certify: anything at t ≠ 3/8 or for the variable profile; the
+interband term away from the horizon; Steps 1–3 of the gate (channels,
+transfer, detector); the k⁴ and higher terms of G_φ. Not independently
+reviewed.
