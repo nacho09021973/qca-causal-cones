@@ -4204,3 +4204,28 @@ Authorized: the contract's Sec. 3 execution (one exact verifier and a
 report). The sealed external review needs a separate confirmation of the
 reviewer before sending. The repository pause is lifted for this contract
 only; everything else stays paused.
+
+**Scalar on-site flat-band gate promoted as counterexample — 2026-12-03:**
+user «1» (option "promocionar el resultado en `CURRENT_STATE.md`").
+Contract `b2ffcdc`; execution `5a20249`; sealed review GPT-6 Astra
+(OpenAI, `revision-ciega astra`, `~/herramientas` `4a4fcca`) recorded at
+`700763d`, verdict "refuted as stated"; report
+`reports/2026-12-03--onsite-flat-band-review-and-lambda0-counterexample.md`
+and certificate `scripts/verify_onsite_flat_band_lambda0_counterexample.py`
+(9/9, SHA-256 `fd76dafb…`) at `8d1db48`. Promoted outcome:
+**`COUNTEREXAMPLE_VERIFIED` in the declared class, ESTABLISHED**. The s=2
+symbol `U(k) = exp(-ik_xσ_x/sqrt3) exp(-ik_yσ_y/sqrt3) exp(-ik_zσ_z/sqrt3)`
+has support exactly `N_3`, `T_0 = 0` (λ = 0, admitted by contract Sec. 1),
+eight nonzero `T_h`, is unitary and has non-constant spectrum (`U(0) = I`,
+outside the predicted `{±i}`). The 2026-11-19 author verdict
+`PROVED_UNDER_FROZEN_CONTRACT` is withdrawn; by the contract's abandonment
+clause no partial version is kept. The counterexample was proposed by the
+reviewer and checked by hand and by the certificate; the certificate itself
+is not independently reviewed. Not promoted: the reviewer's repaired scope
+(`T_0 = αI`, `α ≠ 0` ⇒ flat bands), which needs a new user-authorized
+contract; any T3/O3/O4 statement with an on-site term (the λ = 0 part is
+the predecessor's `EMPTY_CLASS`, `5424771`; the λ ≠ 0 part was not frozen
+on its own), which stays OPEN; `c_0 = 1/sqrt3` for the counterexample
+beyond the certified first-order term. `NOVELTY = OPEN`. The repository
+pause lifted for this contract ends with this entry; everything else stays
+paused. Branch-local on `research/thirring-isolated-spectator`.
