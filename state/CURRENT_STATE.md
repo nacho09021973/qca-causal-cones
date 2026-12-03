@@ -4229,3 +4229,17 @@ on its own), which stays OPEN; `c_0 = 1/sqrt3` for the counterexample
 beyond the certified first-order term. `NOVELTY = OPEN`. The repository
 pause lifted for this contract ends with this entry; everything else stays
 paused. Branch-local on `research/thirring-isolated-spectator`.
+
+**Nonzero scalar on-site flat-band contract — 2026-12-03:** user «1»
+(option "congelarlo con un commit de prerregistro"), after «redacta el
+contrato nuevo con α ≠ 0». `theory/ONSITE_NONZERO_SCALAR_FLAT_BAND_GATE.md`,
+OPEN / NOT EXECUTED, frozen by this commit. New gate, not an amendment of
+`b2ffcdc` (promoted `COUNTEREXAMPLE_VERIFIED` at λ = 0, `a80a4f5`).
+Question: on a support in `N_3 ∪ {0}` with `T_0 = αI`, `α ≠ 0`, and some
+`T_h ≠ 0`, any finite `s`, does every unitary symbol have flat bands
+(hence no cone with `c_0 > 0`)? Hand derivation PRELIMINARY; corollary for
+T3/O3/O4 with on-site term and all eight displacements active, conditional
+on the predecessor's `EMPTY_CLASS` (`5424771`). Not authorized: execution
+of Sec. 3, the external review and the choice of reviewer. The repository
+pause stays in force otherwise. Branch-local on
+`research/thirring-isolated-spectator`.
