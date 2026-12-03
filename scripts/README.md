@@ -1,5 +1,26 @@
 # Scripts
 
+## On-site flat-band lemma: λ = 0 counterexample (2026-12-03)
+
+`verify_onsite_flat_band_lambda0_counterexample.py` certifies, in the declared
+class of [`ONSITE_SCALAR_FLAT_BAND_GATE.md`](../theory/ONSITE_SCALAR_FLAT_BAND_GATE.md)
+(frozen `b2ffcdc`), the s = 2 symbol
+`U(k) = exp(-i k_x σ_x/sqrt3) exp(-i k_y σ_y/sqrt3) exp(-i k_z σ_z/sqrt3)`
+proposed by the sealed GPT-6 Astra review
+(`reports/reviews/2026-12-03-onsite-flat-band-astra/`). 9 exact SymPy 1.14.0
+checks, about 12 s: exact eight-term character expansion on `N_3` with
+`T_0 = 0` (λ = 0), all `T_h` nonzero, two-sided unitarity, `U(0) = I` outside
+`{±i}`, non-constant eigenvalues on `k = (t,0,0)`, failure of
+`T_{-h} = -T_h^dagger` (control) and first-order term `-i σ_j/sqrt3`. Run 1
+failed check 7 on a SymPy simplification of `eigenvals()` roots (retained in
+`reports/onsite-lambda0/`); run 2 uses an exact eigenvector check, 9/9. Does
+not certify a full cone or `c_0` beyond the first-order term, anything about
+T3/O3/O4, or the λ > 0 part of the lemma. Not independently reviewed.
+
+```sh
+python3 -B scripts/verify_onsite_flat_band_lambda0_counterexample.py
+```
+
 ## Scalar on-site flat-band lemma (2026-11-19)
 
 `verify_onsite_scalar_flat_band.py` certifies Sec. 3 of

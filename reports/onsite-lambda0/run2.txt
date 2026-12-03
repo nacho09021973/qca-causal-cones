@@ -1,0 +1,13 @@
+PASS: exp(-iuσ_j) = e^{-iu}P_j^+ + e^{iu}P_j^- and is unitary, j = x,y,z
+PASS: U equals sum over (a,b,c) of e^{-i(a u_x+b u_y+c u_z)} P_x^a P_y^b P_z^c
+PASS: frequencies are the 8 distinct vectors of {±1}^3, none zero (T_0 = 0, λ = 0)
+PASS: tr(T_h^dagger T_h) = 1/4 for all eight h
+PASS: U^dagger U = I and U U^dagger = I for real u
+PASS: U(0) = I and its eigenvalue 1 is not in {e^{±i arccos 0}} = {±i}
+PASS: on k=(t,0,0) (1,±1) are eigenvectors with eigenvalues e^{∓it/sqrt3}; values differ at t=0 and t=sqrt3·π/2
+PASS: control: T_{-h} = -T_h^dagger fails for this symbol
+PASS: dU/dk_j at k=0 equals -i σ_j / sqrt3, j = x,y,z
+
+9/9 checks passed
+exit=0
+fd76dafb9e3d90fe4fef54c9c65dc196fe9b7b8af7d2642931e2ba27a4973f69  scripts/verify_onsite_flat_band_lambda0_counterexample.py
