@@ -15,7 +15,16 @@ scripts/verify_dispersive_horizon_v0_surviving_term.py (14 checks after
 the 39 cubic Step 0 checks). Author verdict, unreviewed:
 **LEADING_TERM_K5**, c₄ = c₆ = 0,
 c₅ = 9793/2048 + 315√25265/16384 ≈ 7.84 (U control: −1897/2048), two
-routes agree through k⁷. c₅ is specific to this commutator. NOVELTY = OPEN.
+routes agree through k⁷. c₅ is specific to this commutator. Review:
+OpenAI Codex, local, not blind (model version not recorded),
+reports/2026-12-03--dispersive-horizon-v0-surviving-term-codex-review.md:
+PASS — LEADING_TERM_K5 on 05c5c32. Independent checks: parity
+V₀(−k) = conj V₀(k) gives Ω₊ odd (zeros at k⁴, k⁶); c₅ rederived by
+projection on the U band, −1897/2048 + 4q + 8qα² + 8pqα, matching the
+verifier (arithmetic rechecked by the author). k⁷ only by the verifier's
+two routes. Scale L^{1/5} a candidate only; a detector statement needs
+profile and lift control and a new charter. Not promoted; promotion is
+a separate user decision. NOVELTY = OPEN.
 
 **Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
 The user authorized freezing
