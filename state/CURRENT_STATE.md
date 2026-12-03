@@ -12,6 +12,11 @@ Obligations: exact Step 0, Lemmas A–C, endpoints, scalar limit, review.
 Verdicts PASS / COUNTEREXAMPLE_VERIFIED /
 OPEN_AFTER_QUINTIC_READOUT_ANALYSIS, and POSITIVE_SCALAR_LIMIT
 separately. No size sweep. NOVELTY = OPEN.
+Step 0 run (verifier 4ec0c92, report
+reports/2026-12-03--dispersive-horizon-v0-quintic-readout-step0.md):
+author PASS, unreviewed. Horizon frame block-diagonalizes the symbol
+through k⁷ with λ₊ = e^{iΩ₊}; generator −c₅∂ₓ⁵; τ_* = (2/5)c₅ ≈ 3.135.
+Correctors needed at k¹, k³, k⁴ (k² vanishes). Lemmas A–C pending.
 
 **First surviving dispersion term of V₀ — branch-local LEADING_TERM_K5, promoted 2026-12-03 by user decision «promuevelo».** The user
 authorized freezing theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md
