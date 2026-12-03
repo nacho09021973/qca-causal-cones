@@ -1,0 +1,731 @@
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/tmp.WYhqUbhVWN/sello
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23c8c-5f11-7ec0-a770-3998d26f2926
+--------
+user
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+Revisa adversarialmente esta afirmación: en d=3, con soporte
+S = N3 ∪ {0}, N3 = (±1,±1,±1)/sqrt3, todo símbolo unitario
+U(k) = λ I + sum_{h in N3} e^{-ik.h} T_h con término en el sitio escalar y los
+ocho T_h no nulos tiene autovalores en {e^{±i arccos λ}} para todo k (bandas
+planas), y por tanto ningún cono isotrópico con c_0 > 0. Por Schur, esto se
+aplica a cualquier representación interna irreducible de un grupo que fija
+el origen (en particular las clases T3, O3, O4 con término en el sitio).
+Tu objetivo es encontrar un error, un supuesto oculto o un hueco real, o
+explicar por qué se sostiene. No aceptes el recuento 14/14 como prueba.
+
+Comprueba desde las definiciones:
+(1) que la identidad de unitariedad en ℓ = h ∈ N3 recibe exactamente los
+    pares (0,h) y (-h,0), y por tanto T_{-h} = -T_h^dagger (con λ > 0 tras
+    fijar una fase global); si la reducción de fase es legítima;
+(2) que V^dagger = -V, U + U^dagger = 2λ I y U^2 - 2λU + I = 0, y que esto
+    fija el espectro sin argumento de continuidad;
+(3) los casos λ = 0 y λ = 1, y si 0 < λ < 1 queda bien justificado;
+(4) el paso de Schur: que una representación proyectiva irreducible de un
+    grupo que fija el origen obliga a T_0 = λ I bajo la covariancia
+    T_{gh} = R_g T_h R_g^dagger;
+(5) si el uso de unitariedad por un lado (U^dagger U = I, identidades de
+    coeficientes) basta para todo lo que se usa, incluido U U^dagger = I;
+(6) correspondencia del script con lo que el informe dice que comprueba, y
+    el argumento de que s = 2, 3 cubre todo s;
+(7) si el alcance declarado (solo T_0 escalar, solo N3 ∪ {0}, sin
+    afirmación de existencia) es correcto o se excede; y si la conclusión
+    "la pregunta de rigidez no tiene objeto" es la lectura correcta.
+
+Se adjuntan contrato, informe, script y registro de ejecución. No tienes
+acceso al repositorio ni puedes ejecutar código. Distingue lo que derivas a
+mano de lo que solo inspeccionas.
+
+Entrega en español: veredicto (se sostiene / reparación necesaria /
+refutado / no decidido), derivaciones críticas, objeciones ordenadas por
+gravedad con sección y reparación concreta, y el alcance exacto que
+aceptarías. Si no hay fallos, dilo sin inventar objeciones. Ninguna
+propuesta de protocolo o búsqueda adicional es necesaria.
+
+=== DOCUMENT 1: ONSITE_SCALAR_FLAT_BAND_GATE.md ===
+
+# Scalar on-site term on N3 ∪ {0}: flat-band lemma
+
+2026-11-19. Author: Claude Code (Claude Opus 5.5). Initial status
+**OPEN / NOT EXECUTED**. The user chose option 1 («1», 2026-11-19) of the
+proposal "contrato mínimo, un verificador exacto de dos o tres comprobaciones
+en `scripts/` y una revisión de otra familia". That choice authorizes this
+contract, its freezing by this commit and the execution of Sec. 3. The
+sealed external review needs a separate confirmation of the reviewer before
+any text is sent. The repository pause (`cff4bd9`) is lifted for this
+contract only.
+
+## Known, question, abandonment
+
+Known (read in this session, with source):
+- T3/O3/O4 are `EMPTY_CLASS` on `N_3` without an on-site term, under the
+  rotation groups `T` and `O` with irreducible `R`
+  (`theory/IRREDUCIBLE_ISOTROPY_MATCHING_GATE.md`, preregistration
+  `d112bb0`, promoted `5424771` on `research/inverse-gravity-design`; read
+  with `git show 28c686e:<path>`; reconciled on this branch at `0f20d4e`).
+  That report lists "other supports (on-site terms)" as not covered.
+- Under `D2` no projective irreducible `R` with `s>2` exists (same
+  charter, Sec. 0).
+- The point-(3) ceiling `0 < c_0 <= c_strict^iso <= 1/sqrt3` concerns
+  symbols with support `N_3` (`theory/STRICT_CONE_CEILING_N3_GATE.md`).
+
+Question: on the support `S = N_3 ∪ {0}`, with a scalar on-site coefficient
+`T_0 = λ I`, can a unitary symbol have any dispersion at all, and hence an
+isotropic Weyl cone with `c_0 > 0`?
+
+Abandonment: if any exact check of Sec. 3 fails, or the review finds a
+contributing pair to the identity of Sec. 2(b) that the derivation omits,
+the lemma is withdrawn and the on-site variant returns to OPEN. No partial
+version is kept.
+
+## 1. Frozen declaration
+
+| Item | Declaration |
+| --- | --- |
+| Geometry | d=3; `N_3 = {(±1,±1,±1)/sqrt3}`; support `S = N_3 ∪ {0}`; all eight displacements active (`T_h ≠ 0` for every `h` in `N_3`); one complete update per time unit; `U(k) = T_0 + sum_{h in N_3} e^{-i k.h} T_h` on `C^s`, any finite `s >= 1` |
+| On-site term | `T_0 = λ I` with `λ` in `C`. Global phase equivalence sets `λ >= 0`; it shifts quasienergies uniformly and leaves every group velocity unchanged |
+| Route to the scalar | For any group `G` of linear maps of `R^3` that fixes `0` and acts with covariance `T_{gh} = R_g T_h R_g^dagger`, `T_0` commutes with every `R_g`. If `R` is irreducible (linear or projective), Schur's lemma gives `T_0 = λ I`. This covers T3, O3 and O4 with an on-site term. Schur's lemma and the irreducibility certified by the predecessor are cited, not recertified |
+| Not covered | Non-scalar `T_0` (reducible `R`, or no symmetry); other supports; d ≠ 3 |
+
+## 2. Claim under test (hand derivation before freezing, PRELIMINARY)
+
+(a) `λ = 0` is the predecessor class, empty for T3/O3/O4. `λ = 1` forces
+every `T_h = 0` by the `ℓ = 0` identity, contradicting full activity. So
+`0 < λ < 1` in any nontrivial case.
+
+(b) Differences of two elements of `N_3` have coordinates in
+`{0, ±2}/sqrt3`; elements of `N_3` have coordinates `±1/sqrt3`. Hence for
+`ℓ = h` in `N_3` the only pairs `(h_1, h_2)` in `S × S` with
+`h_2 - h_1 = ℓ` are `(0, h)` and `(-h, 0)`, and the unitarity identity
+`sum_{h_2-h_1=ℓ} T_{h_1}^dagger T_{h_2} = δ_{ℓ0} I` reads
+`λ T_h + λ T_{-h}^dagger = 0`, i.e. `T_{-h} = -T_h^dagger`.
+
+(c) With `V(k) = sum_h e^{-ik.h} T_h`, (b) gives `V^dagger = -V`, so
+`U + U^dagger = 2λ I`. For unitary `U` this gives
+`U^2 - 2λ U + I = U (U + U^dagger - 2λ I) = 0`. Every eigenvalue of `U(k)`
+is a root of `z^2 - 2λ z + 1`, i.e. `e^{± i arccos λ}`, for every `k`.
+
+(d) Conclusion: every symbol of the declared class, if one exists, has
+flat quasienergy bands. Its group velocity vanishes identically and it has
+no isotropic cone with `c_0 > 0`. Existence of a symbol in the class is
+neither claimed nor needed.
+
+## 3. Execution (authorized)
+
+One permanent verifier `scripts/verify_onsite_scalar_flat_band.py`, exact
+SymPy, fail-closed, run from the repository root:
+
+1. Support combinatorics: `N_3 ∩ (N_3 - N_3) = ∅`; for each `ℓ` in `N_3`
+   the contributing pairs in `S × S` are exactly `{(0,ℓ), (-ℓ,0)}`; for
+   `ℓ` in `(N_3 - N_3) \ {0}` no pair involves `0`.
+2. Mutation control: adding one extra displacement that creates a third
+   pair for some `ℓ` in `N_3` is detected by check 1.
+3. Symbolic anti-Hermiticity: with independent noncommutative `s × s`
+   matrix symbols for the four `±` pairs and real `k`,
+   `V + V^dagger = 0` after imposing `T_{-h} = -T_h^dagger`.
+4. Polynomial identity: `U^2 - 2λU + I - U(U + U^dagger - 2λI) = I - U U^dagger`
+   as a noncommutative identity, and the roots of `z^2 - 2λz + 1` have
+   modulus 1 and do not depend on `k` for `0 < λ < 1`.
+
+Report `reports/2026-11-19--onsite-scalar-flat-band.md`.
+
+## 4. Outcomes
+
+| Outcome | Meaning |
+| --- | --- |
+| `PROVED_UNDER_FROZEN_CONTRACT` | Sec. 2 holds: no symbol of the declared class has a cone with `c_0 > 0`; for T3/O3/O4 with on-site term the matching question has no object |
+| `COUNTEREXAMPLE_VERIFIED` | An exact unitary symbol of the declared class with non-constant spectrum |
+| `OPEN_AFTER_LEMMA_CHECK` | A check fails or the review finds a gap; the variant stays OPEN |
+
+Ceilings: nothing about non-scalar on-site terms, reducible `R`, other
+supports, interactions or nature. Novelty not assessed (`NOVELTY = OPEN`);
+the lemma is elementary and may be known.
+
+## 5. Review
+
+The outcome stays PRELIMINARY until a sealed review by a model of a
+different family (`revision-ciega`), citing the SHA-256 of the report and
+verifier and the base commit. Promotion to `CURRENT_STATE.md` is a
+separate commit.
+
+=== DOCUMENT 2: 2026-11-19--onsite-scalar-flat-band.md ===
+
+# Scalar on-site term on N3 ∪ {0}: flat-band lemma — execution
+
+**Date:** 2026-11-19. **Author:** Claude Code (Claude Opus 5.5).
+**Contract:** [`ONSITE_SCALAR_FLAT_BAND_GATE.md`](../theory/ONSITE_SCALAR_FLAT_BAND_GATE.md),
+preregistration commit `b2ffcdc`.
+**Author verdict:** `PROVED_UNDER_FROZEN_CONTRACT` — **PRELIMINARY**, pending the
+different-family review of contract Sec. 5. Not promoted.
+
+## 1. Result
+
+In d=3, on the support `S = N_3 ∪ {0}` with `N_3 = (±1,±1,±1)/sqrt3`, every
+unitary symbol `U(k) = λ I + sum_{h in N_3} e^{-ik.h} T_h` with all eight `T_h`
+nonzero has flat quasienergy bands: its eigenvalues lie in
+`{e^{+i arccos λ}, e^{-i arccos λ}}` for every `k`. It therefore has no
+isotropic cone with `c_0 > 0`. Existence of such a symbol is not claimed.
+
+Since any irreducible internal representation of a group fixing the origin
+forces a scalar on-site term (Schur), this applies to T3, O3 and O4 with an
+on-site term. There the matching question `c_0 = c_strict^iso` has no object,
+whether or not the class is empty.
+
+## 2. Proof
+
+1. **Scalar on-site.** Given in the frozen declaration; route by Schur for
+   irreducible `R`. A global phase sets `λ >= 0`. `λ = 0` is the predecessor
+   class (no on-site term), empty for T3/O3/O4. The `ℓ = 0` identity
+   `λ^2 I + sum_h T_h^dagger T_h = I` gives `λ <= 1`, and `λ = 1` forces
+   `tr sum_h T_h^dagger T_h = 0`, i.e. every `T_h = 0`. So `0 < λ < 1`.
+2. **Vertex identities.** Coordinates of differences within `N_3` lie in
+   `{0, ±2}/sqrt3`; those of `N_3` are `±1/sqrt3`. So the unitarity identity
+   at `ℓ = h ∈ N_3` has exactly the pairs `(0,h)` and `(-h,0)`:
+   `λ T_h + λ T_{-h}^dagger = 0`, hence `T_{-h} = -T_h^dagger` (checks 1–6).
+   The identities at `ℓ ∈ (N_3 - N_3) \ {0}` do not involve `λ` and are those
+   of the predecessor; they are not needed here.
+3. **Anti-Hermitian part.** `V^dagger = sum_h e^{ik.h} T_h^dagger
+   = -sum_h e^{ik.h} T_{-h} = -V`, so `U + U^dagger = 2λ I` (checks 8 and 10;
+   wrong-sign negative control 9).
+4. **Quadratic relation.** `U^2 - 2λU + I = U(U + U^dagger - 2λ I) + (I - U U^dagger) = 0`
+   (check 11). Every eigenvalue is a root of `z^2 - 2λz + 1`, namely
+   `λ ± i sqrt(1-λ^2)`, of modulus 1 and independent of `k` (checks 12–14).
+   No continuity argument is needed.
+
+A second route to step 4, by hand: `U^dagger U = (λ - V)(λ + V) = λ^2 - V^2 = I`
+gives `V^2 = -(1-λ^2) I`, so `-iV` is Hermitian with eigenvalues
+`±sqrt(1-λ^2)`, the same spectrum.
+
+## 3. Certificate
+
+`scripts/verify_onsite_scalar_flat_band.py`, SHA-256
+`644b5181ecea1e53431b1c9b268c25cbbe9e48a71a52661ee5f496e2121fd035`.
+Python 3.12.3, SymPy 1.14.0. Run from the repository root on 2026-11-19:
+`14/14 checks passed`, exit code 0, under 1 s.
+
+Not certified by the script: Schur's lemma and the irreducibility of the
+T3/O3/O4 representations (cited from the predecessor, certified there); the
+extension of the `s = 2, 3` matrix check to all `s` (argued in
+`scripts/README.md`: each entry of `V + V^dagger` involves only two entries
+of each `T_h`).
+
+## 4. Scope and limits
+
+- Only scalar `T_0`. A non-scalar on-site term (reducible `R`, or no
+  symmetry) is not covered; there step 2 gives `T_0^dagger T_h + T_{-h}^dagger T_0 = 0`,
+  which does not force flatness by this argument.
+- Only `N_3 ∪ {0}`. The disjointness of step 2 is specific to this support;
+  the mutation control shows how one extra displacement breaks it.
+- Says nothing about interactions, other dimensions or nature.
+- `NOVELTY = OPEN`; the lemma is elementary and may be known. No literature
+  search was made.
+
+## 5. Next step
+
+Contract Sec. 5: sealed review by a model of a different family
+(`revision-ciega`), citing this report's SHA-256, the verifier's SHA-256 and
+the base commit. Sending needs the user's confirmation of the reviewer.
+
+=== DOCUMENT 3: verify_onsite_scalar_flat_band.py ===
+
+#!/usr/bin/env python3
+"""Exact certificate for theory/ONSITE_SCALAR_FLAT_BAND_GATE.md (frozen b2ffcdc).
+
+Claim: on the support S = N3 ∪ {0} in d=3 (N3 = (±1,±1,±1)/sqrt3), a unitary
+symbol U(k) = λ I + sum_h e^{-ik.h} T_h with scalar on-site term has
+T_{-h} = -T_h^dagger, hence U + U^dagger = 2λ I, hence every eigenvalue is a
+root of z^2 - 2λ z + 1, independent of k (flat bands, no cone with c_0 > 0).
+
+Checks (contract Sec. 3):
+ 1. support combinatorics (integer coordinates; the 1/sqrt3 scale is common);
+ 2. mutation control: an extra displacement creates a third pair, detected;
+ 3. V + V^dagger = 0 after imposing T_{-h} = -T_h^dagger (plus a wrong-sign
+    negative control), generic complex
+    entries, s = 2 and s = 3, real k;
+ 4. noncommutative identity U^2 - 2λU + I - U(U + U^dagger - 2λI) = I - U U^dagger,
+    and roots of z^2 - 2λ z + 1 have modulus 1 and contain no k.
+
+Does NOT certify: Schur's lemma or the irreducibility of the T3/O3/O4
+representations (cited from the predecessor gate); existence of any symbol
+in the class; anything about non-scalar on-site terms or other supports.
+Fails closed: any failed check or exception exits nonzero.
+"""
+import itertools
+import sys
+
+import sympy as sp
+
+RESULTS = []
+
+
+def check(name, ok):
+    RESULTS.append((name, bool(ok)))
+    print(f"{'PASS' if ok else 'FAIL'}: {name}")
+
+
+def sub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def neg(a):
+    return tuple(-x for x in a)
+
+
+def pairs_for(support, ell):
+    return {(h1, h2) for h1 in support for h2 in support if sub(h2, h1) == ell}
+
+
+def main():
+    zero = (0, 0, 0)
+    n3 = [tuple(s) for s in itertools.product((1, -1), repeat=3)]
+    support = n3 + [zero]
+
+    # 1. support combinatorics
+    diffs_n3 = {sub(b, a) for a in n3 for b in n3}
+    check("|N3 - N3| = 27 and coordinates in {0,±2}",
+          len(diffs_n3) == 27 and all(c in (0, 2, -2) for d in diffs_n3 for c in d))
+    check("N3 ∩ (N3 - N3) = ∅", not (set(n3) & diffs_n3))
+    check("for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}",
+          all(pairs_for(support, ell) == {(zero, ell), (neg(ell), zero)} for ell in n3))
+    check("for ell in (N3 - N3) minus 0, no pair involves the origin",
+          all(zero not in p for ell in diffs_n3 - {zero} for p in pairs_for(support, ell)))
+    check("ell = 0 pairs are the nine diagonal pairs (h,h), h in S",
+          pairs_for(support, zero) == {(h, h) for h in support})
+    all_diffs = {sub(b, a) for a in support for b in support}
+    check("difference set of S is (N3 - N3) ∪ N3, 35 vectors",
+          all_diffs == diffs_n3 | set(n3) and len(all_diffs) == 35)
+
+    # 2. mutation control
+    mutated = support + [(2, 0, 0)]
+    ell = (1, 1, 1)
+    check("mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)",
+          pairs_for(mutated, ell) == {(zero, ell), (neg(ell), zero), ((1, -1, -1), (2, 0, 0))})
+
+    # 3. V + V^dagger = 0 with T_{-h} = -T_h^dagger
+    kx, ky, kz = sp.symbols("k_x k_y k_z", real=True)
+    k = (kx, ky, kz)
+    plus =[h for h in n3 if (h[0], h[1], h[2]) > neg(h)]
+    if len(plus) != 4 or {neg(h) for h in plus} | set(plus) != set(n3):
+        raise RuntimeError("bad split of N3 into ± pairs")
+
+    def phase(h):
+        return sp.exp(-sp.I * sum(ki * hi for ki, hi in zip(k, h)) / sp.sqrt(3))
+
+    for s in (2, 3):
+        mats = []
+        for j in range(4):
+            ent = [[sp.Symbol(f"a{j}_{p}{q}_r", real=True) + sp.I * sp.Symbol(f"a{j}_{p}{q}_i", real=True)
+                    for q in range(s)] for p in range(s)]
+            mats.append(sp.Matrix(ent))
+        V = sp.zeros(s, s)
+        for h, A in zip(plus, mats):
+            V += phase(h) * A + phase(neg(h)) * (-A.H)
+        M = (V + V.H).applyfunc(lambda e: sp.simplify(sp.expand(e)))
+        check(f"V + V^dagger = 0 for generic T_h, s = {s}", M == sp.zeros(s, s))
+        if s == 2:
+            W = sp.zeros(s, s)
+            for h, A in zip(plus, mats):
+                W += phase(h) * A + phase(neg(h)) * A.H
+            Mw = (W + W.H).applyfunc(lambda e: sp.simplify(sp.expand(e)))
+            check("negative control: with T_{-h} = +T_h^dagger, V + V^dagger != 0",
+                  Mw != sp.zeros(s, s))
+
+    # 4. polynomial identity and roots
+    U, Ud = sp.symbols("U Ud", commutative=False)
+    lam = sp.Symbol("lambda", positive=True)
+    lhs = U * U - 2 * lam * U + 1 - U * (U + Ud - 2 * lam)
+    check("U^2 - 2λU + I - U(U + U^† - 2λ) = I - U U^† (noncommutative)",
+          sp.expand(lhs - (1 - U * Ud)) == 0)
+    z = sp.Symbol("z")
+    mu = sp.sqrt(1 - lam**2)
+    expected = [lam + sp.I * mu, lam - sp.I * mu]
+    poly = z**2 - 2 * lam * z + 1
+    check("λ ± i sqrt(1-λ^2) are the two roots of z^2 - 2λz + 1",
+          all(sp.expand(poly.subs(z, r)) == 0 for r in expected)
+          and sp.expand((z - expected[0]) * (z - expected[1]) - poly) == 0)
+    # for 0<λ<1, mu is real, so |λ ± i mu|^2 = λ^2 + mu^2
+    check("λ^2 + (1-λ^2) = 1, so both roots have modulus 1 for 0<λ<1",
+          sp.expand(lam**2 + mu**2 - 1) == 0)
+    check("roots contain no k symbol", all(not (r.free_symbols & set(k)) for r in expected))
+
+    failed = [n for n, ok in RESULTS if not ok]
+    print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:  # fail closed
+        print(f"FAIL: exception {exc!r}")
+        sys.exit(2)
+
+=== DOCUMENT 4: ejecucion_verificador.txt ===
+
+PASS: |N3 - N3| = 27 and coordinates in {0,±2}
+PASS: N3 ∩ (N3 - N3) = ∅
+PASS: for each ell in N3 the pairs are exactly {(0,ell),(-ell,0)}
+PASS: for ell in (N3 - N3) minus 0, no pair involves the origin
+PASS: ell = 0 pairs are the nine diagonal pairs (h,h), h in S
+PASS: difference set of S is (N3 - N3) ∪ N3, 35 vectors
+PASS: mutation (2,0,0) adds the pair ((1,-1,-1),(2,0,0)) for ell=(1,1,1)
+PASS: V + V^dagger = 0 for generic T_h, s = 2
+PASS: negative control: with T_{-h} = +T_h^dagger, V + V^dagger != 0
+PASS: V + V^dagger = 0 for generic T_h, s = 3
+PASS: U^2 - 2λU + I - U(U + U^† - 2λ) = I - U U^† (noncommutative)
+PASS: λ ± i sqrt(1-λ^2) are the two roots of z^2 - 2λz + 1
+PASS: λ^2 + (1-λ^2) = 1, so both roots have modulus 1 for 0<λ<1
+PASS: roots contain no k symbol
+
+14/14 checks passed
+
+codex
+**Veredicto: refutado tal como está enunciado.** El contrato incluye \(\lambda=0\), y en ese caso existen símbolos con los ocho desplazamientos activos, bandas dispersivas e incluso un cono isotrópico. El argumento de bandas planas sí es correcto para **\(T_0\) escalar y no nulo**. La reparación principal es delimitar ese supuesto.
+
+He derivado a mano lo que sigue. Del script y del registro solo he inspeccionado el texto suministrado; no he ejecutado código ni comprobado hashes.
+
+1. **Objeción principal: exclusión injustificada de \(\lambda=0\).** Afecta al contrato §§1, 2(a), 2(d), al informe §§1–2 y al enunciado del script.
+
+   Que la clase sin término en el sitio sea vacía para T3/O3/O4 no permite excluir \(\lambda=0\) del enunciado general, que admite cualquier dimensión interna finita y no exige esas simetrías.
+
+   Hay un contraejemplo explícito con \(s=2\). Sean \(\sigma_x,\sigma_y,\sigma_z\) las matrices de Pauli y
+   \[
+   P_j^\varepsilon=\frac{I+\varepsilon\sigma_j}{2},
+   \qquad \varepsilon\in\{\pm1\}.
+   \]
+   Definamos
+   \[
+   U(k)=e^{-ik_x\sigma_x/\sqrt3}
+         e^{-ik_y\sigma_y/\sqrt3}
+         e^{-ik_z\sigma_z/\sqrt3}.
+   \]
+   Es unitario por ser producto de unitarios. Su expansión es exactamente
+   \[
+   U(k)=\sum_{a,b,c=\pm1}
+   e^{-i(ak_x+bk_y+ck_z)/\sqrt3}
+   P_x^aP_y^bP_z^c.
+   \]
+   Por tanto, tiene el soporte requerido, \(T_0=0\) y
+   \(T_{(a,b,c)/\sqrt3}=P_x^aP_y^bP_z^c\). Los ocho coeficientes son no nulos:
+   \[
+   \operatorname{tr}(T_h^\dagger T_h)
+   =\operatorname{tr}(P_z^cP_y^bP_x^aP_y^bP_z^c)
+   =\frac14.
+   \]
+
+   Dos comprobaciones directas refutan la conclusión espectral:
+
+   - \(U(0)=I\), mientras que para \(\lambda=0\) el conjunto anunciado sería \(\{i,-i\}\).
+   - Sobre \(k=(t,0,0)\), sus autovalores son \(e^{\pm it/\sqrt3}\), que varían con \(t\).
+
+   Además,
+   \[
+   U(k)=I-\frac{i}{\sqrt3}
+   (k_x\sigma_x+k_y\sigma_y+k_z\sigma_z)+O(|k|^2).
+   \]
+   El logaritmo local tiene autovalores
+   \[
+   \omega_\pm(k)=\pm\frac{|k|}{\sqrt3}+O(|k|^2),
+   \]
+   de modo que existe un cono isotrópico con \(c_0=1/\sqrt3\), en el sentido usual de su término lineal.
+
+   **Reparación concreta:** exigir \(T_0\ne0\) en el lema general. Tratar \(\lambda=0\) separadamente para las clases cuya vaciedad esté demostrada. El veredicto `PROVED_UNDER_FROZEN_CONTRACT` no es válido para el contrato suministrado.
+
+2. **La geometría, la fase y la prueba para \(T_0\ne0\) son correctas.**
+
+   Escribamos inicialmente \(T_0=\alpha I\), con \(\alpha\in\mathbb C\). Para \(k\) recorriendo el dominio continuo de Fourier, la independencia de los caracteres da, a partir de \(U^\dagger U=I\),
+   \[
+   \sum_{h_2-h_1=\ell}T_{h_1}^\dagger T_{h_2}
+   =\delta_{\ell0}I.
+   \]
+   No hay dos vértices de \(N_3\) cuya diferencia pertenezca a \(N_3\): sus diferencias tienen coordenadas pares en las unidades utilizadas, mientras que los vértices tienen coordenadas impares. Para \(\ell=h\), quedan exactamente
+   \[
+   (h_1,h_2)=(0,h),\quad(-h,0).
+   \]
+   Así,
+   \[
+   \overline\alpha\,T_h+\alpha T_{-h}^\dagger=0.
+   \]
+
+   Si \(\alpha=\rho e^{i\phi}\ne0\), reemplazar \(U\) y todos sus coeficientes por \(e^{-i\phi}\) veces ellos fija \(T_0=\rho I\), \(\rho>0\). Esta transformación preserva unitariedad, actividad y covariancia, y desplaza uniformemente las cuasienergías. Es legítima para estudiar dispersión. Los autovalores del símbolo original llevan el factor adicional \(e^{i\phi}\).
+
+   En esa fase, escribiendo \(\lambda=\rho\), resulta
+   \[
+   T_{-h}=-T_h^\dagger.
+   \]
+   Para \(\lambda=0\), en cambio, la identidad es \(0=0\): no impone esa relación.
+
+   La identidad en \(\ell=0\) proporciona
+   \[
+   \lambda^2I+\sum_hT_h^\dagger T_h=I.
+   \]
+   Luego \(0\le\lambda\le1\). Si \(\lambda=1\), la positividad de cada sumando obliga a que todos los \(T_h\) sean cero. Por tanto, **si se exige además \(T_0\ne0\)** y algún salto activo, queda justificado \(0<\lambda<1\). No hace falta que estén activos los ocho para esta conclusión.
+
+3. **Antihermiticidad, identidad cuadrática y unitariedad por un lado: no hay hueco.**
+
+   Para \(0<\lambda<1\),
+   \[
+   V(k)^\dagger
+   =\sum_h e^{ik\cdot h}T_h^\dagger
+   =-\sum_h e^{ik\cdot h}T_{-h}
+   =-V(k).
+   \]
+   Por ello \(U+U^\dagger=2\lambda I\).
+
+   Puede obtenerse la identidad cuadrática directamente con la unitariedad por el lado que se utilizó para extraer coeficientes:
+   \[
+   0=(U+U^\dagger-2\lambda I)U
+   =U^2+I-2\lambda U.
+   \]
+   Esto evita incluso recurrir a \(UU^\dagger=I\). En cualquier caso, para matrices cuadradas de dimensión finita, \(U^\dagger U=I\) implica invertibilidad y \(UU^\dagger=I\).
+
+   Si \(Ux=zx\), con \(x\ne0\), entonces
+   \[
+   (z^2-2\lambda z+1)x=0,
+   \]
+   y necesariamente
+   \[
+   z=\lambda\pm i\sqrt{1-\lambda^2}
+    =e^{\pm i\arccos\lambda}.
+   \]
+   La inclusión espectral es puntual y algebraica; **no necesita continuidad**.
+
+   Como segunda derivación,
+   \[
+   U^\dagger U=(\lambda I-V)(\lambda I+V)
+   =\lambda^2I-V^2=I,
+   \]
+   de donde \(V^2=-(1-\lambda^2)I\). Ambas vías coinciden.
+
+4. **Schur es correcto bajo la hipótesis de representación unitaria; la aplicación nominal a T3/O3/O4 es condicional.**
+
+   Si \(g0=0\), la covariancia da
+   \[
+   T_0=R_gT_0R_g^\dagger.
+   \]
+   Para \(R_g\) unitario, equivale a \(T_0R_g=R_gT_0\). Una representación compleja irreducible tiene conmutante escalar, también cuando es proyectiva: las fases de la ley de composición no alteran este argumento.
+
+   Debe explicitarse **«representación unitaria, lineal o proyectiva»** si no forma parte ya de la definición. Para una representación arbitraria, no puede sustituirse sin más \(R_g^\dagger\) por \(R_g^{-1}\).
+
+   Schur no demuestra que el escalar sea distinto de cero. Tampoco certifica por sí mismo la irreducibilidad de unas clases concretas.
+
+   **[UNVERIFIED]** La irreducibilidad y la vaciedad sin término en el sitio de T3/O3/O4 dependen del documento predecesor, que no está adjunto. Aceptadas esas premisas, la aplicación queda bien: el caso cero se excluye mediante el predecesor y el caso no nulo mediante el lema corregido.
+
+5. **El script respalda las manipulaciones indicadas, pero no certifica el enunciado completo.** Afecta al contrato §3 y al informe §3.
+
+   La inspección concuerda con las comprobaciones anunciadas: pares del soporte, mutación, antihermiticidad impuesta, identidad no conmutativa y factorización del polinomio. No veo un error en esas comprobaciones.
+
+   Sus límites concretos son:
+
+   - La relación \(T_{-h}=-T_h^\dagger\) se **impone** para construir \(V\). El script no verifica la legitimidad de dividir por \(\lambda\), y por eso no detecta el contraejemplo anterior.
+   - Las comprobaciones para \(s=2,3\) no constituyen por sí mismas una prueba para todo \(s\). La extensión sí se demuestra a mano, sin depender de esos tamaños. Para cada par, poniendo \(q=e^{-ik\cdot h}\),
+     \[
+     B=qA-\overline q\,A^\dagger
+     \quad\Longrightarrow\quad
+     B^\dagger=\overline q\,A^\dagger-qA=-B.
+     \]
+     Esto vale para cualquier tamaño. El informe reconoce correctamente que esa extensión es externa al script; conviene dar esta identidad como justificación explícita.
+   - `lambda` solo se declara positiva, no menor que uno. La comprobación de módulo verifica \(\lambda^2+(1-\lambda^2)=1\); necesita la premisa manual \(0<\lambda<1\) para interpretar la raíz cuadrada como real. Es correcta como comprobación auxiliar condicionada.
+   - Comprobar que unas expresiones ya construidas sin \(k\) no contienen \(k\) no aporta una demostración independiente de planitud.
+
+   El registro es compatible con el código mostrado. La ejecución efectiva, su duración y los hashes permanecen **[UNVERIFIED]** en esta revisión. El recuento 14/14 no resuelve el fallo de alcance.
+
+6. **«La pregunta de rigidez no tiene objeto» requiere precisar cuál.** Afecta al contrato §4 y al informe §1.
+
+   Para \(T_0\) escalar no nulo, queda excluida la clase de símbolos con un cono de velocidad positiva. En ese sentido, una pregunta de saturación o rigidez **restringida a esos conos** carece de candidatos.
+
+   Eso no elimina preguntas sobre existencia, clasificación o rigidez de símbolos planos. Tampoco permite extender automáticamente el techo del predecesor a otro soporte.
+
+   **Reparación concreta:** decir «no existen candidatos con \(c_0>0\) para el problema de saturación considerado». Mantener abierta la existencia de símbolos planos es correcto. La irreducibilidad es una vía suficiente para obtener \(T_0\) escalar; el lema también cubre representaciones reducibles cuando \(T_0\) sea escalar no nulo.
+
+El alcance exacto que aceptaría es:
+
+> En dimensión interna finita, sea \(U(k)=\alpha I+\sum_{h\in N_3}e^{-ik\cdot h}T_h\) unitario para todo \(k\), con \(\alpha\ne0\) y algún \(T_h\ne0\). Entonces \(0<|\alpha|<1\) y
+> \[
+> \operatorname{spec}U(k)\subset
+> e^{i\arg\alpha}
+> \left\{|\alpha|\pm i\sqrt{1-|\alpha|^2}\right\}
+> \]
+> para todo \(k\). Sus bandas son planas y no tiene un cono isotrópico con \(c_0>0\). No se afirma existencia. La covariancia mediante una representación unitaria irreducible garantiza la scalaridad de \(T_0\), pero no que sea no nulo.
+
+El fallo real es la inclusión de \(\lambda=0\) en la afirmación universal. No encuentro otro fallo algebraico en la demostración para el caso escalar no nulo.
+tokens used
+14,881
+**Veredicto: refutado tal como está enunciado.** El contrato incluye \(\lambda=0\), y en ese caso existen símbolos con los ocho desplazamientos activos, bandas dispersivas e incluso un cono isotrópico. El argumento de bandas planas sí es correcto para **\(T_0\) escalar y no nulo**. La reparación principal es delimitar ese supuesto.
+
+He derivado a mano lo que sigue. Del script y del registro solo he inspeccionado el texto suministrado; no he ejecutado código ni comprobado hashes.
+
+1. **Objeción principal: exclusión injustificada de \(\lambda=0\).** Afecta al contrato §§1, 2(a), 2(d), al informe §§1–2 y al enunciado del script.
+
+   Que la clase sin término en el sitio sea vacía para T3/O3/O4 no permite excluir \(\lambda=0\) del enunciado general, que admite cualquier dimensión interna finita y no exige esas simetrías.
+
+   Hay un contraejemplo explícito con \(s=2\). Sean \(\sigma_x,\sigma_y,\sigma_z\) las matrices de Pauli y
+   \[
+   P_j^\varepsilon=\frac{I+\varepsilon\sigma_j}{2},
+   \qquad \varepsilon\in\{\pm1\}.
+   \]
+   Definamos
+   \[
+   U(k)=e^{-ik_x\sigma_x/\sqrt3}
+         e^{-ik_y\sigma_y/\sqrt3}
+         e^{-ik_z\sigma_z/\sqrt3}.
+   \]
+   Es unitario por ser producto de unitarios. Su expansión es exactamente
+   \[
+   U(k)=\sum_{a,b,c=\pm1}
+   e^{-i(ak_x+bk_y+ck_z)/\sqrt3}
+   P_x^aP_y^bP_z^c.
+   \]
+   Por tanto, tiene el soporte requerido, \(T_0=0\) y
+   \(T_{(a,b,c)/\sqrt3}=P_x^aP_y^bP_z^c\). Los ocho coeficientes son no nulos:
+   \[
+   \operatorname{tr}(T_h^\dagger T_h)
+   =\operatorname{tr}(P_z^cP_y^bP_x^aP_y^bP_z^c)
+   =\frac14.
+   \]
+
+   Dos comprobaciones directas refutan la conclusión espectral:
+
+   - \(U(0)=I\), mientras que para \(\lambda=0\) el conjunto anunciado sería \(\{i,-i\}\).
+   - Sobre \(k=(t,0,0)\), sus autovalores son \(e^{\pm it/\sqrt3}\), que varían con \(t\).
+
+   Además,
+   \[
+   U(k)=I-\frac{i}{\sqrt3}
+   (k_x\sigma_x+k_y\sigma_y+k_z\sigma_z)+O(|k|^2).
+   \]
+   El logaritmo local tiene autovalores
+   \[
+   \omega_\pm(k)=\pm\frac{|k|}{\sqrt3}+O(|k|^2),
+   \]
+   de modo que existe un cono isotrópico con \(c_0=1/\sqrt3\), en el sentido usual de su término lineal.
+
+   **Reparación concreta:** exigir \(T_0\ne0\) en el lema general. Tratar \(\lambda=0\) separadamente para las clases cuya vaciedad esté demostrada. El veredicto `PROVED_UNDER_FROZEN_CONTRACT` no es válido para el contrato suministrado.
+
+2. **La geometría, la fase y la prueba para \(T_0\ne0\) son correctas.**
+
+   Escribamos inicialmente \(T_0=\alpha I\), con \(\alpha\in\mathbb C\). Para \(k\) recorriendo el dominio continuo de Fourier, la independencia de los caracteres da, a partir de \(U^\dagger U=I\),
+   \[
+   \sum_{h_2-h_1=\ell}T_{h_1}^\dagger T_{h_2}
+   =\delta_{\ell0}I.
+   \]
+   No hay dos vértices de \(N_3\) cuya diferencia pertenezca a \(N_3\): sus diferencias tienen coordenadas pares en las unidades utilizadas, mientras que los vértices tienen coordenadas impares. Para \(\ell=h\), quedan exactamente
+   \[
+   (h_1,h_2)=(0,h),\quad(-h,0).
+   \]
+   Así,
+   \[
+   \overline\alpha\,T_h+\alpha T_{-h}^\dagger=0.
+   \]
+
+   Si \(\alpha=\rho e^{i\phi}\ne0\), reemplazar \(U\) y todos sus coeficientes por \(e^{-i\phi}\) veces ellos fija \(T_0=\rho I\), \(\rho>0\). Esta transformación preserva unitariedad, actividad y covariancia, y desplaza uniformemente las cuasienergías. Es legítima para estudiar dispersión. Los autovalores del símbolo original llevan el factor adicional \(e^{i\phi}\).
+
+   En esa fase, escribiendo \(\lambda=\rho\), resulta
+   \[
+   T_{-h}=-T_h^\dagger.
+   \]
+   Para \(\lambda=0\), en cambio, la identidad es \(0=0\): no impone esa relación.
+
+   La identidad en \(\ell=0\) proporciona
+   \[
+   \lambda^2I+\sum_hT_h^\dagger T_h=I.
+   \]
+   Luego \(0\le\lambda\le1\). Si \(\lambda=1\), la positividad de cada sumando obliga a que todos los \(T_h\) sean cero. Por tanto, **si se exige además \(T_0\ne0\)** y algún salto activo, queda justificado \(0<\lambda<1\). No hace falta que estén activos los ocho para esta conclusión.
+
+3. **Antihermiticidad, identidad cuadrática y unitariedad por un lado: no hay hueco.**
+
+   Para \(0<\lambda<1\),
+   \[
+   V(k)^\dagger
+   =\sum_h e^{ik\cdot h}T_h^\dagger
+   =-\sum_h e^{ik\cdot h}T_{-h}
+   =-V(k).
+   \]
+   Por ello \(U+U^\dagger=2\lambda I\).
+
+   Puede obtenerse la identidad cuadrática directamente con la unitariedad por el lado que se utilizó para extraer coeficientes:
+   \[
+   0=(U+U^\dagger-2\lambda I)U
+   =U^2+I-2\lambda U.
+   \]
+   Esto evita incluso recurrir a \(UU^\dagger=I\). En cualquier caso, para matrices cuadradas de dimensión finita, \(U^\dagger U=I\) implica invertibilidad y \(UU^\dagger=I\).
+
+   Si \(Ux=zx\), con \(x\ne0\), entonces
+   \[
+   (z^2-2\lambda z+1)x=0,
+   \]
+   y necesariamente
+   \[
+   z=\lambda\pm i\sqrt{1-\lambda^2}
+    =e^{\pm i\arccos\lambda}.
+   \]
+   La inclusión espectral es puntual y algebraica; **no necesita continuidad**.
+
+   Como segunda derivación,
+   \[
+   U^\dagger U=(\lambda I-V)(\lambda I+V)
+   =\lambda^2I-V^2=I,
+   \]
+   de donde \(V^2=-(1-\lambda^2)I\). Ambas vías coinciden.
+
+4. **Schur es correcto bajo la hipótesis de representación unitaria; la aplicación nominal a T3/O3/O4 es condicional.**
+
+   Si \(g0=0\), la covariancia da
+   \[
+   T_0=R_gT_0R_g^\dagger.
+   \]
+   Para \(R_g\) unitario, equivale a \(T_0R_g=R_gT_0\). Una representación compleja irreducible tiene conmutante escalar, también cuando es proyectiva: las fases de la ley de composición no alteran este argumento.
+
+   Debe explicitarse **«representación unitaria, lineal o proyectiva»** si no forma parte ya de la definición. Para una representación arbitraria, no puede sustituirse sin más \(R_g^\dagger\) por \(R_g^{-1}\).
+
+   Schur no demuestra que el escalar sea distinto de cero. Tampoco certifica por sí mismo la irreducibilidad de unas clases concretas.
+
+   **[UNVERIFIED]** La irreducibilidad y la vaciedad sin término en el sitio de T3/O3/O4 dependen del documento predecesor, que no está adjunto. Aceptadas esas premisas, la aplicación queda bien: el caso cero se excluye mediante el predecesor y el caso no nulo mediante el lema corregido.
+
+5. **El script respalda las manipulaciones indicadas, pero no certifica el enunciado completo.** Afecta al contrato §3 y al informe §3.
+
+   La inspección concuerda con las comprobaciones anunciadas: pares del soporte, mutación, antihermiticidad impuesta, identidad no conmutativa y factorización del polinomio. No veo un error en esas comprobaciones.
+
+   Sus límites concretos son:
+
+   - La relación \(T_{-h}=-T_h^\dagger\) se **impone** para construir \(V\). El script no verifica la legitimidad de dividir por \(\lambda\), y por eso no detecta el contraejemplo anterior.
+   - Las comprobaciones para \(s=2,3\) no constituyen por sí mismas una prueba para todo \(s\). La extensión sí se demuestra a mano, sin depender de esos tamaños. Para cada par, poniendo \(q=e^{-ik\cdot h}\),
+     \[
+     B=qA-\overline q\,A^\dagger
+     \quad\Longrightarrow\quad
+     B^\dagger=\overline q\,A^\dagger-qA=-B.
+     \]
+     Esto vale para cualquier tamaño. El informe reconoce correctamente que esa extensión es externa al script; conviene dar esta identidad como justificación explícita.
+   - `lambda` solo se declara positiva, no menor que uno. La comprobación de módulo verifica \(\lambda^2+(1-\lambda^2)=1\); necesita la premisa manual \(0<\lambda<1\) para interpretar la raíz cuadrada como real. Es correcta como comprobación auxiliar condicionada.
+   - Comprobar que unas expresiones ya construidas sin \(k\) no contienen \(k\) no aporta una demostración independiente de planitud.
+
+   El registro es compatible con el código mostrado. La ejecución efectiva, su duración y los hashes permanecen **[UNVERIFIED]** en esta revisión. El recuento 14/14 no resuelve el fallo de alcance.
+
+6. **«La pregunta de rigidez no tiene objeto» requiere precisar cuál.** Afecta al contrato §4 y al informe §1.
+
+   Para \(T_0\) escalar no nulo, queda excluida la clase de símbolos con un cono de velocidad positiva. En ese sentido, una pregunta de saturación o rigidez **restringida a esos conos** carece de candidatos.
+
+   Eso no elimina preguntas sobre existencia, clasificación o rigidez de símbolos planos. Tampoco permite extender automáticamente el techo del predecesor a otro soporte.
+
+   **Reparación concreta:** decir «no existen candidatos con \(c_0>0\) para el problema de saturación considerado». Mantener abierta la existencia de símbolos planos es correcto. La irreducibilidad es una vía suficiente para obtener \(T_0\) escalar; el lema también cubre representaciones reducibles cuando \(T_0\) sea escalar no nulo.
+
+El alcance exacto que aceptaría es:
+
+> En dimensión interna finita, sea \(U(k)=\alpha I+\sum_{h\in N_3}e^{-ik\cdot h}T_h\) unitario para todo \(k\), con \(\alpha\ne0\) y algún \(T_h\ne0\). Entonces \(0<|\alpha|<1\) y
+> \[
+> \operatorname{spec}U(k)\subset
+> e^{i\arg\alpha}
+> \left\{|\alpha|\pm i\sqrt{1-|\alpha|^2}\right\}
+> \]
+> para todo \(k\). Sus bandas son planas y no tiene un cono isotrópico con \(c_0>0\). No se afirma existencia. La covariancia mediante una representación unitaria irreducible garantiza la scalaridad de \(T_0\), pero no que sea no nulo.
+
+El fallo real es la inclusión de \(\lambda=0\) en la afirmación universal. No encuentro otro fallo algebraico en la demostración para el caso escalar no nulo.
