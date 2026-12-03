@@ -2,6 +2,17 @@
 
 **Date:** 2026-12-03
 
+**Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
+authorized freezing and execution of
+theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md («CONGELALO y
+ejecuta»), frozen at the commit adding this entry (base e3128ab).
+Question: for V₀, f_*, I_L = [√L, 2√L], ℓ = L^{1/5}, m_L = ⌊(3/5)L log L⌋,
+does p_ex(V₀) converge to the quintic scalar mass p_sc (τ_* = (2/5)c₅)?
+Obligations: exact Step 0, Lemmas A–C, endpoints, scalar limit, review.
+Verdicts PASS / COUNTEREXAMPLE_VERIFIED /
+OPEN_AFTER_QUINTIC_READOUT_ANALYSIS, and POSITIVE_SCALAR_LIMIT
+separately. No size sweep. NOVELTY = OPEN.
+
 **First surviving dispersion term of V₀ — branch-local LEADING_TERM_K5, promoted 2026-12-03 by user decision «promuevelo».** The user
 authorized freezing theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md
 («AUTORIZO CONTRATO»), frozen at the commit adding this entry (base
