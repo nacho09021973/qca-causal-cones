@@ -2,6 +2,34 @@
 
 **Date:** 2026-12-03
 
+**First surviving dispersion term of V₀ — branch-local LEADING_TERM_K5, promoted 2026-12-03 by user decision «promuevelo».** The user
+authorized freezing theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md
+(«AUTORIZO CONTRATO»), frozen at the commit adding this entry (base
+99496cd). Question: the first nonzero coefficient c_n, n ≥ 4, of the
+horizon + sheet phase of V₀ at t = 3/8, exact, with U as control.
+Verdicts LEADING_TERM_K4…K7 or OPEN_AFTER_ORDER_7. Horizon symbol only;
+the detector at the scale it indicates needs its own charter. Step 0
+authorized («adelante con el paso 0») and executed:
+reports/2026-12-03--dispersive-horizon-v0-surviving-term.md, verifier
+scripts/verify_dispersive_horizon_v0_surviving_term.py (14 checks after
+the 39 cubic Step 0 checks). Author verdict, unreviewed:
+**LEADING_TERM_K5**, c₄ = c₆ = 0,
+c₅ = 9793/2048 + 315√25265/16384 ≈ 7.84 (U control: −1897/2048), two
+routes agree through k⁷. c₅ is specific to this commutator. Review:
+OpenAI Codex, local, not blind (model version not recorded),
+reports/2026-12-03--dispersive-horizon-v0-surviving-term-codex-review.md:
+PASS — LEADING_TERM_K5 on 05c5c32. Independent checks: parity
+V₀(−k) = conj V₀(k) gives Ω₊ odd (zeros at k⁴, k⁶); c₅ rederived by
+projection on the U band, −1897/2048 + 4q + 8qα² + 8pqα, matching the
+verifier (arithmetic rechecked by the author). k⁷ only by the verifier's
+two routes. Scale L^{1/5} a candidate only; a detector statement needs
+profile and lift control and a new charter. **Promotion (2026-12-03,
+«promuevelo»):** LEADING_TERM_K5 ESTABLISHED for the frozen horizon
+symbol of V₀ at t = 3/8: Ω₊ = c₅k⁵ + O(k⁷) (Ω₊ odd by parity, so c₄ = c₆ = 0),
+c₅ = 9793/2048 + 315√25265/16384 (three routes: characteristic equation,
+Rayleigh–Schrödinger, Codex projection). Scope: this commutator only;
+no variable-profile, detector or general γ_h = 0 statement. NOVELTY = OPEN.
+
 **Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
 The user authorized freezing
 theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md, frozen at the commit
