@@ -4269,3 +4269,17 @@ does not grow with `n`; `α = 0` outside T3/O3/O4 with full activity
 T3/O3/O4, which stays OPEN; non-scalar `T_0`, other supports, d ≠ 3,
 interactions. `NOVELTY = OPEN`. The repository pause stays in force
 otherwise. Branch-local on `research/thirring-isolated-spectator`.
+
+**Thirring flavour collision at fixed non-matchgate candidate coupling —
+2026-12-09:** user «autorizado» to the final adjustments and freezing one
+instance. `theory/THIRRING_GENERIC_CHI_FLAVOUR_GATE.md`, OPEN /
+NOT EXECUTED, frozen by this commit. At z = (3−4i)/5, G1 asks whether the
+declared two-packet evolution realizes the candidate flavour operation in
+the fixed comparison frames with uniform vanishing leakage. G2 is a
+corollary of G1 and the position-register identification. A proved
+obstruction can close the declared candidate. Missing bounds leave it OPEN.
+Execution, verifier implementation, external transmission, review and
+promotion require separate authorization. Proposed reviewer: Grok, one
+sealed round. F, COEXISTENCE and NOVELTY remain OPEN. The repository pause
+remains in force otherwise. Branch-local on
+`research/thirring-isolated-spectator`.
