@@ -27,7 +27,13 @@ reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md,
 author PASS (candidate proof), unreviewed: uniform analytic odd + branch;
 c_d(0) = 0 and |c_d(y)| ≤ C|y| for 3 ≤ d < n (and for the k^d coefficients
 of λ₊ − 1, 2 ≤ d < n); ‖x∂^dF_j‖ ≲ w_j^{1−d}; lattice version; sum
-O(ℓ^{1−d}). Lemmas U-B, U-C, endpoints and scalar limit pending.
+O(ℓ^{1−d}). Lemma U-B authorized («Adelante con el lema U-B») and
+written: reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md,
+author PASS (candidate proof), unreviewed: lift of degree n − 1, exit-site
+route expansion, gradients from unitarity (B + Bᵀ = −∂_yA₀ gives −v′/2
+exactly for every rule in C, plus a bounded u₋ source L⁻¹g u₋ F),
+linearization O(W/L), time step; Σ‖R_j‖ = O(L^{−1/n}) at fixed λ.
+Lemma U-C, endpoints and scalar limit pending.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
