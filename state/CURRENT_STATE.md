@@ -33,7 +33,13 @@ author PASS (candidate proof), unreviewed: lift of degree n − 1, exit-site
 route expansion, gradients from unitarity (B + Bᵀ = −∂_yA₀ gives −v′/2
 exactly for every rule in C, plus a bounded u₋ source L⁻¹g u₋ F),
 linearization O(W/L), time step; Σ‖R_j‖ = O(L^{−1/n}) at fixed λ.
-Lemma U-C, endpoints and scalar limit pending.
+Lemma U-C authorized («Adelante con el lema U-C») and written:
+reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UC.md,
+author PASS (candidate proof), unreviewed: mean-subtracted primitive with
+M = L cancels the u₋ source exactly; total defect sum with U-B
+O(L^{−1/4} + L^{−1/n}) in full lattice norm for every rule in C at fixed
+λ (M = L balances √(W/M) and L⁻¹√(MW)). Endpoints and scalar limit
+pending.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
