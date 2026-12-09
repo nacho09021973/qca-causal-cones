@@ -1010,3 +1010,31 @@ T_{j+1} = [S_X, T_j], q = −c₅/16):
 Does **not** certify: anything off the horizon or for the variable profile;
 any detector or transfer statement (part B of the review); orders above k⁹.
 Written by a Claude model; not independently reviewed.
+
+## Dispersive-horizon leading-order universality, Step 0 (2026-12-09)
+
+`verify_dispersive_horizon_leading_order_universality_step0.py` supports
+[`DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE`](../theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md)
+(frozen at `8625fbb`). Imports nothing from `scripts/`. 46 checks, about
+2 s. Exact rationals in Q(i, √6, √10, √15159)(r), series through k⁹; SymPy for
+the symbolic profile items and τ_*; mpmath `iv` only for enclosures. Output:
+`reports/2026-12-09--dispersive-horizon-leading-order-universality-step0-run-2.txt`
+(run 1 failed on a verifier defect, see the Step 0 report).
+
+Certified:
+- **0.1** Frozen U symbol is I at k = 0 for every coin angle, with first-order
+  velocities 8t − 3 and −(8t − 1). The added factors have no k¹ term. Profiles
+  tanh and y/√(1+y²): t(0) = 3/8, κ = 1/2, increasing with limits 5/16 and
+  7/16, and t_a − t_b = y³/96 + O(y⁵).
+- **0.2** T4(B_q) = I + (48/5) i Z k⁵ + O(k⁶), q = 3/5; V₀^{(q)} has slopes 0
+  and −2, c₂ = c₃ = c₄ = c₆ = 0 and c₅^{(q)} = c₅ + 48/5 exactly.
+- **0.3** W (septic construction, fresh code): c₂ … c₆ = c₈ = 0, c₇ by two
+  routes, 234.79415955 < c₇ < 234.79415957.
+- **0.4** τ_* = c_n λ⁻ⁿ/(nκ) and its finite-time form; equal τ_* in U3 after
+  λ_q⁵ = c₅^{(q)}/c₅; τ_* = 2c₇/7 in U4.
+- Controls: U at k³, k⁵, k⁷ and the established c₅ of V₀.
+
+Does **not** certify Lemmas U-A, U-B, U-C, the endpoints, the scalar limit or
+any detector statement, or anything at y ≠ 0 beyond first order in k. The sign
+item only evaluates powers of i under the convention fixed by earlier Step 0
+verifiers. Not independently reviewed.

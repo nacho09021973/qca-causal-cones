@@ -17,7 +17,12 @@ PROVED_UNDER_FROZEN_CONTRACT / PASS per anchor / COUNTEREXAMPLE_VERIFIED /
 OPEN_AFTER_UNIVERSALITY_ANALYSIS, POSITIVE_SCALAR_LIMIT separately.
 Abandon "leading coefficient determines the readout" in C on a proved
 difference for U2 or U3. No size sweep. NOVELTY = OPEN (scaling is prior
-art, CPF 2012). Step 0 pending.
+art, CPF 2012). Step 0 run (verifier ebbb57f, fixed 40d2701; report
+reports/2026-12-09--dispersive-horizon-leading-order-universality-step0.md):
+run 1 exit 1 on a verifier defect, run 2 46 checks PASS; author PASS,
+unreviewed. c₅^{(q)} = c₅ + 48/5 exactly; c₇ enclosure reproduced; both
+U2 profiles satisfy the class conditions with κ = 1/2. Lemmas U-A, U-B,
+U-C, endpoints and scalar limit pending.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
