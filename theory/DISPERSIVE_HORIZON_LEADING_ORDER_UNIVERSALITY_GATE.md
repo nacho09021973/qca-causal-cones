@@ -1,10 +1,11 @@
 # Leading-order universality of the horizon readout
 
-**Draft, not frozen.** Status OPEN. NOVELTY = OPEN.
-Branch research/dispersive-horizon-channels. Base fc46e1e.
-The user asked for this draft on 2026-12-09 («Contrato de universalidad:
-vamos con todo»). Freezing and any execution need separate
-authorization. Nothing below is a result.
+**Frozen contract.** Status OPEN. NOVELTY = OPEN.
+Branch research/dispersive-horizon-channels. Base 8d715c7 (draft 3877bb9).
+The user asked for the draft on 2026-12-09 («Contrato de universalidad:
+vamos con todo») and authorized freezing with execution on 2026-12-09
+(«Ejecuta el contrato»). The text below is the draft unchanged. Nothing
+below is a result.
 
 ## Known
 

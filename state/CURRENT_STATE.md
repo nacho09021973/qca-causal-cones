@@ -1,6 +1,23 @@
 # CURRENT_STATE
 
-**Date:** 2026-12-03
+**Date:** 2026-12-09
+
+**Leading-order universality of the horizon readout — branch-local OPEN.**
+The user authorized freezing and execution of
+theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md («Ejecuta el
+contrato», 2026-12-09), frozen at the commit adding this entry (base
+8d715c7, draft 3877bb9). Question: for the declared two-band class C
+(real coins, single horizon with slope κ, separated opposite branch,
+first horizon term c_n kⁿ, n odd ≥ 3), with f_*, I_L = [√L, 2√L],
+ℓ = λL^{1/n} and m_L fixed by the dilation, does p_ex converge to the
+scalar mass p_n(τ_*), τ_* = c_n λ⁻ⁿ/(nκ), fixed by (n, c_n, κ) alone?
+Anchors U2 (V₀ with tanh vs y/√(1+y²) profile), U3 (V₀ vs V₀ Q_h T4(q=3/5)
+Q_hᵀ, rescaled λ), U4 (septic W at L^{1/7}). Verdicts
+PROVED_UNDER_FROZEN_CONTRACT / PASS per anchor / COUNTEREXAMPLE_VERIFIED /
+OPEN_AFTER_UNIVERSALITY_ANALYSIS, POSITIVE_SCALAR_LIMIT separately.
+Abandon "leading coefficient determines the readout" in C on a proved
+difference for U2 or U3. No size sweep. NOVELTY = OPEN (scaling is prior
+art, CPF 2012). Step 0 pending.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
