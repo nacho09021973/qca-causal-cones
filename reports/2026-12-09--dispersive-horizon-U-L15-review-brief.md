@@ -4,7 +4,7 @@
 
 ## Documentos adjuntos (con SHA256)
 
-1. `reports/2026-12-09--dispersive-horizon-cubic-quintic-comparison.md` (`90fa99f2…f5c7297ce`): derivación candidata. La casilla bajo revisión es la sección «Transferencia candidata para U a la misma escala».
+1. `reports/2026-12-09--dispersive-horizon-cubic-quintic-comparison.md` (`90fa99f2…c5f7297ce`): derivación candidata. La casilla bajo revisión es la sección «Transferencia candidata para U a la misma escala».
 2. `reports/2026-12-09--dispersive-horizon-cubic-quintic-transfer-audit.md` (`3cf47d8e…a1944eb2d6`): revisión interna (misma familia). La sección relevante es «U a L^(1/5)».
 3. `theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md` (`1d50d975…9e4a43`): contrato cúbico, para la regla U_L, el pulso f_*, la ventana y las convenciones.
 4. `theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md` (`e805f65b…30c91101`): contrato quíntico, para el protocolo a ℓ = L^{1/5}, m = ⌊(3/5) L log L⌋ y el criterio de sumabilidad.
