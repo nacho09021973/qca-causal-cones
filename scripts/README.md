@@ -603,3 +603,16 @@ spectator-independent; three-packet sequences in both time orders; G(r) =
 -P V(r) = G(A, B) with A, B in SU(2); Valiant's five matchgate identities;
 P V(r) = exp(+i theta (XX+YY)/2), quadratic in JW fermions. Does **not**
 certify: F, the adjacency argument, T4.
+
+## Thirring flavour collision at fixed coupling (2026-12-09)
+
+`verify_thirring_generic_chi_flavour.py` executes T2 of
+[`THIRRING_GENERIC_CHI_FLAVOUR_GATE`](../theory/THIRRING_GENERIC_CHI_FLAVOUR_GATE.md),
+preregistered at `632301f`. It imports the reviewed flavour and base
+packet routines read-only and records their SHA-256 digests. It tests the
+two four-wave eigenfunctions at two algebraic momentum pairs, the
+uniform scaled denominator bounds given the analytic support reduction,
+the exact centre phases and logical gate, and the crossing determinants.
+The [analytic report](../reports/2026-12-09--thirring-generic-chi-flavour-t1.md)
+gives the packet comparison and position-register argument. The verifier
+does not certify those arguments, many-packet composition, or coexistence.
