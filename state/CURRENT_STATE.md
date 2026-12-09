@@ -21,8 +21,13 @@ art, CPF 2012). Step 0 run (verifier ebbb57f, fixed 40d2701; report
 reports/2026-12-09--dispersive-horizon-leading-order-universality-step0.md):
 run 1 exit 1 on a verifier defect, run 2 46 checks PASS; author PASS,
 unreviewed. c₅^{(q)} = c₅ + 48/5 exactly; c₇ enclosure reproduced; both
-U2 profiles satisfy the class conditions with κ = 1/2. Lemmas U-A, U-B,
-U-C, endpoints and scalar limit pending.
+U2 profiles satisfy the class conditions with κ = 1/2. Lemma U-A
+authorized («Adelante con el lema U-A») and written:
+reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md,
+author PASS (candidate proof), unreviewed: uniform analytic odd + branch;
+c_d(0) = 0 and |c_d(y)| ≤ C|y| for 3 ≤ d < n (and for the k^d coefficients
+of λ₊ − 1, 2 ≤ d < n); ‖x∂^dF_j‖ ≲ w_j^{1−d}; lattice version; sum
+O(ℓ^{1−d}). Lemmas U-B, U-C, endpoints and scalar limit pending.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
