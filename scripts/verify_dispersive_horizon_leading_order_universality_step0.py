@@ -278,7 +278,9 @@ ok('0.1 V0, V0q, W have the same k^1 coefficient as U (first-order symbol inheri
    all(mzero(msub(mcoeff(M, 1), mcoeff(U, 1))) for M in (V0, V0q, W)))
 
 z, k = sp.symbols('z k')
-c, s_, t, y = sp.symbols('c s t y', real=True)
+t = sp.symbols('t', positive=True)       # t = cos^2 theta in (0, 1)
+y = sp.symbols('y', real=True)
+c, s_ = sp.sqrt(t), sp.sqrt(1 - t)
 
 
 def symC(cc, ss):
@@ -289,14 +291,14 @@ Sz = sp.Matrix([[z, 0], [0, 1 / z]])
 c2, s2 = 2 * c ** 2 - 1, 2 * c * s_
 Win = Sz * symC(c, s_) * Sz * symC(c, s_) * Sz * symC(c2, -s2)
 Usym = (Win * Win / z).applyfunc(sp.expand)
-U0 = Usym.subs(z, 1).applyfunc(lambda e: sp.simplify(e.subs(s_ ** 2, 1 - c ** 2)))
+red = lambda e: sp.simplify(sp.expand(e))
+U0 = Usym.subs(z, 1).applyfunc(red)
 ok('0.1 frozen U symbol at k = 0 is I for every coin angle', U0 == sp.eye(2))
 A1 = (Usym.diff(z).subs(z, 1)).applyfunc(sp.expand)     # dU/dk = i z dU/dz, at z = 1: i * A1
 up, um = sp.Matrix([c, s_]), sp.Matrix([-s_, c])
-red = lambda e: sp.expand(sp.expand(e).subs(s_ ** 2, 1 - c ** 2))
 ok('0.1 (U - I)/(ik) at k = 0: u_+ -> (8t - 3) u_+, u_- -> -(8t - 1) u_- with t = cos^2 theta',
-   all(red(e) == 0 for e in (A1 * up - (8 * c ** 2 - 3) * up)) and
-   all(red(e) == 0 for e in (A1 * um + (8 * c ** 2 - 1) * um)))
+   all(red(e) == 0 for e in (A1 * up - (8 * t - 3) * up)) and
+   all(red(e) == 0 for e in (A1 * um + (8 * t - 1) * um)))
 
 ta = sp.Rational(3, 8) + sp.tanh(y) / 16
 tb = sp.Rational(3, 8) + y / (16 * sp.sqrt(1 + y ** 2))
