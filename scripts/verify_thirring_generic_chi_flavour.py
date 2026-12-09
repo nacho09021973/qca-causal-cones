@@ -108,7 +108,11 @@ def check_gate():
     beta_numerator = right * left * (Z**2 - 1)
     check("beta has the derived exchange formula",
           same(beta * (left + Z * right) * (Z * right - left), beta_numerator))
-    check("beta is nonzero", right.is_positive and left.is_positive and (Z**2 - 1).is_zero is False)
+    # 2 < sqrt(5) < 3, so 0 < A_l < 1 < A_r. The nonzero imaginary
+    # part of z^2 proves both z^2-1 and z^2+1 are nonzero.
+    coupling_square_imag = sp.expand(sp.im(Z**2))
+    check("beta is nonzero",
+          bool(4 < (left + 2)**2) and bool(right > 1) and bool(coupling_square_imag < 0))
 
     swap = sp.eye(4)
     swap.row_swap(1, 2)
@@ -119,7 +123,8 @@ def check_gate():
     check("det A(-PV) = 1", same(even, 1))
     check("det B(-PV) = (z^2-r^2)/(z^2 r^2-1)",
           same(odd, (Z**2 - ratio**2) / (Z**2 * ratio**2 - 1)))
-    check("det B(-PV) != 1", (1 + Z**2).is_zero is False and (right - left).is_positive)
+    check("det B(-PV) != 1",
+          bool((left + 2)**2 < 9) and bool(right > 1) and bool(coupling_square_imag < 0))
 
 
 def main():
