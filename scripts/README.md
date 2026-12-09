@@ -985,3 +985,28 @@ Certified, at t = 3/8 only:
 Does **not** certify: Lemmas A–C, the endpoints, the scalar limit or its
 positivity, anything off the horizon symbol, any detector statement. Not
 independently reviewed.
+
+## Dispersive-horizon septic symbol, review check (2026-12-08)
+
+`check_dispersive_horizon_septic_symbol.py` supports the review
+[`2026-12-08--dispersive-horizon-septic-symbol-and-transfer-review.md`](../reports/2026-12-08--dispersive-horizon-septic-symbol-and-transfer-review.md).
+Review check, not a gate verifier: no charter exists for the septic
+construction. Imports nothing from `scripts/`; needs `mpmath` (installed with
+SymPy). 57 checks, under 1 s. Exact rational arithmetic in
+Q(i, √6, √10, √15159)(r), r² = 1 − q², series through k⁹; c₇ enclosed with
+mpmath `iv` (outward rounding).
+
+Checked, at t = 3/8 only, for W = V_L Q_h T4 Q_h^T (T0 = S_B,
+T_{j+1} = [S_X, T_j], q = −c₅/16):
+- T4 = I + 16 i q Z k⁵ + O(k⁶).
+- For U, V_L, W: det = e^{−2ik} through k⁹, value I at k = 0, X(−k) = conj X(k);
+  slopes exactly 0 and −2.
+- Controls: U gives 35/32, −1897/2048, 218161/196608 at k³, k⁵, k⁷ (the values
+  of the V₀ surviving-term verifier); V_L gives c₃ = 0 and
+  c₅ = 9793/2048 + 315√25265/16384.
+- W: c₂ … c₆ = 0 and c₈ = 0; c₇ from the characteristic equation equals
+  −([z⁸] tr W − 2⁸/8!)/2; 234.79415955 < c₇ < 234.79415957.
+
+Does **not** certify: anything off the horizon or for the variable profile;
+any detector or transfer statement (part B of the review); orders above k⁹.
+Written by a Claude model; not independently reviewed.
