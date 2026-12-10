@@ -4302,3 +4302,16 @@ promotion require separate authorization. Proposed reviewer: Grok, one
 sealed round. F, COEXISTENCE and NOVELTY remain OPEN. The repository pause
 remains in force otherwise. Branch-local on
 `research/thirring-isolated-spectator`.
+
+**Fixed-coupling Thirring flavour collision executed — 2026-12-09:** user
+«autorizo T2». Preregistration `632301f`; analytic transfer and verifier
+recorded before the first run at `d3ed146`. Run 1, 35/37, retained. Two
+nonzero checks corrected to use exact witnesses at `9c1d602`, without
+changing the gate criteria. Run 2, 37/37 PASS. [Report and run
+records](../reports/2026-12-09--thirring-generic-chi-flavour-t1.md).
+Author verdicts PRELIMINARY: `FLAVOUR_GATE_AT_CHI_ESTABLISHED`,
+`NON_MATCHGATE_CROSSING`, `A5_OBSTRUCTION_LIFTED_AT_CHI` at z = (3−4i)/5
+in the declared geometry. The operator-norm packet comparison is analytic.
+Independent review and promotion remain pending separate authorization.
+F, COEXISTENCE and NOVELTY remain OPEN. Execution closed. Branch-local
+on `research/thirring-isolated-spectator`.

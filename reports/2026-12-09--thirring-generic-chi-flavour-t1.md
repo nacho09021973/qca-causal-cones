@@ -3,8 +3,8 @@
 Preregistration: `632301fb98f75758c89fc16024497f774bf41e2e`,
 `theory/THIRRING_GENERIC_CHI_FLAVOUR_GATE.md`. Branch:
 `research/thirring-isolated-spectator`. User authorized continuation.
-This is the author analysis of T1 and the register identification in T3.
-Evidence level: PRELIMINARY. T2 and independent review are pending.
+This report records the author analysis of T1 and T3 and the execution
+of T2. Evidence level: PRELIMINARY. Independent review is pending.
 
 ## 1. Known, question and abandonment
 
@@ -146,24 +146,73 @@ It follows that
     ||K_mu − V|| <= ||D_mu|| = O(mu^(1/2)),
     ||E_mu||     <= ||D_mu|| = O(mu^(1/2)).
 
-For T3, A5 Sec. 3 orders creation operators by decreasing position.
-There are two slots here, and their order reverses at the final free
-centres. In the fixed packet labels the incoming slot order at the
-output is still right packet then left packet. Reordering those two
-fermionic creation operators gives a minus sign and exchanges the
-flavour slots. This is the frame change −P; it depends on the
-permutation and the canonical anticommutation relations. The candidate
-crossing in the position register is therefore −PV. Its even determinant
-is 1 and its odd determinant is −T_plus(limit)T_minus(limit). Using
-the two ratios gives (z²−r²)/(z²r²−1) with r=a_r/a_l. The difference
-from 1 is (1+z²)(1−r²)/(z²r²−1), nonzero at the declared coupling and
-distinct rapidities. This is the analytic determinant comparison.
+### T3. Crossing in the position-ordered register
 
-## 5. Status
+Use the decreasing-position convention of A5 Sec. 3. Initially the right
+carrier occupies slot 1 and the left carrier slot 2. At T=4L the final free
+centres are reversed by Sec. 3, so slot 1 belongs to the left carrier.
+The two slots are adjacent because this is the declared two-carrier code.
 
-T1 and the position-register identification are supported by the author
-derivation above. The packet estimates are analytic. T2 is still required
-by Sec. 6 of the frozen contract before recording its G1 success verdict
-and formal G2 corollary. No verifier run, new certificate, external review
-or promotion is recorded here. Composition, F, the interacting
-relativistic regime, coexistence and novelty remain open.
+In the identity-ordered comparison isometry B_out the two output factors
+are still written right carrier first. Write c†_(p,f) for creation of the
+outgoing mode of carrier p and flavour f. Then
+
+    B_out |a b> = c†_(r,a) c†_(l,b) |vac>,
+    B_out,pos |b a> = c†_(l,b) c†_(r,a) |vac> = −B_out |a b>.
+
+The canonical anticommutation relations give the minus sign for every
+flavour assignment. With P_swap the two-slot swap, this says
+B_out,pos = −B_out P_swap. In the incoming position frame B_in,pos=B_mu,
+and the outgoing projection is the same in either frame because the
+two isometries have the same range. In particular,
+
+    B_out,pos* U^T B_in,pos = −P_swap K_mu → −P_swap V
+
+in operator norm, with the same leakage bound as for the identity-ordered
+frame. The frame change uses the carrier permutation and the fermionic
+creation order. The coupling enters V, while the permutation is set by
+the declared free comparison geometry. This is the two-slot application
+of the A5 sign argument, without an assumption about many-packet dynamics.
+
+In the even parity basis {AA,BB}, the crossing block is −I₂ and its
+determinant is 1. In the odd parity basis {AB,BA}, its block is
+−[[β,α],[α,β]] with determinant β²−α² = −T_plus(limit)T_minus(limit).
+With r=a_r/a_l this equals (z²−r²)/(z²r²−1). Its difference from 1 is
+(1+z²)(1−r²)/(z²r²−1). The factors are nonzero: r>1, and
+Im(z²)=−24/25. This gives G2, `NON_MATCHGATE_CROSSING`, as the author
+verdict. The exact determinant comparisons are recorded in the T2 log
+below.
+
+## 5. T2 run record and author balance
+
+The user authorized T2. The verifier and the analytic report were recorded
+at `d3ed146` before the first run. Run 1 exited 1, with 35/37 checks
+passing. Both failed checks queried SymPy's zero predicate directly on
+an unexpanded complex factor. The exchange formula and determinant
+identity passed in that run. The [first run log](2026-12-09--thirring-generic-chi-flavour-t2-run-1.log)
+is retained.
+
+The correction at `9c1d602` uses exact witnesses: the imaginary part of
+z² is −24/25, and 2 < sqrt(5) < 3 gives 0 < A_l < 1 < A_r
+(the last inequality uses A_r = 1+sqrt(2)). The [second run log](2026-12-09--thirring-generic-chi-flavour-t2.log)
+records **37/37 PASS**, exit 0, with SymPy 1.14.0. Both runs used
+`python3 -B scripts/verify_thirring_generic_chi_flavour.py`. The log
+records the SHA-256 digests of the executed code and read-only imports.
+It verifies the finite exact examples and algebra. The uniform
+comparison and register identification are written arguments in
+Secs. 2–4.
+
+Author verdicts under the frozen contract, PRELIMINARY:
+
+- G1: `FLAVOUR_GATE_AT_CHI_ESTABLISHED`. The analytic bound is
+  O(mu^(1/2)) in operator norm for both compression error and leakage,
+  with the exact free same-flavour columns fixing the phase.
+- G2: `NON_MATCHGATE_CROSSING`. In the position-ordered register
+  det A(−PV) = 1 and det B(−PV) differs from 1.
+- Line: `A5_OBSTRUCTION_LIFTED_AT_CHI` for the one declared crossing.
+
+This closes the authorized execution. Composition, F, the interacting
+relativistic regime, coexistence and novelty remain OPEN. The next
+gate-cycle stage is independent review of the analytic bridge and exact
+checks, subject to separate authorization. No external review or promotion
+is recorded here.

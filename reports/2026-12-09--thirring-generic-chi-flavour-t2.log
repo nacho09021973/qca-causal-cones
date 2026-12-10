@@ -1,0 +1,48 @@
+Preregistration 632301f; SymPy 1.14.0; z = 3/5 - 4*I/5
+SHA256 80c776c07962c1e9fa2e1b3ffd5218e416d22720b73718c1a7c4c8d819140322 scripts/verify_thirring_generic_chi_flavour.py
+SHA256 7e66c30ac95cb3b7f76f195831ec1d742e595dad52994361d44dcdcf8c0af6cd scripts/verify_thirring_flavour_packet.py
+SHA256 a1900674990354db197e7daddfdefb46d0a23536ba3b5e0688c2b45250f4d517 scripts/verify_thirring_low_energy_packet.py
+SHA256 9ff7c37f49118d162b4616709fcb6992fa163a86e9d1f1272a914b2508ee7c30 theory/THIRRING_GENERIC_CHI_FLAVOUR_GATE.md
+PASS generic: distinct unit-circle momentum variables
+PASS generic ++: nonzero eigenfunction
+PASS generic ++: U psi = lambda psi on the contact stencil and bulk sample
+PASS generic ++: unit transmission
+PASS generic +-: nonzero eigenfunction
+PASS generic +-: U psi = lambda psi on the contact stencil and bulk sample
+PASS generic +-: unit transmission
+PASS opposite: distinct unit-circle momentum variables
+PASS opposite ++: nonzero eigenfunction
+PASS opposite ++: U psi = lambda psi on the contact stencil and bulk sample
+PASS opposite ++: unit transmission
+PASS opposite +-: nonzero eigenfunction
+PASS opposite +-: U psi = lambda psi on the contact stencil and bulk sample
+PASS opposite +-: unit transmission
+PASS support: mu-delta > 0
+PASS support: mu+delta < 1
+PASS support: (sqrt(1+b^2)-1)(sqrt(1+b^2)+1) = b^2
+PASS support: A_r >= 1 by the preceding factorization
+PASS plus: squared denominator is a real square plus (4 A_r / 5)^2
+PASS minus: squared denominator is a real square plus (4 A_r / 5)^2
+Both scaled denominator moduli are >= 4/5 for 0 < mu <= 1/16.
+PASS declared coupling has unit modulus
+PASS T_plus: centre value has unit modulus
+T_plus = (1 + sqrt(2) + (-2 + sqrt(5))*(3/5 - 4*I/5))/(-2 + sqrt(5) + (3/5 - 4*I/5)*(1 + sqrt(2)))
+PASS T_minus: centre value has unit modulus
+T_minus = (1 + sqrt(2) - (-2 + sqrt(5))*(3/5 - 4*I/5))/(-sqrt(5) + 2 + (3/5 - 4*I/5)*(1 + sqrt(2)))
+alpha = (1 + sqrt(2) + (-2 + sqrt(5))*(3/5 - 4*I/5))/(2*(-2 + sqrt(5) + (3/5 - 4*I/5)*(1 + sqrt(2)))) + (1 + sqrt(2) - (-2 + sqrt(5))*(3/5 - 4*I/5))/(2*(-sqrt(5) + 2 + (3/5 - 4*I/5)*(1 + sqrt(2))))
+beta = -(1 + sqrt(2) - (-2 + sqrt(5))*(3/5 - 4*I/5))/(2*(-sqrt(5) + 2 + (3/5 - 4*I/5)*(1 + sqrt(2)))) + (1 + sqrt(2) + (-2 + sqrt(5))*(3/5 - 4*I/5))/(2*(-2 + sqrt(5) + (3/5 - 4*I/5)*(1 + sqrt(2))))
+PASS F3-columns-orthonormal
+PASS F3-AA,BB-have-G=+1
+PASS F3-AB=P(phr^phl)-P(phr^Gphl)
+PASS F3-BA=P(phr^phl)+P(phr^Gphl)
+PASS F3-P-vectors-orthogonal
+PASS F3-P-vectors-norm^2=1/2
+PASS F4-V=1+[[al,be],[be,al]]+1
+PASS F4-no-leakage-in-model
+PASS V is unitary
+PASS beta has the derived exchange formula
+PASS beta is nonzero
+PASS det A(-PV) = 1
+PASS det B(-PV) = (z^2-r^2)/(z^2 r^2-1)
+PASS det B(-PV) != 1
+Author checks: 37/37 PASS.
