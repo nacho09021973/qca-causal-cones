@@ -1,0 +1,1945 @@
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.175.0
+--------
+workdir: /tmp/tmp.BKX3GQxceJ/sello
+model: gpt-6-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a25f6f-9b97-7713-9f3e-16dc8cdd4cbe
+--------
+user
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+# Re-revisión acotada: reparaciones de los lemas U-A, U-B y U-C (una ronda)
+
+No tienes herramientas. Usa solo los documentos adjuntos. Si te falta
+espacio, da primero la tabla de veredictos.
+
+**Para el revisor.** Actúas como revisor adversarial independiente, de una
+familia de modelos distinta de la del autor (Claude). En una ronda anterior,
+un revisor de tu familia dio FAIL a los lemas U-A, U-B y U-C (documento 4).
+El autor ha aplicado reparaciones, marcadas en cada lema con un bloque
+«Repairs after the Astra review» y etiquetas R-A1…R-C2 en el texto.
+Nadie las ha revisado. Intenta refutar antes de aceptar. Trabaja solo con
+los documentos adjuntos. Si algo que necesitas no está en ellos, dilo y
+marca el punto INCONCLUSIVE; no lo supongas. La clase C del contrato no se
+ha modificado: no propongas cambiarla como reparación.
+
+## Documentos adjuntos (SHA256 calculado con `sha256sum` el 2026-12-10, en `d96cfc5`)
+
+Bajo revisión (versiones reparadas):
+
+1. `reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md`
+   `b8944b29724f55a9a1f928ef99c2f384eb53e929e6414fa08f361933e29babef`
+   (versión revisada antes: `5d236efb…`).
+2. `reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md`
+   `5c5f6c048e5d92d260ba979674055f9d9e940dff168efea81fc675b67ff14ff9`
+   (versión revisada antes: `f49c7171…`).
+3. `reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UC.md`
+   `31ad13fd1ecac9df3569dcdd0572927fb07d416a62005e0e6781d5af7b959902`
+   (versión revisada antes: `83c1f4ae…`).
+
+Contexto (no bajo revisión):
+
+4. `reports/reviews/2026-12-10-leading-order-universality-astra/informe_astra.md`
+   `44d5a90db7a9251b6a2bb3c6c31ed40b53a5bf85bc14e046238bba810296b1f5`
+   — informe de la ronda anterior, con la construcción D_L.
+5. `theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md`
+   `8b3c1bc2a5405f6265bc429057caf55292f49fda129bce4aad9fa915c68dedc4`
+   — contrato congelado (clase C, obligaciones, veredictos).
+6. `reports/2026-12-10--dispersive-horizon-leading-order-universality-endpoints-scalar-limit.md`
+   `3b5768270d66c9c7edc2abf81b0b31f11880acb359d00c4eaf047f2113556c7f`
+   — extremos y límite escalar, sin cambios desde la ronda anterior; solo
+   para notación y para ver qué consume de U-B y U-C.
+
+## Qué comprobar
+
+**1. Reparaciones locales.**
+- **R-A1.** ¿Queda la suma de U-A punto 5 correctamente restringida a
+  d ≥ 2? ¿Usa U-B alguna vez el caso d = 1 a través de U-A?
+- **R-A2 y R-B2.** ¿Están todas las cotas de U-A y U-B escritas con
+  |s| ≤ |τ_*|? ¿Queda alguna que dependa del signo de s?
+- **R-C1.** Con ρ ≥ 0, ¿se sostienen |K| ≤ 1, el soporte de K(·, z) y
+  ‖K(·, z)‖₂ ≤ √(2M + |z|)?
+- **R-C2.** ¿Es correcta la expansión de ∂^{q−1}h_j y la absorción de los
+  términos L^{−1−r}w_j^{1−q+r} usando w_j ≤ L?
+
+**2. R-A3: derivadas en y solo con la condición 5.** Comprueba en U-A
+punto 1:
+- que la condición 5 da cotas de ∂_y^mA_y(k) en un disco |k| ≤ r₀ por el
+  principio del máximo, usando M_y(0) = I;
+- que con ρ ≤ min(1, r₀, g/(8C₁)) y |y′ − y| ≤ δ el contorno fijo Γ_y
+  separa v(y′) de v₋(y′), con resolvente acotada por 4/g;
+- que de ahí salen cotas uniformes de todas las derivadas en y de P, μ,
+  Ω₊ y c_d sin usar las monedas.
+Si la lectura que hace U-A de la condición 5 (analiticidad en un disco
+complejo, con derivadas en y acotadas en él) va más allá de lo que dice el
+contrato, dilo.
+
+**3. R-B1: localización.** Es la reparación principal. Comprueba:
+- **Región interior.** Para |x| ≤ 2L y L ≥ R, ¿se evalúan todas las
+  monedas de K_d(x) en |y| ≤ 3? ¿Valen allí los pasos 1–5 de U-B con las
+  constantes locales Λ_k? ¿Es cierto que esos pasos son puntuales en x
+  multiplicados por normas de derivadas de F_j, de modo que restringir a
+  |x| ≤ 2L solo reduce las normas?
+- **Región exterior.** ¿Es correcta la cota ‖K_d(x)‖ ≤ N_R sin derivadas?
+  ¿Dan la desigualdad de celda y ‖θ(x/L)∂^aF_j‖₂ ≲ L^{−N}w_j^{N−a} la cota
+  ‖1_{|x|>2L}D_j‖_lat ≲ (w_j/L)^N? ¿Es Σ_{j<m}(w_j/L)^N = O(L^{1−N/2})?
+- **Fuente.** ¿Es correcto sustituir g₀ por g = χg₀ con un coste que suma
+  o(1)? ¿Es puntual la identidad B + Bᵀ = −∂_yA₀ y da −v′/2 exacto en todo
+  y?
+- **Construcción D_L.** Aplica la reparación a W_L = D_LW_L^{(0)} del
+  documento 4, también con moneda R(Ay²). ¿Converge la prueba reparada
+  para cada A fijo?
+- **Consecuencia para U-C.** ¿Están h_j y H_j soportadas en |x| ≤ 2L? ¿Está
+  W_L(u₋H_j) soportado en |x| ≤ 2L + R, con monedas en |y| ≤ 3 para
+  L ≥ 2R? ¿Queda así cubierto el paso 3 de U-C?
+- **¿Algún término nuevo?** ¿Introduce la localización algún término L⁻¹
+  sin decaimiento sumado sobre m_L ~ L log L pasos?
+
+**4. Desviación de la obligación 2.** U-B y U-C declaran que, tras R-B1, las
+constantes dependen de Λ_k (normas locales de los perfiles de moneda en
+[−3, 3]), que no son cotas de la clase. Dicen que la familia D_L con
+R(Ay²) muestra que la fuente de primer orden no está determinada por las
+cotas de la clase. Comprueba:
+- que esa descripción es exacta;
+- si U1, tal como lo enuncia el contrato, necesita uniformidad en la
+  regla o solo un límite para cada regla.
+No decidas si la obligación 2 queda cumplida: lo decide el usuario. Di
+solo qué exige su texto y qué da la prueba.
+
+## Entrega
+
+| Unidad | Veredicto |
+| --- | --- |
+| R-A1 | PASS / FAIL / INCONCLUSIVE |
+| R-A2 | PASS / FAIL / INCONCLUSIVE |
+| R-A3 | PASS / FAIL / INCONCLUSIVE |
+| R-B1 | PASS / FAIL / INCONCLUSIVE |
+| R-B2 | PASS / FAIL / INCONCLUSIVE |
+| R-C1 | PASS / FAIL / INCONCLUSIVE |
+| R-C2 | PASS / FAIL / INCONCLUSIVE |
+| Lema U-A (reparado) | PASS / FAIL / INCONCLUSIVE |
+| Lema U-B (reparado) | PASS / FAIL / INCONCLUSIVE |
+| Lema U-C (reparado) | PASS / FAIL / INCONCLUSIVE |
+
+- **PASS:** comprobaste el argumento y no encontraste un fallo. Di qué
+  comprobaste.
+- **FAIL:** solo con contraejemplo explícito o con la igualdad o cota
+  concreta que es falsa, y por qué.
+- **INCONCLUSIVE:** solo indicando la desigualdad que falta (enunciado
+  preciso, escala y lugar) o el dato ausente de los documentos.
+
+Responde además al punto 4 por separado. No asignes los veredictos del
+contrato (PROVED_UNDER_FROZEN_CONTRACT, POSITIVE_SCALAR_LIMIT, PASS por
+ancla), no evalúes la novedad y no amplíes el alcance físico.
+
+
+=== DOCUMENT 1: 2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md ===
+
+# Leading-order universality gate — Lemma U-A (lower odd orders)
+
+Date: 2026-12-09. Gate:
+[`DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md`](../theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md),
+frozen at 8625fbb. Step 0: author PASS (5a5f0e7). Authorization for this
+lemma: «Adelante con el lema U-A» (2026-12-09).
+
+**Author verdict: Lemma U-A PASS (candidate proof), unreviewed.** Written
+by a Claude model. Under `CLAUDE.md` and gate obligation 6 it needs review
+by another family before promotion. No computation; no new script.
+
+**Repairs after the Astra review**
+(reports/reviews/2026-12-10-leading-order-universality-astra/informe_astra.md,
+7379f45: U-A FAIL on 5d236efb…; applied by the author, not re-reviewed).
+Class C is unchanged.
+
+- **R-A1 (sum, point 5).** The sum Σ_{j<m_L} L⁻¹w_j^{1−d} = O(ℓ^{1−d}) was
+  stated without restricting d. For d = 1 it is m_L/L ~ (1/κ)(½ − 1/n)log L,
+  not O(1), and the proof divides by d − 1. Point 5 is now stated for
+  d ≥ 2 only. U-B applies it only with q ≥ 2 (step 2(i)), so the chain is
+  unaffected.
+- **R-A2 (sign of s, point 3).** The bound had ns, valid only for s ≥ 0.
+  It now reads n|s|, with |s| ≤ |τ_*|. s_j has the sign of c_n
+  (endpoints report, Notation), so the range 0 ≤ s_j ≤ τ_* covered only
+  c_n > 0. Every constant depends on s only through |s| ≤ |τ_*|.
+- **R-A3 (y-derivatives, point 1).** The proof bounded the y-derivatives
+  of c_d through bounds on the coin profiles and their derivatives. Class
+  C does not bound coin derivatives; condition 5 bounds the y-derivatives
+  of the frozen symbol M_y. The argument now uses condition 5 only, with
+  the contour held fixed locally in y (see point 1). The constants depend
+  on the condition-5 bounds, not on coin derivatives.
+
+## Statement
+
+Let W_L be in class C with horizon order n (odd, ≥ 3), and let Ω₊(y, k) be
+the + branch phase of the frozen symbol M_y(k), y = x/L. Write
+λ₊(y, k) = e^{iΩ₊(y,k)} and e_d(y) for the k^d Taylor coefficient of
+λ₊ − 1. Let F_j(x) = w_j^{−1/2} G_{s_j}(x/w_j), with
+G_s = 𝓕⁻¹[e^{isp^n} f̂_*], w_j = ℓe^{κj/L}, |s_j| ≤ |τ_*| (R-A2).
+
+1. There is ρ > 0, uniform in y, such that Ω₊(y, ·) is analytic on
+   |k| < ρ. It is odd in k for every y, and every coefficient
+   c_d(y) = ∂_k^dΩ₊(y, 0)/d! is smooth in y, with all y-derivatives
+   bounded uniformly in y.
+2. For 3 ≤ d < n: c_d(0) = 0 and |c_d(y)| ≤ C_d|y| for all y.
+   **Corollary used by U-B:** for 2 ≤ d < n, e_d(0) = 0 and
+   |e_d(y)| ≤ C′_d|y|.
+3. For every d ≥ 1: ‖x ∂ₓ^d F_j‖_{L²} ≤ K_d w_j^{1−d}, with K_d depending
+   only on f_*, n, d and τ_*.
+4. **Lattice version.** For every shift δ ∈ ℝ,
+   ‖(c(·/L) ∂ₓ^d F_j)|_{ℤ+δ}‖_{ℓ²} ≤ K L⁻¹ w_j^{1−d}, where c is any
+   smooth function with c(0) = 0 and c, c′ bounded (in particular c_d or
+   e_d).
+5. **Sum.** For d ≥ 2, Σ_{j<m_L} L⁻¹ w_j^{1−d} = O(ℓ^{1−d}), which tends
+   to zero at ℓ = λL^{1/n}. For 3 ≤ d it is O(ℓ⁻²). For d = 1 the sum is
+   m_L/L, of order log L (R-A1).
+
+## Proof
+
+**1. Uniform analytic branch.** M_y(k) is a trigonometric polynomial of
+fixed degree R. Its matrix coefficients are sums, over finitely many
+paths, of products of coin entries, so they are bounded by a constant
+depending only on the number of factors. Hence A_y(k) = (M_y(k) − I)/(ik)
+(condition 1) is entire in k, and ‖∂_k^j A_y(k)‖ ≤ C_j for |k| ≤ 1,
+uniformly in y.
+
+M_y(k) is unitary for real k. Expanding M†M = I to first order gives
+A_y(0) = A_y(0)†. Real coins make A_y(0) real, so it is real symmetric:
+normal, with eigenvalues v(y), v₋(y) at distance ≥ g (condition 2).
+
+Take ρ ≤ min(1, g/(4C₁)). Then ‖A_y(k) − A_y(0)‖ < g/4 for |k| < ρ.
+Since A_y(0) is normal, on the circle Γ_y = {|ζ − v(y)| = g/2}
+the resolvent of A_y(0) is bounded by 2/g. A Neumann series bounds the
+resolvent of A_y(k) by 4/g there. So the Riesz projection
+P(y, k) = (2πi)⁻¹∮_{Γ_y}(ζ − A_y(k))⁻¹dζ has rank one and is analytic in
+|k| < ρ. The eigenvalue μ(y, k) = tr(A_y(k)P(y, k)) is analytic there and
+uniformly bounded, with μ(y, 0) = v(y).
+
+λ₊ = 1 + ikμ. Shrinking ρ so that |kμ| < 1/2 makes
+Ω₊ = −i log λ₊ analytic and uniformly bounded. Cauchy estimates bound
+each c_d(y) uniformly.
+
+*y-derivatives (R-A3).* By condition 5 there are r₀ > 0 and constants
+D_m with ‖∂_y^mM_y(k)‖ ≤ D_m for |k| ≤ r₀ and all y. Since M_y(0) = I for
+every y, ∂_y^mM_y(0) = 0 for m ≥ 1, so ∂_y^mA_y(k) = ∂_y^m(M_y(k) − I)/(ik)
+is analytic and, by the maximum principle on |k| = r₀, bounded by D_m/r₀
+for |k| ≤ r₀. In particular |v′(y)| ≤ ‖∂_yA_y(0)‖ ≤ D₁/r₀. Take
+ρ ≤ min(1, r₀, g/(8C₁)) and δ > 0 with δD₁/r₀ ≤ g/8. For |y′ − y| ≤ δ and
+|k| < ρ, ‖A_{y′}(k) − A_y(0)‖ < g/8 + g/8 = g/4, so the resolvent of
+A_{y′}(k) on the fixed circle Γ_y is bounded by 4/g, and Γ_y separates
+v(y′) from v₋(y′). Hence P(y′, k) = (2πi)⁻¹∮_{Γ_y}(ζ − A_{y′}(k))⁻¹dζ on
+|y′ − y| ≤ δ, with the contour fixed. Differentiating the resolvent,
+∂(ζ − A)⁻¹ = (ζ − A)⁻¹(∂A)(ζ − A)⁻¹ and its iterates, bounds every
+y-derivative of P, μ and Ω₊ on |k| < ρ by constants depending only on g,
+C₁, r₀ and the D_m. Cauchy estimates then bound every y-derivative of c_d
+uniformly. No bound on the coins or their derivatives is used.
+
+*Oddness.* Real coins give M_y(−k) = conj M_y(k) for real k. Then
+conj λ₊(y, −k) is an analytic eigenvalue branch with the same slope as
+λ₊ at k = 0: conj(1 + iv(−k)) = 1 + ivk. Eigenvalues of A_y(0) are simple,
+so it is the same branch: λ₊(y, −k) = conj λ₊(y, k). With Ω₊(y, 0) = 0
+and continuity, Ω₊(y, −k) = −Ω₊(y, k), so all even c_d vanish for every
+y. (Step 0 checked this exactly at y = 0 for the anchors.)
+
+**2. Vanishing and linear growth.** c_d(0) = 0 for 3 ≤ d < n is class
+condition 4. With sup_y |c_d′| < ∞ from point 1, the mean value theorem
+gives |c_d(y)| ≤ (sup|c_d′|)|y| on all of ℝ.
+
+*Corollary.* Expand e^{iΩ₊} − 1. The k^d coefficient e_d, d < n, is a
+polynomial in c₁ = v, c₃, …, c_d. Every monomial contains at least one
+factor from {v, c₃, …, c_{n−2}}, and each such factor vanishes at y = 0
+with bounded derivative (v(0) = 0 is condition 3). The other factors are
+bounded. So e_d(0) = 0 and |e_d(y)| ≤ C′_d|y|. For d = n the term ic_n(0)
+survives at y = 0, and e_n(y) − ic_n(0) = O(|y|) by the same argument.
+
+**3. Weighted bound.** By scaling,
+‖x∂ₓ^dF_j‖₂ = w_j^{1−d}‖z∂_z^dG_{s_j}‖₂. With the inverse kernel
+e^{−ipz}, z ↔ −i∂_p and ∂_z ↔ −ip. By Plancherel, up to the fixed
+normalization constant,
+
+  ‖z∂_z^dG_s‖₂ = ‖∂_p(p^d e^{isp^n}f̂_*)‖₂
+              ≤ d‖p^{d−1}f̂_*‖₂ + n|s|‖p^{d+n−1}f̂_*‖₂ + ‖p^d f̂_*′‖₂.
+
+f_* ∈ C_c^∞, so f̂_* is Schwartz and every term is finite. With
+|s| ≤ |τ_*|, this gives K_d (R-A2). No support assumption on G_s is used: its
+spreading is inside the weighted norm.
+
+**4. Lattice version.** Use the cell inequality, valid for every δ:
+‖h|_{ℤ+δ}‖² ≤ ‖h‖² + 2‖h‖‖h′‖. It follows from comparing |h(j+δ)|² with
+its mean over a unit cell and integrating (|h|²)′. Apply it to
+h = c(x/L)∂ₓ^dF_j. By point 3 and |c(y)| ≤ C|y|,
+‖h‖ ≤ CL⁻¹K_d w_j^{1−d}. Also
+h′ = L⁻¹c′(x/L)∂ₓ^dF_j + c(x/L)∂ₓ^{d+1}F_j. Since
+‖∂ₓ^dF_j‖ = w_j^{−d}‖∂_z^dG_{s_j}‖, this gives
+‖h′‖ ≤ CL⁻¹(w_j^{−d} + K_{d+1}w_j^{−d}). So
+‖h|_{ℤ+δ}‖² ≲ L⁻²w_j^{2−2d}(1 + w_j⁻¹), hence point 4, uniformly in δ.
+
+**5. Sum.** Let d ≥ 2. Σ_{j≥0} w_j^{1−d} = ℓ^{1−d}/(1 − e^{−(d−1)κ/L})
+≤ ℓ^{1−d}(L/((d−1)κ) + 1). Multiplying by L⁻¹ gives O(ℓ^{1−d}), with no
+log L: the sum is geometric, not over m_L ~ L log L constant terms. For
+d = 1 every term equals L⁻¹ and the sum is m_L/L ~ log L (R-A1). ∎
+
+## What this lemma does and does not give
+
+- It controls, in lattice norm and summed over the readout, any per-step
+  term of the form c(x/L)∂ₓ^dF_j with c(0) = 0, d ≥ 2. This covers the
+  lower-order phase coefficients c_d (3 ≤ d < n) and, via the corollary,
+  the coefficients e_d of λ₊ − 1 (2 ≤ d < n) that Lemma U-B must subtract.
+- It does not build the corrected trajectory, the band lift, the route
+  expansion or the opposite-branch primitive (Lemmas U-B, U-C). It does
+  not show that these coefficients enter the exact one-step defect only
+  in the form above. That is part of U-B.
+- Constants depend on the rule only through R, the number of factors, g,
+  the condition-5 bounds (r₀, D_m) on M_y and |τ_*| (R-A3). They
+  depend on the witness only through f_*. This is consistent with the
+  gate's requirement that U-B constants depend only on class bounds.
+- It does not use the unreviewed quintic transfer or the A/B proof.
+
+=== DOCUMENT 2: 2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md ===
+
+# Leading-order universality gate — Lemma U-B (corrected trajectory, general n)
+
+Date: 2026-12-09. Gate:
+[`DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md`](../theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md),
+frozen at 8625fbb. Uses Step 0 (5a5f0e7) and
+[Lemma U-A](2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md)
+(915c17e). Authorization: «Adelante con el lema U-B» (2026-12-09).
+
+**Author verdict: Lemma U-B PASS (candidate proof), unreviewed.** Written
+by a Claude model. It needs review by another family (gate obligation 6).
+No computation; no new script.
+
+**Repairs after the Astra review**
+(reports/reviews/2026-12-10-leading-order-universality-astra/informe_astra.md,
+7379f45: U-B FAIL on f49c7171…; applied by the author, not re-reviewed).
+Class C is unchanged.
+
+- **R-B1 (route expansion, steps 0 and 3).** The review's D_L
+  construction (coin R(y²), frozen symbol I, first-order route term −2yJ)
+  shows that class C does not give K_d = K_d^{fr} + L⁻¹J_d + O(L⁻²) with
+  J_d bounded uniformly on ℝ, nor a bounded source g. The repair does not
+  use that expansion outside |x| ≤ 2L. There, every coin is evaluated at
+  |y| ≤ 3, where each fixed smooth profile has bounded derivatives. Outside,
+  the defect is bounded with ‖K_d‖ bounded and the Schwartz tails of F_j,
+  at total cost O(L^{1−N/2}) for any N. The source becomes g = χg₀, with χ
+  a fixed cutoff supported in |y| ≤ 2 (new step 0′). The identity
+  B + Bᵀ = −∂_yA₀ is pointwise and still gives −v′/2 exactly, at every y.
+- **R-B2 (sign of s, step 0).** "s ≤ τ_*" now reads |s| ≤ |τ_*|, as in
+  U-A R-A2.
+- **Deviation from the obligation's wording, not repaired.** Gate
+  obligation 2 says "All constants depend on the rule only through the
+  class bounds." After R-B1 the constants also depend on the local norms
+  Λ_k of the coin profiles on [−3, 3]. These are finite for every rule in
+  C but are not class bounds. The D_L family with coin R(Ay²) keeps the
+  frozen symbol, hence every class bound, fixed for all A, while the
+  first-order source is g₀^{(A)} = g₀ − 2Ay. So the first-order source is
+  not determined by the class bounds; this proof cannot meet that clause.
+  Whether another proof could is not decided here. U1 is a per-rule limit
+  at fixed λ and does not use uniformity in the rule; whether this
+  satisfies obligation 2 is for the user and the reviewer.
+
+## Statement
+
+Let W_L be in class C with horizon order n, ℓ = λL^{1/n} and
+m = m_L = ⌊(L/κ) log(√L/ℓ)⌋. Let W = w_m = O(√L) and
+a(x) = κx/L. Let F_j be the scalar solution of
+∂_tF = 𝒜F, 𝒜 = −a∂ₓ − a′/2 + i^{n+1}c_n∂ₓⁿ, F_0 = ℓ^{−1/2}f_*(x/ℓ).
+This is F_j = w_j^{−1/2}G_{s_j}(x/w_j) as in U-A, with c_n = c_n(0).
+
+Let p(y, k) be the analytic + eigenvector of M_y(k), normalized by
+⟨u₊(y), p(y, k)⟩ = 1, and P(y, k) = Σ_{a=0}^{n−1} P_a(y)k^a its Taylor
+polynomial; P_0 = u₊. Define the lifted state
+(QF)(x) = Σ_a P_a(x/L)(i∂ₓ)^aF(x), sampled on ℤ.
+
+Then there is a smooth function g(y), supported in |y| ≤ 2 and bounded
+with all its derivatives (g = χg₀, step 0′; R-B1), such that
+
+  W_L(QF_j) = QF_{j+1} + L⁻¹ g(x/L) u₋(x/L) F_j + R_j,
+
+  Σ_{j<m} ‖R_j‖_lat ≲ Lℓ^{−(n+1)} + ℓ^{−1} + W/L + L⁻¹ log L
+                   = O(λ^{−n−1}L^{−1/n} + λ^{−1}L^{−1/n} + L^{−1/2}).
+
+The constants depend on the rule through the class bounds (range,
+number of factors, gap, condition-5 bounds on M_y) and through the local
+norms Λ_k = max over coin profiles of sup_{|y|≤3}|∂_y^k(profile)|, which
+are finite for every rule in C but are not class bounds (R-B1); and on f_*
+and |τ_*|.
+The u₊ component of the first-order gradient is exactly −v′/2, for every
+rule in C.
+
+## Proof
+
+**0. Notation and tools.** W_Lψ(x) = Σ_{|d|≤R} K_d(x)ψ(x+d). Each K_d(x)
+is a sum over routes of products of real matrices: coins, and the
+projectors of the conditional shifts. Coins are evaluated at sites x + r,
+with |r| ≤ R. Freezing them at y = x/L gives K_d^{fr}(y), and the frozen
+symbol M_y(k) = Σ_d K_d^{fr}(y)e^{−ikd}. Taylor expansion of each coin
+profile about the exit site x gives, for |x| ≤ 2L and L ≥ R (step 0′),
+
+  K_d(x) = K_d^{fr}(y) + L⁻¹J_d(y) + O(L⁻²),
+
+with J_d smooth and **real**, J_d and the O(L⁻²) remainder bounded on
+|y| ≤ 3 by constants depending on Λ₁, Λ₂, R and the number of factors.
+On ℝ, J_d need not be bounded (R-B1). Moments:
+Σ_d d^m K_d^{fr} = i^m ∂_k^m M_y(0). With M = I + ikA₀ + O(k²), this gives
+Σ_d K_d^{fr} = I and Σ_d d K_d^{fr} = −A₀. A₀(y) is real symmetric
+(U-A, point 1), with eigenpairs (v, u₊), (v₋, u₋). So on a smooth Φ,
+Σ_d K_d^{fr}(y)Φ(x+d) = M_y(i∂)Φ to any finite order, with an integral
+Taylor remainder at shifted points.
+
+Lattice norms are controlled by the cell inequality
+‖h|_{ℤ+δ}‖² ≤ ‖h‖² + 2‖h‖‖h′‖ (uniform in δ), applied after Minkowski
+to integral remainders. For F_t, ‖x^h∂ₓ^qF_t‖₂ ≲ w_t^{h−q}, by the same
+Fourier argument as U-A point 3, with |s| ≤ |τ_*| (R-B2). Sums:
+Σ_{j<m}w_j^{−p} = O(Lℓ^{−p}) and Σ_{j<m}w_j = O(LW) are geometric;
+Σ_{j<m}1 = O(L log L).
+
+**0′. Localization (R-B1).** Fix χ ∈ C_c^∞(ℝ), 0 ≤ χ ≤ 1, χ = 1 on
+[−1, 1], supp χ ⊂ [−2, 2]. Write the defect as
+D_j = W_L(QF_j) − QF_{j+1} − L⁻¹g(x/L)u₋(x/L)F_j, g = χg₀, and split its
+lattice norm over |x| ≤ 2L and |x| > 2L.
+
+- *Outer region.* For |x| > 2L, χ(x/L) = 0, and D_j(x) involves only
+  (QF_j)(x + d), |d| ≤ R, and (QF_{j+1})(x), all at |x′| ≥ 2L − R ≥ L.
+  Each K_d(x) is a sum over a fixed number of routes of products of
+  orthogonal coins and projectors, so ‖K_d(x)‖ ≤ N_R for every x, with no
+  derivative bound needed. The P_a are bounded on ℝ (condition 5, via
+  U-A R-A3). With a smooth θ, θ = 1 on |y| ≥ 1, θ = 0 on |y| ≤ 1/2, the
+  cell inequality applied to θ(x/L)∂^aF_j and
+  ‖θ(x/L)∂^aF_j‖₂ ≤ (L/2)^{−N}‖x^N∂^aF_j‖₂ ≲ L^{−N}w_j^{N−a} give
+  ‖1_{|x|>2L}D_j‖_lat ≲ (w_j/L)^N for every N, with constants depending on
+  N_R, R, f_*, |τ_*| and condition 5. Summing,
+  Σ_{j<m}(w_j/L)^N = O(L^{1−N}W^N) = O(L^{1−N/2}); N = 4 gives O(L⁻¹).
+- *Inner region.* For |x| ≤ 2L and L ≥ R, every coin entering K_d(x) is
+  evaluated at |y| ≤ 3. There the expansion of step 0 holds with
+  constants depending on Λ₁, Λ₂. Steps 1–5 below are pointwise in x,
+  multiplied by norms of derivatives of F_j at bounded shifts.
+  Restricting every norm to |x| ≤ 2L only decreases it, so the bounds of
+  steps 1–5 hold on the inner region with the global coin bounds replaced
+  by Λ_k. Step 3 defines g₀ on |y| < 3. On |x| ≤ L, χ = 1 and g = g₀. On
+  L < |x| ≤ 2L the replacement of g₀ by g costs
+  ‖L⁻¹(1 − χ)g₀u₋F_j‖_lat ≲ L⁻¹(w_j/L)^N, which sums to o(1).
+
+Together, the localization adds O(L⁻¹) to the sum of the statement and
+changes no rate.
+
+**1. Frozen identity.** M_y − λ₊I = O(k) and P − p = O(k^n), so
+
+  M_y(k)P(y, k) = λ₊(y, k)P(y, k) + O(k^{n+1}),
+
+uniformly in y with all y-derivatives (U-A, point 1, via the Riesz
+projection). Write λ₊ − 1 = Σ_{d=1}^{n} e_d(y)k^d + O(k^{n+1}). Here
+e_1 = iv, e_d(0) = 0 and |e_d(y)| ≤ C|y| for 2 ≤ d < n, and
+e_n = ic_n(0) + O(|y|) (U-A corollary).
+
+**2. Expansion of W_L(QF) at the exit site.** Write
+(QF)(x+d) = Σ_a P_a((x+d)/L)(i∂)^aF(x+d) and split into three parts.
+
+*(i) Frozen routes, frozen lift coefficients.*
+Σ_d K_d^{fr}(y)Σ_a P_a(y)(i∂)^aF(x+d). Taylor-expand F(x+d) to total
+degree n. The result is the operator of the truncated symbol
+[M_y P]_{≤n}(y, i∂)F, plus remainders with ∂^{n+1}F at bounded shifts:
+O(w_j^{−n−1}) per step, summing to O(Lℓ^{−n−1}). By step 1,
+[M_yP]_{≤n} = [λ₊P]_{≤n}, so
+
+  [λ₊P]_{≤n}(y, i∂)F = QF + u₊(−v∂ + i^{n+1}c_n∂ⁿ)F + Σ (lower terms).
+
+The lower terms are of three kinds:
+- e_1P_a k^{1+a}, a ≥ 1, with |v| ≤ C|y|;
+- e_dP_a k^{d+a}, 2 ≤ d < n;
+- (e_n − ic_n)u₊kⁿ.
+
+Each has the form c(x/L)∂^qF with c(0) = 0, c and c′ bounded, and
+q ≥ 2. U-A, points 4–5, bound them by L⁻¹w_j^{1−q} per step, summing to
+O(ℓ^{1−q}) ≤ O(ℓ^{−1}).
+
+*(ii) Variation of the lift coefficients.*
+P_a((x+d)/L) = P_a(y) + (d/L)P_a′(y) + O(L⁻²).
+- For a ≥ 1 the first-order term costs O(L⁻¹w_j^{−a}), summing to
+  O(ℓ^{−a}).
+- For a = 0 it gives L⁻¹(Σ_d dK_d^{fr})u₊′F = −L⁻¹A₀u₊′F, plus
+  O(L⁻¹w_j⁻¹) from expanding F(x+d).
+- The O(L⁻²) terms cost O(L⁻²) per step and sum to O(L⁻¹ log L).
+
+*(iii) Route variation.* Σ_d(K_d − K_d^{fr})(QF)(x+d)
+= L⁻¹(Σ_d J_d)u₊F + O(L⁻¹w_j⁻¹) + O(L⁻²). Write B(y) = Σ_d J_d(y).
+
+Collecting the undifferentiated first-order terms:
+L⁻¹(B − A₀∂_y)u₊ F.
+
+**3. The two gradients from unitarity.** For slowly varying φ(y),
+expand W_L and W_L* to order L⁻¹. Using
+(W_L*ψ)(x) = Σ_d K_d(x−d)†ψ(x−d) and the moments above:
+
+  W_Lφ = φ + L⁻¹(−A₀φ′ + Bφ) + O(L⁻²),
+  W_L*Ψ = Ψ + L⁻¹(∂_yA₀ Ψ + B†Ψ + A₀Ψ′) + O(L⁻²).
+
+So W_L*W_Lφ = φ + L⁻¹(B + B† + ∂_yA₀)φ + O(L⁻²). Unitarity gives
+
+  B + B† = −∂_yA₀.
+
+Now project the first-order term on u₊:
+- ⟨u₊, A₀u₊′⟩ = v⟨u₊, u₊′⟩ = 0, since u₊ is a real unit vector.
+- B is real, so ⟨u₊, Bu₊⟩ = ½⟨u₊, (B + Bᵀ)u₊⟩ = −½⟨u₊, ∂_yA₀u₊⟩
+  = −½∂_yv (Hellmann–Feynman).
+
+Since v′(x) = L⁻¹∂_yv, the u₊ component is exactly −(v′/2)F. The u₋
+component is L⁻¹g₀F, with g₀ = ⟨u₋, Bu₊⟩ − v₋⟨u₋, u₊′⟩. g₀ is smooth on
+ℝ and bounded with its derivatives on |y| ≤ 3 by constants depending on
+Λ_k and condition 5; it need not be bounded on ℝ (R-B1). The identity
+B + B† = −∂_yA₀ is pointwise: at each y it follows from W_L*W_L = I
+applied to φ supported near y. So the u₊ component −v′/2 is exact at
+every y. The source carried forward is g = χg₀ (step 0′). For U_L the repository audit found the same structure (−v′/2
+and θ_L′) by explicit route computation; here it holds for every rule
+in C.
+
+So far:
+W_L(QF_j) = QF_j + u₊(−v∂ − v′/2 + i^{n+1}c_n∂ⁿ)F_j + L⁻¹gu₋F_j + R_j^{(1)},
+with Σ‖R_j^{(1)}‖ ≲ Lℓ^{−n−1} + ℓ^{−1} + L⁻¹ log L.
+
+**4. Linearization.** v(0) = 0, ∂_yv(0) = κ and ∂_y²v is bounded, so
+|v(y) − κy| ≤ Cy² and |∂_yv(y) − κ| ≤ C|y|. No oddness of the profile is
+used. Then:
+- ‖(v − a)∂F_j‖ ≲ L⁻²‖x²∂F_j‖ ≲ L⁻²w_j;
+- ‖(v′ − a′)F_j‖ ≲ L⁻²‖xF_j‖ ≲ L⁻²w_j.
+
+The same bounds hold in lattice norm, by the cell inequality. Summing,
+L⁻² Σ_j w_j = O(W/L).
+
+**5. Time step.** 𝒜 does not depend on time, so
+F_{j+1} − F_j − 𝒜F_j = ∫_j^{j+1}(j+1−t)𝒜²F_t dt. Split 𝒜 = D + N, with
+D = −a∂ − a′/2 and N = i^{n+1}c_n∂ⁿ. The weighted bounds give
+‖D²F‖ ≲ L⁻², ‖DNF‖ + ‖NDF‖ ≲ L⁻¹w^{−n} and ‖N²F‖ ≲ w^{−2n}, also in
+lattice norm. The sum is O(L⁻¹ log L + ℓ^{−n} + Lℓ^{−2n}).
+
+The lifted target: QF_{j+1} − QF_j = Q(F_{j+1} − F_j). Here
+Q(𝒜F_j) = u₊𝒜F_j + Σ_{a≥1}P_a(i∂)^a𝒜F_j, and the second sum costs
+O(w_j^{−a}(L⁻¹ + w_j^{−n})). It sums to O(ℓ^{−a} + Lℓ^{−a−n}), and the time
+remainder is lifted at the same cost. Combining with steps 3–4 gives the
+statement. ∎
+
+## Scope
+
+- Every first-order term on the undifferentiated envelope is accounted
+  for. The u₊ part is the amplitude term of the dilation generator. The
+  u₋ part, L⁻¹gu₋F_j, sums to O(log L) if left alone: that is the source
+  Lemma U-C must cancel with the mean-subtracted primitive.
+- The approximation is in the full lattice norm, with no spectral
+  localization of F_j and no gap assumption on M_y(k) away from k = 0.
+  Contributions from other momenta, the other polarization or band
+  mixing are therefore inside R_j or the u₋ source, not assumed absent.
+- Rate: at λ fixed, the dominant terms are ℓ^{−1} (lift
+  coefficients times the transport velocity) and Lℓ^{−n−1}, both
+  O(L^{−1/n}).
+- Not covered: the opposite-branch correction (U-C), the endpoints
+  (initial and final lift, normalization, detector), and the scalar limit
+  and its positivity.
+- **Consequence for U-C (R-B1).** With g = χg₀, h_j = L⁻¹(g/v₋)F_j is
+  supported in |x| ≤ 2L. ρ_M is supported in [−L, L] and H_j(x) =
+  ∫_{−∞}^x(h_j − a_jρ_M) vanishes for x > 2L, so H_j is supported in
+  |x| ≤ 2L. The walk acting on u₋H_j in U-C step 3 then evaluates coins
+  only at |y| ≤ 3, where the route expansion holds with constants Λ_k.
+  This is the condition recorded in U-C's "Not repaired here" note. That
+  note is not edited here.
+- Dependence: U-A and Step 0 only. It does not use the unreviewed
+  quintic transfer, the U_L route audit or the A/B proof. The audit is
+  cited only as a consistency check for one rule.
+
+=== DOCUMENT 3: 2026-12-09--dispersive-horizon-leading-order-universality-lemma-UC.md ===
+
+# Leading-order universality gate — Lemma U-C (opposite branch)
+
+Date: 2026-12-09. Gate:
+[`DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md`](../theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md),
+frozen at 8625fbb. Uses
+[U-A](2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md)
+(915c17e) and
+[U-B](2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md)
+(2a2f847). Authorization: «Adelante con el lema U-C» (2026-12-09).
+
+**Author verdict: Lemma U-C PASS (candidate proof), unreviewed.** Written
+by a Claude model. It needs review by another family (gate obligation 6).
+No computation; no new script.
+
+**Repairs after the Astra review**
+(reports/reviews/2026-12-10-leading-order-universality-astra/informe_astra.md,
+7379f45: U-C FAIL on 83c1f4ae…; applied by the author, not re-reviewed).
+Class C is unchanged.
+
+- **R-C1 (kernel bound, step 1).** |K| ≤ 1 needs ρ ≥ 0; only ∫ρ = 1 was
+  assumed. The reviewer's ρ = 2η₋ − η₊ gives K(x, M) = −2 on (−M/2, M/2).
+  ρ is a free auxiliary choice, so the statement now takes ρ ≥ 0. Then
+  R_M is nondecreasing with values in [0, 1], K ∈ [−1, 1], and the rest of
+  step 1 holds as written. No later scale changes.
+- **R-C2 (derivative bound, step 1).** The bound on ‖∂^qH_j‖ did not show
+  the terms in which derivatives fall on (g/v₋)(x/L). They are
+  L^{−1−r}w_j^{1−q+r}, r ≥ 1, and are absorbed because w_j ≤ W ≤ L (the
+  reviewer's L⁻² term in H″). The bound is unchanged; the justification is
+  added.
+- **Not repaired here.** Step 3 uses the route expansion of U-B
+  (K_d = K_d^{fr} + L⁻¹J_d + O(L⁻²) with J_d bounded) and the boundedness
+  of the U-B source g, through h_j and B. The Astra review gives U-B FAIL
+  on exactly these bounds for class C (the D_L construction). Until U-B
+  is repaired, U-C holds for the rules of C for which those bounds hold,
+  not for all of C.
+  **Update (U-B repair R-B1, 8c639c6; not re-reviewed).** U-B now
+  carries g = χg₀ with supp χ ⊂ [−2, 2]. Then h_j is supported in
+  |x| ≤ 2L, and so is H_j: ρ_M is supported in [−L, L] and
+  ∫(h_j − a_jρ_M) = 0. In step 3, W_L(u₋H_j) is supported in
+  |x| ≤ 2L + R and evaluates coins only at sites |x′| ≤ 2L + 2R, so at
+  |y| ≤ 3 for L ≥ 2R, where the route expansion and the bound on B hold with
+  the local constants Λ_k of R-B1. The condition above is met for every
+  rule in C, with constants depending on Λ_k, which are not class bounds.
+  The same deviation from obligation 2 recorded in U-B R-B1 applies here.
+
+## Statement
+
+With the notation of U-B, let ρ ∈ C_c^∞([−1, 1]) with ρ ≥ 0 and ∫ρ = 1
+(R-C1), and
+ρ_M(x) = M⁻¹ρ(x/M), M = L. Define
+
+  h_j = L⁻¹ (g/v₋)(x/L) F_j,   a_j = ∫h_j,
+  H_j(x) = ∫_{−∞}^x (h_j − a_jρ_M),   Φ_j = QF_j + u₋(x/L)H_j,
+
+where g is the u₋ source of U-B and |v₋| ≥ g_C > 0 is the class gap.
+(The source function g and the class gap g_C are different objects.)
+Then, at fixed λ,
+
+  Σ_{j<m} ‖Φ_{j+1} − W_LΦ_j‖_lat ≲ √(W/M) + L⁻¹√(MW) + √M ℓ^{1/2−n}
+                                 + ℓ⁻¹ + √W M^{−3/2} + L⁻¹ log L
+                                 + (U-B terms)
+                                 = O(L^{−1/4} + L^{−1/n}).
+
+M = L balances the first two terms, which are both L^{−1/4}. The endpoint
+sizes are ‖u₋H_0‖_lat = O(L^{−1/2}ℓ^{1/2}) and ‖u₋H_m‖_lat = O(L^{−1/4}).
+
+## Proof
+
+**0. Tools.** Weighted L¹ bounds, by Cauchy–Schwarz with the weight
+(1 + |x|/w)²: ‖x^h∂^qF_t‖₁ ≲ w^{1/2+h−q}. Weighted L² bounds and the cell
+inequality are as in U-A and U-B. Geometric sums:
+Σ_{j<m}√w_j = O(L√W), Σ_{j<m}w_j^{−p} = O(Lℓ^{−p}), Σ_{j<m}1 = O(L log L).
+
+**1. Mean-subtracted primitive.** H = T_M h with kernel
+K(x, z) = 1_{x≥z} − R_M(x), where R_M(x) = ∫_{−∞}^xρ_M. K(·, z) vanishes
+for x < min(z, −M) and for x > max(z, M). Since ρ ≥ 0, R_M is
+nondecreasing with values in [0, 1], so |K| ≤ 1 (R-C1). So
+‖K(·, z)‖_{L²_x} ≤ √(2M + |z|) ≤ √(2M) + √|z|. Hence:
+- ‖H_j‖₂ ≤ ∫|h_j(z)|(√(2M) + √|z|)dz ≲ L⁻¹(√(Mw_j) + w_j) ≲ L⁻¹√(Mw_j),
+  since w_j ≤ W ≤ M;
+- |a_j| ≤ L⁻¹‖g/v₋‖_∞‖F_j‖₁ ≲ L⁻¹√w_j;
+- for q ≥ 1, ∂^qH_j = ∂^{q−1}h_j − a_jρ_M^{(q−1)}, so
+  ‖∂^qH_j‖₂ ≲ L⁻¹(w_j^{1−q} + √w_j M^{1/2−q}). Here
+  ∂^{q−1}h_j = L⁻¹Σ_{r=0}^{q−1}binom(q−1, r)L^{−r}(g/v₋)^{(r)}(x/L)∂^{q−1−r}F_j,
+  with norm ≲ L⁻¹Σ_r L^{−r}w_j^{1−q+r} = L⁻¹w_j^{1−q}Σ_r(w_j/L)^r
+  ≲ L⁻¹w_j^{1−q}, since w_j ≤ W ≤ L (R-C2).
+
+Lattice norms follow from the cell inequality. In particular
+‖H_j‖_lat ≲ L⁻¹√(Mw_j), and the same holds at every shift.
+
+**2. Cancellation of the source.** Using U-B,
+
+  Φ_{j+1} − W_LΦ_j = −R_j − L⁻¹gu₋F_j + u₋(H_{j+1} − H_j)
+                     − [W_L(u₋H_j) − u₋H_j].
+
+By step 3 below, W_L(u₋H_j) − u₋H_j = −v₋u₋H_j′ + E_j. Since
+v₋H_j′ = v₋h_j − v₋a_jρ_M = L⁻¹gF_j − v₋a_jρ_M, the u₋ source cancels
+exactly:
+
+  Φ_{j+1} − W_LΦ_j = −R_j − E_j + u₋(H_{j+1} − H_j) − v₋a_jρ_M u₋.
+
+No division by k is used, only |v₋| ≥ g_C on the whole line.
+
+**3. The walk on a macroscopic corrector.** Expand W_L(u₋H) at the exit
+site as in U-B, now to first order only:
+- **Frozen routes, frozen u₋:** Σ_dK_d^{fr}u₋[H + dH′ + ∫(1−s)d²H″(x+sd)ds]
+  = u₋H − A₀u₋H′ + O(sup_{|d|≤R}‖H″(·+d)‖_lat), and A₀u₋ = v₋u₋.
+- **Variation of u₋ and of the routes:** L⁻¹(B − A₀∂_y)u₋H
+  + O(L⁻¹‖H′‖_lat + L⁻²‖H‖_lat).
+
+So E_j = O(L⁻¹‖H_j‖_lat + sup_d‖H_j″(·+d)‖_lat + L⁻¹‖H_j′‖_lat). The class
+bounds hold uniformly on the whole line, so the width M = L of the
+corrector is harmless: the frame, v₋ and the gap are controlled at every
+y. Summing:
+- Σ L⁻¹‖H_j‖ ≲ L⁻²√M Σ√w_j = O(L⁻¹√(MW));
+- Σ‖H_j″‖ ≲ Σ L⁻¹(w_j⁻¹ + √w_j M^{−3/2}) = O(ℓ⁻¹ + √W M^{−3/2});
+- Σ L⁻¹‖H_j′‖ ≲ Σ L⁻² = O(L⁻¹ log L).
+
+The u₊ part of L⁻¹(B − A₀∂_y)u₋H is a new source on the outgoing
+polarization. It is only O(L⁻¹‖H_j‖) per step and is included in the
+first sum; it needs no correction.
+
+**4. Wide source.** ‖v₋a_jρ_Mu₋‖_lat ≲ |a_j|M^{−1/2} ≲ L⁻¹√w_j M^{−1/2}.
+The sum is O(√(W/M)).
+
+**5. Temporal variation.** H_{j+1} − H_j = T_M(h_{j+1} − h_j), with
+h_{j+1} − h_j = L⁻¹(g/v₋)(F_{j+1} − F_j). By the scalar equation,
+sup_{t∈[j,j+1]}‖𝒜F_t‖₁ ≲ √w_j(L⁻¹ + w_j^{−n}), and the same with the
+weight √|x| at an extra factor √w_j. Step 1 gives
+‖H_{j+1} − H_j‖₂ ≲ L⁻¹√(Mw_j)(L⁻¹ + w_j^{−n}). The derivative needed for
+sampling is bounded in the same way. Summing:
+O(L⁻¹√(MW) + √M ℓ^{1/2−n}). At ℓ = λL^{1/n}, √M ℓ^{1/2−n} = O(L^{−1/2+1/(2n)}),
+which tends to zero for n ≥ 3 (L^{−1/3} at n = 3).
+
+**6. Total.** Add steps 3–5 to the U-B sum. With M = L:
+- √(W/M) = L^{−1/4};
+- L⁻¹√(MW) = L^{−1/4};
+- √M ℓ^{1/2−n} = O(L^{−1/2+1/(2n)});
+- ℓ⁻¹ = O(L^{−1/n});
+- √W M^{−3/2} = L^{−5/4}.
+
+No log L multiplies a non-decaying term: the only O(L log L)-step sums
+have L⁻² summands. ∎
+
+## Scope
+
+- Together with U-B, this gives a trajectory Φ_j approximating the exact
+  walk step by step. The sum of defects is O(L^{−1/4} + L^{−1/n}) in the
+  full lattice norm, for every rule in C at fixed λ.
+- Not covered (next obligations): the endpoints. These are the initial
+  lift (QF_0 versus the prepared sample, normalization), the final lift
+  (QF_m + u₋H_m versus the sample of u₊F_m), the telescoping by
+  unitarity, and the passage from norm to window probability. Also not
+  covered: the scalar limit and its strict positivity.
+- Dependence: U-A, U-B, Step 0. No use of the unreviewed quintic
+  transfer or the A/B proof. After the Astra review, the class-wide
+  statement depended on the U-B route bounds. U-B R-B1 (8c639c6) supplies
+  them locally, with constants Λ_k (see the update to "Not repaired
+  here" above).
+
+=== DOCUMENT 4: informe_astra.md ===
+
+<!-- Procedencia (escrita por ~/herramientas/revision/revision_ciega.sh @ 4a4fccaecc259da07956a30c50ea620f7e21ebd9; lo que sigue a la cabecera es la respuesta sin editar)
+script sha256 0bd5b169c5a1662e022af9b3d1a8d816f1dae50a2c2b6a347aa3b19c89bb14e0; biblioteca sha256 af8f09a6b0e93f91a9b34ccbeba6ef48360e8cd5c6971616365fbd9c0528d51c
+estado: COMPLETED; salida: 0; motivo de fin: cli_exit_0 (estado operativo, no validación del contenido)
+modelo: gpt-6-astra, esfuerzo: high, vía: codex exec sellado (codex-cli 0.175.0)
+inicio: 2026-12-10T09:55:02Z  fin: 2026-12-10T10:01:12Z
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/scripts/verify_dispersive_horizon_leading_order_universality_step0.py ; último commit observado: 40d2701 ; sha256 de la copia enviada e09e6ffcb40efa98aa45d1e7584babe267dd4a1ee11b3cc01e9b70ef3b88f223
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/reports/2026-12-09--dispersive-horizon-leading-order-universality-step0.md ; último commit observado: 5a5f0e7 ; sha256 de la copia enviada f71998bbd9a9d887d63f20cee037d61c1f8c6da32b470681293b3f5e4a2050f9
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/reports/2026-12-09--dispersive-horizon-leading-order-universality-step0-run-2.txt ; último commit observado: 5a5f0e7 ; sha256 de la copia enviada 35b070fd3c0fb2e877f83f3523f35d29467f058c1a06d2a02675239608875f87
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md ; último commit observado: 915c17e ; sha256 de la copia enviada 5d236efbac35850dd5a20a5e3669fada36f772732d120e3bf8b9ef77bb1a972c
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md ; último commit observado: 2a2f847 ; sha256 de la copia enviada f49c7171d64a13141fec54176f7c3b8f0f21704cdde0cc08f3d554cde069198b
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UC.md ; último commit observado: 00d4d68 ; sha256 de la copia enviada 83c1f4ae1f07a374f2a468a77c38144043d049b3ed9f3a4e8144c36dbfc72846
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/reports/2026-12-10--dispersive-horizon-leading-order-universality-endpoints-scalar-limit.md ; último commit observado: 72cd3a4 ; sha256 de la copia enviada 3b5768270d66c9c7edc2abf81b0b31f11880acb359d00c4eaf047f2113556c7f
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md ; último commit observado: 8625fbb ; sha256 de la copia enviada 8b3c1bc2a5405f6265bc429057caf55292f49fda129bce4aad9fa915c68dedc4
+documento: /home/ignac/qca-causal-cones/.worktrees/dispersive-horizon/theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md ; último commit observado: 9d08b76 ; sha256 de la copia enviada 1d50d9750a393ff3aa3b12cd8afd36815a4d6b3d3884e4fe37a0d20b929e4a43
+entrada_astra.txt sha256 69dba38dbb3a71cb84cdbbab00e2161e91787a903b515bd32210fb42f777bcde
+respuesta sha256 9f0054c10bbabfda3ebc0471a6fd85c958f7c8ac888ded8b40a6a8429bee9f4f
+-->
+
+| Unidad | Veredicto |
+| --- | --- |
+| Step 0 (obligación 0) | INCONCLUSIVE |
+| Lema U-A (obligación 1) | FAIL |
+| Lema U-B (obligación 2) | FAIL |
+| Lema U-C (obligación 3) | FAIL |
+| Extremos (obligación 4) | INCONCLUSIVE |
+| Límite escalar (obligación 5) | PASS |
+| Condición 5 para las anclas (deducción) | INCONCLUSIVE |
+
+Los FAIL de U-A y U-C corresponden a cotas concretas falsas tal como están escritas, con correcciones locales identificadas abajo. El problema sustantivo está en U-B: **la clase C controla las derivadas del símbolo congelado, pero no exige cotas globales para las derivadas de cada moneda**. Estas últimas se utilizan en la expansión de rutas y no se deducen de las primeras.
+
+No he encontrado un contraejemplo a la convergencia propuesta. Sí una expansión uniforme falsa para reglas permitidas por C. La revisión es documental: no he ejecutado el verificador ni comprobado los hashes.
+
+**Prioridad 1.1 — U-B, paso 2(i): truncamiento sin localización espectral.**
+
+Este paso se sostiene **si los coeficientes del lift tienen las cotas indicadas**. Para cada \(0\le a\le n-1\), desarrollar \(\partial^aF(x+d)\) hasta orden \(n-a\) deja únicamente derivadas \(\partial^{n+1}F\) en desplazamientos acotados. La desigualdad de muestreo da, uniformemente en esos desplazamientos,
+\[
+\|(\partial^{n+1}F_j)(\cdot+\delta)\|_{\rm lat}
+ \le Cw_j^{-n-1}(1+w_j^{-1})^{1/2}.
+\]
+Para \(L\) suficientemente grande, \(w_j\ge1\). Por tanto, el resto es \(O(w_j^{-n-1})\), y su suma es \(O(L\ell^{-n-1})\). No aparece un factor sin decaimiento.
+
+También es correcta la identidad
+\[
+(M_y-\lambda_+I)(P-p)=O(k^{n+1}).
+\]
+Los términos restantes contienen coeficientes que se anulan en \(y=0\) y derivadas de orden \(q\ge2\). Aquí solo se necesita la suma geométrica válida de U-A para \(q>1\).
+
+El primer problema de hipótesis aparece **antes**, en U-B, paso 0:
+\[
+K_d(x)=K_d^{\rm fr}(y)+L^{-1}J_d(y)+O(L^{-2}),
+\qquad J_d\ \text{acotado},
+\]
+uniformemente en toda la recta. Esto no es consecuencia de C.
+
+Una construcción explícita lo muestra. Sea
+\[
+R(\theta)=e^{\theta J},\qquad
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\quad C(y)=R(y^2),
+\]
+y sea \(T\psi(x)=\psi(x+1)\), permitido como desplazamiento asociado a la involución \(-I\). Introduzcamos
+\[
+D_L=C(x/L)\,T\,C(x/L)^T\,T^{-1}.
+\]
+Su símbolo congelado es exactamente \(I\), para todo \(y,k\). Sin embargo, como operador,
+\[
+D_L\psi(x)
+ =R\!\left(-\frac{2y}{L}-\frac1{L^2}\right)\psi(x).
+\]
+Su coeficiente de primer orden es \(-2yJ\), que no está acotado. Además, el resto de
+\[
+D_L=I-\frac{2y}{L}J+O(L^{-2})
+\]
+no es uniforme: tomando \(y=L\), su entrada diagonal contiene
+\(\cos(2+L^{-2})-1\), que no tiende a cero.
+
+Para cualquier regla base \(W_L^{(0)}\in C\) con monedas de derivadas acotadas, la regla
+\[
+W_L=D_LW_L^{(0)}
+\]
+sigue perteneciendo a C y tiene **exactamente el mismo símbolo congelado**. Todas las condiciones 1–5 permanecen intactas. En cambio,
+\[
+B=B^{(0)}-2yJ.
+\]
+Eligiendo \(u_-=Ju_+\), la fuente que define U-B resulta
+\[
+g(y)=g^{(0)}(y)-2y,
+\]
+y deja de estar acotada.
+
+Esto refuta las afirmaciones uniformes utilizadas en los pasos 0 y 3 de U-B. No refuta por sí solo el teorema: una prueba con localización espacial podría evitar estas cotas globales, pero no está en los documentos.
+
+**Prioridad 1.2 — U-C, paso 3: acción sobre el corrector ancho.**
+
+Bajo las cotas globales de coeficientes que U-B utiliza, la contabilidad es correcta. Escribiendo \(b=g/v_-\),
+\[
+H_j''=L^{-1}bF_j'+L^{-2}b'F_j-a_j\rho_M'.
+\]
+Por tanto,
+\[
+\|H_j''\|_{\rm lat}
+ \lesssim L^{-1}w_j^{-1}+L^{-2}
+          +L^{-1}\sqrt{w_j}M^{-3/2}.
+\]
+El término \(L^{-2}\), omitido explícitamente en la fórmula del documento, queda absorbido por \(L^{-1}w_j^{-1}\), porque \(w_j\le M=L\). La derivada adicional necesaria para muestrear tampoco empeora esta escala.
+
+Asimismo,
+\[
+\|H_j'\|_{\rm lat}
+ \lesssim L^{-1}\bigl(1+\sqrt{w_j/M}\bigr)
+ \lesssim L^{-1}.
+\]
+La nueva fuente sobre \(u_+\) está acotada por
+\[
+CL^{-1}\|H_j\|_{\rm lat}
+ \lesssim L^{-2}\sqrt{Mw_j},
+\]
+y suma \(O(L^{-1}\sqrt{MW})\). No contiene un término independiente de \(H_j\) de tamaño \(L^{-1}\).
+
+La anchura \(M=L\) no introduce un error adicional **cuando las cotas globales existen**. Lo pendiente para C es precisamente justificar esas cotas, que falla en U-B como se acaba de mostrar.
+
+Hay además una cota falsa propia de U-C, paso 1. Se supone únicamente \(\int\rho=1\), pero se afirma \(|K|\le1\). Falta \(\rho\ge0\). Por ejemplo, sean \(\eta_-,\eta_+\) funciones suaves no negativas, de integral uno, soportadas respectivamente en \((-3/4,-1/2)\) y \((1/2,3/4)\). Para
+\[
+\rho=2\eta_- -\eta_+,
+\]
+se tiene \(R_M(x)=2\) en \((-M/2,M/2)\). Tomando \(z=M\), allí \(K(x,z)=-2\), de modo que
+\[
+\|K(\cdot,M)\|_2\ge2\sqrt M>\sqrt{3M},
+\]
+contradiciendo también la cota escrita \(\sqrt{2M+|z|}\).
+
+Este es el motivo directo del FAIL documental de U-C. Se corrige escogiendo \(\rho\ge0\), o sustituyendo las constantes por otras dependientes de \(\|\rho\|_1\); las escalas posteriores no cambian.
+
+**Prioridad 1.3 — U-B, paso 3: adjunto y gradientes.**
+
+La contabilidad de signos se sostiene. Con \(\varepsilon=L^{-1}\),
+\[
+K_d(x-d)^\dagger
+ =K_d^{\rm fr}(y)^\dagger
+  +\varepsilon\bigl(J_d^\dagger-d\,\partial_yK_d^{\rm fr\,\dagger}\bigr)
+  +O(\varepsilon^2),
+\]
+y
+\[
+\Psi(y-\varepsilon d)=\Psi-\varepsilon d\Psi'+O(\varepsilon^2).
+\]
+Como
+\[
+\sum_d dK_d^{\rm fr\,\dagger}=-A_0,
+\]
+los dos términos relevantes son
+\[
+-\sum_d d\,\partial_yK_d^{\rm fr\,\dagger}\Psi
+ =(\partial_yA_0)\Psi,
+\qquad
+-\sum_d dK_d^{\rm fr\,\dagger}\Psi'=A_0\Psi'.
+\]
+Así se obtiene
+\[
+B+B^\dagger=-\partial_yA_0.
+\]
+
+La identidad es válida puntualmente y da exactamente el coeficiente longitudinal \(-\partial_yv/2\). **No controla la parte antisimétrica de \(B\)**. La construcción anterior añade \(-2yJ\), que conserva esta identidad y hace crecer la fuente transversal. Por tanto, la identidad de unitaridad no subsana el problema de cotas.
+
+**Prioridad 1.4 — Signo negativo de \(c_n\).**
+
+La extensión a \(c_n<0\) se sostiene con la corrección explícita
+\[
+ns\longrightarrow n|s|
+\]
+en U-A, punto 3. La desigualdad escrita con \(ns\) solo se justifica para \(s\ge0\).
+
+Las cotas ponderadas de órdenes superiores se obtienen derivando
+\(p^q e^{isp^n}\widehat f_*\): sus constantes dependen de potencias de \(|s|\). El muestreo de U-A, las cotas de U-B y las cotas \(L^1\) ponderadas de U-C solo necesitan
+\[
+|s|\le|\tau_*|.
+\]
+La cancelación de U-C tampoco utiliza el signo de \(c_n\). No encuentro una obstrucción adicional por ese signo.
+
+**Prioridad 2 — Sumabilidad y términos multiplicados por \(\log L\).**
+
+Las sumas que utilizan, explícita o implícitamente, \(m=O(L\log L)\) son las siguientes:
+
+| Lugar | Sumando sin decaimiento geométrico | Suma |
+| --- | --- | --- |
+| U-B, 2(ii): resto cuadrático de los coeficientes del lift | \(O(L^{-2})\) | \(O(L^{-1}\log L)\) |
+| U-B, 2(iii): resto cuadrático de las rutas | \(O(L^{-2})\), **si existe la cota uniforme** | \(O(L^{-1}\log L)\) |
+| U-B, 5: \(D^2F\) | \(O(L^{-2})\) | \(O(L^{-1}\log L)\) |
+| U-B, 5: derivadas del resto temporal al aplicar \(Q\) | \(O(L^{-2}w^{-a})\), \(a\ge1\), o términos con más decaimiento | No mayor que \(O(L^{-1}\log L)\) |
+| U-C, 3: \(L^{-1}\|H_j'\|\) | \(O(L^{-2})\) | \(O(L^{-1}\log L)\) |
+
+El término adicional \(L^{-2}\|H_j\|\) de la expansión de U-C es menor que el ya contabilizado \(L^{-1}\|H_j\|\); puede sumarse geométricamente. Los extremos no introducen otra suma de constantes sobre los pasos: E2 utiliza la suma de defectos ya calculada.
+
+En particular:
+
+1. **U-B, 2(ii).** Las derivadas de los coeficientes del lift se controlan mediante el símbolo y la separación espectral. Su resto \(O(L^{-2})\) es justificable.
+
+   **U-B, 2(iii).** El resto de rutas necesita derivadas de las monedas individuales. La clase congelada no proporciona esa cota. Aquí está la distinción que impide validar ambas estimaciones conjuntamente para C.
+
+2. La cancelación de U-C es algebraicamente exacta:
+   \[
+   v_-H_j'=L^{-1}gF_j-v_-a_j\rho_M.
+   \]
+   No queda una copia residual de \(L^{-1}gu_-F_j\). Bajo las cotas requeridas:
+   \[
+   \sum_j\|v_-a_j\rho_Mu_-\|
+      =O(\sqrt{W/M}),
+   \]
+   \[
+   \sum_j\|H_{j+1}-H_j\|
+      =O\!\left(L^{-1}\sqrt{MW}
+                  +\sqrt M\,\ell^{1/2-n}\right),
+   \]
+   y
+   \[
+   \sum_j\|E_j\|
+      =O\!\left(L^{-1}\sqrt{MW}+\ell^{-1}
+                  +\sqrt W M^{-3/2}+L^{-1}\log L\right).
+   \]
+   Todos tienden a cero con \(M=L\).
+
+3. La cota temporal concreta es correcta:
+   \[
+   D^2F=\frac{\kappa^2}{L^2}
+       \left(x^2F''+2xF'+\frac14F\right).
+   \]
+   Las tres normas entre paréntesis están uniformemente acotadas por las cotas ponderadas. Por eso \(\|D^2F\|\lesssim L^{-2}\), también después de muestrear.
+
+4. **No encuentro un término \(L^{-1}\log L\) mal interpretado como \(o(1)\), ni un término \(L^{-1}\) sin corregir en esta contabilidad condicional.** La frase de U-C sobre la ausencia de un \(\log L\) peligroso se sostiene bajo sus cotas de coeficientes. No queda demostrada para toda C porque dichas cotas no están disponibles.
+
+Hay una suma falsa en U-A, punto 5, que explica su FAIL:
+\[
+\sum_{j<m_L}L^{-1}w_j^{1-d}=O(\ell^{1-d})
+\]
+se enuncia sin restringir \(d>1\). Para \(d=1\),
+\[
+\frac{m_L}{L}
+=\frac1\kappa
+  \left[\left(\frac12-\frac1n\right)\log L-\log\lambda\right]
+  +O(L^{-1}),
+\]
+que no es \(O(1)\). La demostración geométrica también divide por \(d-1\).
+
+**Esta equivocación no introduce un término peligroso en U-B:** allí la suma se aplica a \(q\ge2\). Restringir el punto 5 a \(d>1\) corrige esta parte sin alterar la cadena utilizada.
+
+**Prioridad 3 — Condición 5 para las anclas.**
+
+1. **Separación respecto de Step 0.** Confirmada. El verificador no comprueba cotas uniformes de todas las derivadas en \(y\). El documento 7 dice expresamente que la condición 5 es una deducción, no un ítem certificado por Step 0.
+
+2. **Lo que sí permite deducir el material adjunto.**
+
+   Para ambos perfiles, todas las derivadas están acotadas. Esto se comprueba directamente mediante las fórmulas de \(\tanh y\) y \(y/\sqrt{1+y^2}\). La composición con \(\sqrt t\) y \(\sqrt{1-t}\) conserva esa propiedad porque el rango queda separado de \(0\) y \(1\).
+
+   Las matrices de moneda construidas en el verificador son
+   \[
+   C(c,s),\qquad C(c^2-s^2,-2cs),
+   \]
+   por lo que también tienen todas las derivadas acotadas. El símbolo que construye el código es un polinomio de Laurent de grado fijo, con esos coeficientes. **Para ese símbolo parametrizado**, la condición 5 se deduce.
+
+   Los factores añadidos no plantean una dificultad:
+   
+   - El documento 9 declara \(Q_h\) constante y el factor añadido a \(U_L\) invariante por traslaciones.
+   - \(G_\phi\) utiliza matrices constantes.
+   - En U3, \(B_q=(4/5)X+(3/5)Z\) y todo el tower \(T4\) son constantes.
+   - En U4, \(q=-c_5/16\) y \(r=\sqrt{1-q^2}\) son constantes; tampoco aparece dependencia en \(y\).
+
+   **Dato ausente:** no se adjunta la definición completa de las monedas del \(U_L\) heredado que permita identificarlo con la parametrización concreta de `Usym` y con el producto implementado en el verificador. El documento 9 dice dónde reside la dependencia espacial, pero no da esa identificación matricial. Por ello, la deducción para los símbolos implementados está comprobada; su atribución completa a las anclas heredadas queda INCONCLUSIVE.
+
+3. **Origen del intervalo de \(t\).** La cota no se supone. Las derivadas positivas, los límites \(5/16,7/16\) y la continuidad implican
+   \[
+   t(y)\in(5/16,7/16).
+   \]
+   Su clausura está contenida en \((0,1)\), que es lo necesario para controlar las derivadas de las raíces. Además, \(t(0)=3/8\) y la monotonía estricta implican \(v(y)\ne0\) para \(y\ne0\).
+
+**Resto de la revisión por unidad.**
+
+**Step 0 — INCONCLUSIVE para las anclas heredadas; comprobación estática favorable del verificador.**
+
+La lógica del código cubre 0.1–0.4 para los símbolos que construye:
+
+- Las reducciones del anillo respetan las relaciones algebraicas declaradas.
+- La extracción de rama fija las pendientes \(0,-2\). El coeficiente lineal \(-2\) utilizado para resolver cada nuevo coeficiente corresponde a la separación de esas pendientes.
+- El tower y su inverso están construidos con el orden correcto de los conmutadores.
+- La perturbación \(T4=I+(48/5)iZk^5+\cdots\), conjugada por \(Q_h\), añade \(48/5\) a la fase de la rama \(+\), sin modificar los órdenes inferiores. Por tanto,
+  \[
+  c_5^{(q)}=c_5+\frac{48}{5}
+  \]
+  y la elección de \(\lambda_q\) iguala correctamente los tiempos efectivos.
+- La segunda fórmula para \(c_7\) tiene el signo correcto: con determinante \(e^{-2ik}\), el coeficiente de \(k^8\) de la traza es
+  \[
+  \frac{2^8}{8!}-2c_7.
+  \]
+- La integral de dilatación y su versión a tiempo finito son correctas. Aunque el cálculo simbólico declara \(c_n>0\), su extensión a \(c_n<0\) sigue por linealidad.
+
+No he reproducido la expansión numérica de \(c_7\): el intervalo procede de la ejecución adjunta. Tampoco puedo comprobar la identificación con el \(U_L\) heredado, ni las afirmaciones históricas sobre commits, registro y allowlist. La identificación matricial ausente es la que impide el PASS de la obligación completa para las anclas.
+
+**U-A — FAIL por el alcance incorrecto de la suma; resto comprobado.**
+
+La proyección de Riesz, la reducción del radio para definir el logaritmo y la imparidad son correctas. Para justificar las derivadas en \(y\), basta utilizar directamente la condición 5 sobre \(M_y\); no hace falta suponer derivadas globalmente acotadas de cada moneda.
+
+También se sostienen:
+
+- \(c_d(0)=0\) y \(|c_d(y)|\le C|y|\);
+- el corolario para \(e_d\);
+- las cotas ponderadas;
+- el muestreo uniforme respecto del desplazamiento;
+- la suma sin logaritmo para \(d>1\).
+
+La igualdad falsa para \(d=1\) está identificada arriba. No queda otra desigualdad pendiente en la obligación de órdenes inferiores una vez restringida esa suma y escrito \(|s|\).
+
+**U-B — FAIL por la expansión global de rutas para C.**
+
+El lift de grado \(n-1\), el truncamiento espacial, el gradiente longitudinal, la linealización \(O(W/L)\) y el resto temporal se sostienen bajo las cotas utilizadas.
+
+La expansión uniforme de rutas y la acotación de la fuente definida en el paso 3 son falsas para la clase escrita, como muestra \(D_LW_L^{(0)}\). Falta una prueba que controle, para toda C y sobre las trayectorias pertinentes,
+\[
+\sum_{j<m_L}
+ \|\text{restos de variación de rutas aplicados a }QF_j\|_{\rm lat}
+ \lesssim L^{-1}\log L+\ell^{-1},
+\]
+sin imponer cotas globales adicionales a las monedas. Tampoco queda acreditada la dependencia declarada de las constantes.
+
+**U-C — FAIL por la cota del núcleo; extensión a C además pendiente.**
+
+Con \(\rho\ge0\), o con una constante dependiente de \(\|\rho\|_1\), el argumento de la primitiva funciona. El balance
+\[
+\sqrt{W/M}\quad\text{frente a}\quad L^{-1}\sqrt{MW}
+\]
+y la elección \(M=L\) son correctos. Los tamaños inicial y final también lo son.
+
+Para aplicarlo a toda C siguen faltando las cotas del \(g\) obtenido en U-B y las cotas de rutas necesarias al actuar sobre \(u_-H_j\). La cancelación exacta no proporciona esas estimaciones por sí sola.
+
+**Extremos — INCONCLUSIVE por dependencia de la transferencia; E1–E6 comprobados condicionalmente.**
+
+No encuentro un fallo propio en E1–E6:
+
+- La lectura \(u_+(x/L)\) es coherente con la polarización por sitio. La alternativa constante cuesta \(O(\ell/L)\).
+- La normalización y los lifts tienen las escalas declaradas.
+- El telescopado utiliza correctamente la unitaridad.
+- La desigualdad de probabilidades es válida.
+- El error de la suma de Riemann es \(O(W^{-1})\).
+- El redondeo temporal produce \(W=\sqrt L(1+O(L^{-1}))\), y el desfase escalar es \(O(L^{1-n/2})\).
+- Todos los errores de extremos caben en la tasa final propuesta.
+
+La desigualdad pendiente es la premisa de E2 para toda C:
+\[
+\sum_{j<m_L}\|\Phi_{j+1}-W_L\Phi_j\|_{\rm lat}
+ \le C(L^{-1/4}+L^{-1/n}).
+\]
+Los documentos no la establecen bajo las hipótesis congeladas.
+
+**Límite escalar — PASS.**
+
+Para el \(f_*\in C_c^\infty\) declarado:
+
+- La cota de Paley–Wiener utilizada se obtiene por integración por partes.
+- Con \(\tau\sigma>0\) y \(n\) impar, el término dominante sobre la recta desplazada es negativo en ambos extremos:
+  \[
+  \operatorname{Re}(i\tau(p+i\sigma)^n)
+  \le-c|p|^{n-1}+C.
+  \]
+- Esa cota domina el crecimiento de \(e^{-i(p+i\sigma)z}\) uniformemente en compactos de \(z\), y permite la extensión entera.
+- En los lados verticales, la parte exponencial permanece acotada uniformemente mientras \(\widehat f_*\) decae; ambos lados desaparecen.
+- La extensión no es idénticamente nula por Plancherel. Sus ceros en el compacto \([1,2]\) son finitos, y la integral es estrictamente positiva.
+
+Para \(n\) par falla **este desplazamiento horizontal**, porque \(p^{n-1}\) cambia de signo. Eso no demuestra que falle la positividad para órdenes pares; el documento no necesita afirmar tal cosa. No queda un dato pendiente para la conclusión escalar en los órdenes impares declarados.
+
+**Independencia de las pruebas anteriores.**
+
+En los documentos 4–7 no encuentro un uso lógico de la transferencia quíntica no revisada ni de la prueba A/B. El audit de rutas aparece como comparación, no como premisa. El verificador tampoco importa esos scripts.
+
+Sí subsiste una dependencia documental distinta: identificar las monedas heredadas de \(U_L\) con las implementadas en el verificador. La independencia respecto de A/B y de la transferencia quíntica no elimina esa identificación pendiente.
+=== DOCUMENT 5: DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md ===
+
+# Leading-order universality of the horizon readout
+
+**Frozen contract.** Status OPEN. NOVELTY = OPEN.
+Branch research/dispersive-horizon-channels. Base 8d715c7 (draft 3877bb9).
+The user asked for the draft on 2026-12-09 («Contrato de universalidad:
+vamos con todo») and authorized freezing with execution on 2026-12-09
+(«Ejecuta el contrato»). The text below is the draft unchanged. Nothing
+below is a result.
+
+## Known
+
+- [Cubic readout gate](DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md) (9d08b76):
+  P0 and P2 ESTABLISHED in its protocol at ℓ = L^{1/3}. Its own scope
+  note says a P2 PASS "does not test a universal law against
+  higher-order changes. That test needs rules the cubic theory does not
+  decide in advance … and a new charter." This draft is that charter.
+- [V₀ surviving-term gate](DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md):
+  LEADING_TERM_K5 ESTABLISHED, c₅ = 9793/2048 + 315√25265/16384.
+- [Quintic detector gate](DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md)
+  (frozen, OPEN). Step 0 has an author PASS, unreviewed. The candidate
+  transfers (6fda510; 8bb247b with internal audit 4941e65) are
+  unreviewed. Its scope excludes "whether c₅ alone determines the
+  readout across rules".
+- Septic symbol: review check
+  `scripts/check_dispersive_horizon_septic_symbol.py` (cb4e5a7). c₃ = c₅ = 0
+  and 234.79415955 < c₇ < 234.79415957 for W = V_L Q_h T4 Q_hᵀ. Claude
+  only, not independently reviewed. Transfer verdict INCONCLUSIVE.
+- Prior art ([phase 0 novelty check](../reports/2026-12-09--dispersive-horizon-phase0-novelty-check.md),
+  8bde7ae): Coutant, Parentani and Finazzi, PRD 85, 024021 (2012),
+  Eq. (94)–(98), give the dependence of the near-horizon dispersive scale
+  on the order 2n+1 of the leading term, for every n, in a continuum
+  model (WKB and saddle point, not a theorem). The physical scaling is
+  not new. The open content is a rigorous discrete statement.
+- Observation, not a result: every transfer argument in the repository
+  uses the rule only through a short list of properties. These are
+  finite range; real coins (odd phase); the slope κ of v at the horizon;
+  a separated opposite branch; the vanishing at the horizon of the
+  lower odd coefficients, with O(|x|/L) growth off it; and smooth
+  dependence on x/L. This is why a class statement is plausible.
+
+## Question
+
+For every rule in the declared class C, with the fixed witness, window
+and dilation-fixed time below, does the exact probability p_ex converge
+to the scalar mass p_n(τ_*) fixed by the horizon data (n, c_n, κ) alone?
+In particular, do two rules in C with equal effective time τ_* have
+equal limits, however they differ away from the horizon or at higher
+orders?
+
+**Result that forces abandoning the line.** Two rules in C with equal
+(n, τ_*), for which a difference of limiting readouts is proved. Then
+the leading horizon coefficient does not determine the readout in C,
+and the universality claim is abandoned for C.
+
+## Declared class C (quantifiers)
+
+- **Lattice and internal space.** ℤ, internal dimension 2.
+  Representation: the standard one on ℓ²(ℤ) ⊗ ℂ². No symmetry group
+  beyond complex conjugation.
+- **Rules.** One step W_L is a finite product, in a fixed order, of
+  conditional shifts S_A (A a real symmetric involution, S_A = exp(ikA))
+  and real orthogonal coins. Each coin is either constant or depends on
+  the site through a fixed smooth function of x/L. The range R is fixed
+  per rule. Real coins imply W(−k) = conj W(k) for the frozen symbol.
+- **Frozen symbol.** M_y(k), y = x/L, is the symbol with all coins frozen
+  at y. The class requires:
+  1. M_y(0) = I for every y.
+  2. (M_y(k) − I)/(ik) at k = 0 has two simple real eigenvalues v(y),
+     v₋(y), with v(y) − v₋(y) ≥ g > 0 and |v₋(y)| ≥ g for all y. This is
+     the irreducibility condition: no degeneracy at k = 0.
+  3. Single horizon: v(0) = 0, v′(0) = κ > 0, v(y) ≠ 0 for y ≠ 0, v
+     bounded.
+  4. **Horizon node and sector.** On the + sheet at y = 0,
+     Ω₊(k) = c_n kⁿ + O(k^{n+2}), with n odd, n ≥ 3, c_n ≠ 0. Oddness of
+     Ω₊ follows from point 1 and real coins.
+  5. Uniform analyticity of M_y(k) near k = 0, with y-derivatives of
+     every order bounded uniformly.
+- **Excluded.** Internal dimension > 2, complex coins, several horizons,
+  κ = 0, interactions, random or time-dependent rules.
+
+## Protocol
+
+- Witness f_*: as in the quintic gate (support z ∈ (−7/4, −5/4), unit
+  norm). Preparation: the normalized lattice sample of f_*(x/ℓ)u₊(x).
+- Width and time: ℓ = λL^{1/n}, λ > 0 fixed, and
+  m_L = ⌊(L/κ) log(√L/ℓ)⌋.
+- Observable: p_ex = ‖P_{I_L} W_L^{m_L} ψ_L‖², with I_L = [√L, 2√L] and
+  both spin components counted.
+- Scalar comparison: g_τ = 𝓕⁻¹[e^{iτpⁿ} f̂_*] with the inverse kernel
+  e^{−ipz}, τ_* = c_n λ⁻ⁿ/(nκ), and p_n(τ_*) = ∫₁² |g_{τ_*}(z)|² dz. Step 0
+  confirms the sign convention.
+
+## Predictions
+
+- **U1 (class theorem).** For every rule in C and every fixed λ > 0,
+  p_ex → p_n(τ_*).
+- **U2 (same horizon, different rule).** Two rules: V₀ as frozen in the
+  cubic gate, with profile t^{(a)}(y) = 3/8 + tanh(y)/16, and the same
+  factors with t^{(b)}(y) = 3/8 + y/(16√(1+y²)). The coins at y = 0 are
+  identical, so the horizon symbol, c₅ and κ = 1/2 are identical. The
+  off-horizon coefficients differ from third order in y (tanh y and
+  y/√(1+y²) differ at y³), and so do the frames, the cubic profile γ(y)
+  and the opposite branch. Prediction: equal limits at ℓ = L^{1/5}. U1
+  implies U2. U2 is listed so that a concrete pair can be checked or
+  refuted independently of the class proof.
+- **U3 (different c₅, rescaled).** V₀ and V₀^{(q)} = V₀ Q_h T4(B_q) Q_hᵀ,
+  with T0 = S_{B_q}, T_{j+1} = [S_X, T_j], B_q = (4/5)X + (3/5)Z
+  (q = 3/5, exact rationals). Expected horizon data, to be certified by
+  Step 0: c₃ = 0 and c₅^{(q)} = c₅ + 16q. The width is
+  λ_q = (c₅^{(q)}/c₅)^{1/5}, so both have τ_* = (2/5)c₅. Prediction:
+  equal limits. U3 tests the transfer across a structurally different
+  factor (larger Laurent degree, different c₇ and frame).
+- **U4 (order seven).** W = V_L Q_h T4 Q_hᵀ with q = −c₅/16 (the septic
+  construction) at ℓ = L^{1/7}: p_ex → p₇(c₇/(7κ)). This is an instance of
+  U1 with n = 7.
+
+## Ordered obligations
+
+**Summability criterion.** Over j < m_L, a per-step term of size w_j^{−p}
+sums to O(Lℓ^{−p}) = O(λ^{−p}L^{1−p/n}), which tends to zero iff p > n. A
+term of size L⁻¹w_j^{−p}, p > 0, sums to O(ℓ^{−p}). A term L⁻¹ with no
+decay sums to O(log L) and must be corrected (H_j-type primitive).
+
+0. **Step 0, exact (after authorization).** A permanent fail-closed
+   verifier under `scripts/`, with scope in `scripts/README.md` and exact
+   allowlist entries. It may import reviewed verifiers read-only.
+   1. For t^{(a)} and t^{(b)}: class conditions 1–3 with an exact gap
+      bound, and v′(0) = κ = 1/2 for both.
+   2. For V₀^{(q)}: c₁ = 0 slope, c₃ = 0, exact c₅^{(q)}, and the sign of
+      the scalar generator.
+   3. For W: the septic check promoted to a verifier (fresh file, not
+      the review check's bytes), with c₃ = c₅ = 0 and the c₇ enclosure.
+   4. τ_* for each instance from the dilation integral.
+   Stop the affected anchor if an item fails.
+1. **Lemma U-A, lower odd orders.** For 3 ≤ d < n odd, c_d(y) = O(|y|).
+   Weighted bound ‖x∂ₓ^d F_j‖ ≲ w_j^{1−d}, and a sum of O(ℓ^{1−d}).
+2. **Lemma U-B, corrected trajectory for general n.**
+   - Band lift of degree n − 1 with residual O(k^{n+1}), summing to
+     O(λ^{−n−1}L^{−1/n}).
+   - Route expansion at the exit site, keeping the two first-order
+     gradients (−v′/2 and the opposite-polarization source).
+   - Linearization |v(y) − κy| ≤ C y², no oddness of the profile
+     assumed, summing to O(W/L).
+   - Time-Taylor remainder.
+   All constants depend on the rule only through the class bounds.
+3. **Lemma U-C, opposite branch.** Mean-subtracted primitive with
+   auxiliary width M = L, using |v₋| ≥ g. Sum O(√(W/M)) = O(L^{−1/4}),
+   plus its temporal variation and freezing remainders, all o(1)
+   uniformly in C.
+4. **Endpoints.** Initial and final lift errors o(1); normalization;
+   probability from norm; Riemann sum on I_L with error O(W⁻¹).
+5. **Scalar limit.** Existence of p_n(τ_*). Separately, strict
+   positivity for every odd n ≥ 3 and every c_n ≠ 0: contour shift with
+   η of the sign of c_n, entire extension, and the identity principle.
+6. **Review.** Before any promotion, review by a family other than the
+   author's (Claude), with the user's permission, given the verifier,
+   the class proof and its dependence on the inherited A/B proof and the
+   unreviewed quintic transfer. Record hashes and actual scope.
+
+Order: Step 0, then U-A, U-B, U-C, endpoints, scalar limit. The stop rule
+applies lemma by lemma.
+
+## Verdicts
+
+- **PROVED_UNDER_FROZEN_CONTRACT** for U1 if p_ex → p_n(τ_*) is proved
+  for every rule in C. This implies PASS for U2, U3 and U4.
+- **PASS** per anchor (U2, U3, U4) if that statement is proved directly.
+- **COUNTEREXAMPLE_VERIFIED** if, for a rule in C or an anchor pair, an
+  order-one discrepancy with p_n(τ_*) is proved, or for U2 and U3 a
+  difference of limits.
+- **OPEN_AFTER_UNIVERSALITY_ANALYSIS** if a term remains whose sum does
+  not tend to zero and cannot be bounded on the detector. Record the
+  term, its scale, the class hypothesis it touches and the missing
+  inequality.
+- Separately, **POSITIVE_SCALAR_LIMIT** if p_n(τ_*) > 0 is proved for the
+  stated n and c_n.
+
+## Abandoning the line
+
+Separately from the verdicts:
+- COUNTEREXAMPLE_VERIFIED on U2 or U3 abandons "the leading horizon
+  coefficient determines the readout" in C (see Question).
+- If U1 fails only through one class hypothesis, record it. Do not
+  widen or narrow the class by numerics; a different class needs a new
+  charter.
+- If Step 0 fails, stop the affected anchor with no verdict.
+- No size sweep decides any of these limits. At L = 10⁶, L^{1/5} ≈ 16 and
+  L^{1/7} ≈ 7 sites.
+
+## What this draft does not cover
+
+- Internal dimension > 2, interacting rules, several horizons, other
+  witnesses or detectors.
+- λ → 0 or λ → ∞ with L, and crossovers between orders (e.g. U at
+  ℓ = L^{1/5}, the candidate cell of 8bb247b).
+- Any physical realization. Whether an analogue system realizes a
+  class-C readout is a separate question for a separate charter, after
+  this one closes.
+
+=== DOCUMENT 6: 2026-12-10--dispersive-horizon-leading-order-universality-endpoints-scalar-limit.md ===
+
+# Leading-order universality gate — endpoints and scalar limit
+
+Date: 2026-12-10. Gate:
+[`DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md`](../theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md),
+frozen at 8625fbb (obligations 4 and 5). Uses Step 0 (5a5f0e7),
+[U-A](2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md)
+(915c17e),
+[U-B](2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md)
+(2a2f847) and
+[U-C](2026-12-09--dispersive-horizon-leading-order-universality-lemma-UC.md)
+(00d4d68). Authorization: «Si» (2026-12-10), in answer to «¿Sigo con los
+extremos y el límite escalar?».
+
+**Author verdict: obligations 4 (endpoints) and 5 (scalar limit) PASS
+(candidate proofs), unreviewed.** Written by a Claude model. No
+computation; no new script. Every gate verdict below is an **author
+candidate**. None is assigned or promoted before obligation 6, review by
+another family.
+
+## Notation
+
+Fourier convention: f̂(p) = ∫e^{ipz}f(z)dz, with inverse
+g(z) = (2π)⁻¹∫e^{−ipz}ĝ(p)dp, so ‖g‖₂² = (2π)⁻¹‖ĝ‖₂². Under this
+convention ∂_z ↔ −ip and k = i∂ ↔ p. G_s = 𝓕⁻¹[e^{isp^n}f̂_*] satisfies
+∂_sG = i^{n+1}∂_z^nG, the sign Step 0 fixed.
+
+Put w_t = ℓe^{κt/L} and s_t = c_nℓ^{−n}(L/(nκ))(1 − e^{−nκt/L}). Then
+F_t = w_t^{−1/2}G_{s_t}(x/w_t) solves the scalar equation of U-B,
+∂_tF = −a∂F − (a′/2)F + i^{n+1}c_n∂ⁿF with a = κx/L. Proof: ẇ = (κ/L)w
+gives −(κ/2L)F − (κx/L)∂F from the dilation. The dispersive term needs
+ṡ = c_nw_t^{−n}, which holds. ‖F_t‖₂ = ‖f_*‖₂ = 1 for every t.
+
+At ℓ = λL^{1/n}, ℓ^{−n}L = λ^{−n}, so s_t = τ_*(1 − (ℓ/w_t)ⁿ) with
+τ_* = c_nλ^{−n}/(nκ). The sign of s_t is that of c_n, and |s_t| ≤ |τ_*|.
+(U-A writes 0 ≤ s_j ≤ τ_*, which is the case c_n > 0. The bounds of U-A
+and U-B use only |s| ≤ |τ_*|.)
+
+From m = ⌊(L/κ)log(√L/ℓ)⌋: w_m ∈ [√L e^{−κ/L}, √L]. So W = w_m = √L(1 + O(L⁻¹)).
+
+## Statement
+
+For every rule in C with horizon order n and every fixed λ > 0,
+
+  |p_ex − p_n(τ_*)| ≤ C (L^{−1/4} + L^{−1/n})   for L ≥ L₀,
+
+with C depending only on the class bounds, f_* and λ. In addition, for
+every odd n ≥ 3 and every real τ ≠ 0, p_n(τ) = ∫₁²|g_τ|² is finite and
+strictly positive. Since c_n ≠ 0 in C, τ_* ≠ 0.
+
+## Proof — endpoints (obligation 4)
+
+**E1. Initial state.** The protocol prepares the normalized lattice
+sample of f_*(x/ℓ)u₊(x). I read u₊(x) as u₊(x/L), the frame at the site.
+The other reading, u₊(0), differs by ‖u₊(x/L) − u₊(0)‖ ≤ C|x|/L on the
+support |x| ≤ 2ℓ. That costs O(ℓ/L) in norm and changes nothing below.
+
+So ψ_L = N_L⁻¹(u₊F_0)|_ℤ, with F_0 = ℓ^{−1/2}f_*(x/ℓ) and
+N_L = ‖F_0|_ℤ‖ (u₊ is a real unit vector).
+- **Normalization.** For h = |F_0|², |Σ_{x∈ℤ}h(x) − ∫h| ≤ ∫|h′|
+  ≤ 2‖F_0‖‖F_0′‖ = O(ℓ⁻¹). So |N_L² − 1| = O(ℓ⁻¹) and, for large L,
+  ‖ψ_L − (u₊F_0)|_ℤ‖ = |1 − N_L| ≤ |1 − N_L²| = O(ℓ⁻¹).
+- **Lift.** QF_0 − u₊F_0 = Σ_{a=1}^{n−1}P_a(x/L)(i∂)^aF_0. By the cell
+  inequality, each term is O(ℓ^{−a}) in lattice norm.
+- **Corrector.** ‖u₋H_0‖_lat = O(L^{−1/2}ℓ^{1/2}) (U-C).
+
+Hence ‖ψ_L − Φ_0‖_lat = O(ℓ⁻¹ + L^{−1/2}ℓ^{1/2} + ℓ/L).
+
+**E2. Telescoping by unitarity.** W_L is unitary on ℓ²(ℤ) ⊗ ℂ². Every Φ_j
+is in ℓ² by the cell inequality. Then
+
+  W_L^mψ_L − Φ_m = W_L^m(ψ_L − Φ_0) + Σ_{j<m}W_L^{m−1−j}(W_LΦ_j − Φ_{j+1}),
+
+so ‖W_L^mψ_L − Φ_m‖ ≤ ‖ψ_L − Φ_0‖ + Σ_{j<m}‖Φ_{j+1} − W_LΦ_j‖. By E1 and
+U-C, this is O(L^{−1/4} + L^{−1/n}).
+
+**E3. Final state.** Φ_m − (u₊F_m)|_ℤ = Σ_{a≥1}P_a(i∂)^aF_m + u₋H_m.
+The first part is O(W⁻¹) = O(L^{−1/2}) in lattice norm. The second is
+O(L^{−1/4}) (U-C). So ‖W_L^mψ_L − (u₊F_m)|_ℤ‖ = O(L^{−1/4} + L^{−1/n}).
+
+**E4. From norm to probability.** For any vectors φ, χ and any
+orthogonal projector P,
+|‖Pφ‖² − ‖Pχ‖²| ≤ (‖φ‖ + ‖χ‖)‖φ − χ‖. Take φ = W_L^mψ_L (norm 1),
+χ = (u₊F_m)|_ℤ (norm 1 + o(1) by E3), and P = P_{I_L}, which counts both
+spin components. Since u₊ is a unit vector,
+
+  |p_ex − Σ_{x∈ℤ∩I_L}|F_m(x)|²| ≤ 3‖φ − χ‖   for large L.
+
+**E5. Riemann sum on the window.** Let h = |F_m|² on [√L, 2√L].
+- **Sum to integral.** |Σ_{x∈ℤ∩[A,B]}h(x) − ∫_A^Bh| ≤ ∫|h′| + 2 sup|h|.
+  Here sup|h| ≤ w_m⁻¹ sup|G_{s_m}|² ≤ w_m⁻¹((2π)⁻¹‖f̂_*‖₁)², and
+  ∫|h′| ≤ 2‖F_m‖‖F_m′‖ = 2w_m⁻¹‖G_{s_m}′‖₂ ≲ w_m⁻¹, uniformly in s.
+  Error O(W⁻¹).
+- **Rescaling.** ∫_{√L}^{2√L}|F_m|²dx = ∫_{√L/w_m}^{2√L/w_m}|G_{s_m}|²dz.
+  The endpoints differ from 1 and 2 by O(L⁻¹), so replacing them costs
+  sup|G|²·O(L⁻¹).
+- **Time.** ‖G_{s_m} − G_{τ_*}‖₂ ≤ (2π)^{−1/2}|s_m − τ_*|‖p^nf̂_*‖₂, and
+  |s_m − τ_*| = |τ_*|(ℓ/w_m)ⁿ = O(λⁿL^{1−n/2}). By the same inequality as
+  E4 with P = 1_{[1,2]}, the change in ∫₁²|G|² is at most twice this.
+
+So |Σ_{x∈ℤ∩I_L}|F_m(x)|² − p_n(τ_*)| = O(L^{−1/2} + L^{1−n/2}).
+
+**E6. Total.** Collect E1–E5. ℓ⁻¹ = O(L^{−1/n}); L^{−1/2}ℓ^{1/2} =
+O(L^{−1/2+1/(2n)}); ℓ/L, W⁻¹ and L^{1−n/2} are O(L^{−1/2}) for n ≥ 3. All
+are bounded by L^{−1/4} + L^{−1/n}. ∎ (endpoints)
+
+## Proof — scalar limit (obligation 5)
+
+**S1. Existence.** g_τ ∈ L²(ℝ) with ‖g_τ‖₂ = ‖f_*‖₂ = 1, so
+p_n(τ) = ∫₁²|g_τ|² ∈ [0, 1] exists for every real τ.
+
+**S2. Paley–Wiener bound.** supp f_* ⊂ [−A, A] with A = 7/4, and
+f_* ∈ C_c^∞. So f̂_* extends to an entire function, and integrating by
+parts N times gives |f̂_*(ζ)| ≤ C_N(1 + |ζ|)^{−N}e^{A|Im ζ|} for all ζ ∈ ℂ.
+
+**S3. Contour shift.** Fix τ ≠ 0 and choose σ ≠ 0 with the sign of τ, so
+τσ > 0. The sign of τ_* is the sign of c_n. For p real,
+
+  Re[iτ(p + iσ)ⁿ] = −τ Im(p + iσ)ⁿ = −τσ(n p^{n−1} + Σ_{odd k≥3}(…)p^{n−k}σ^{k−1}).
+
+n is odd, so n − 1 is even and np^{n−1} ≥ 0 for both signs of p. Hence
+Re[iτ(p + iσ)ⁿ] ≤ −½|τσ|n p^{n−1} + C_σ. For n even this would fail: the
+leading term would change sign with p.
+
+Define, for z ∈ ℂ,
+
+  g̃_τ(z) = (2π)⁻¹∫_ℝ e^{−i(p+iσ)z}e^{iτ(p+iσ)ⁿ}f̂_*(p + iσ)dp.
+
+|e^{−i(p+iσ)z}| = e^{p Im z + σ Re z}. Since n − 1 ≥ 2, the factor
+exp(−½|τσ|n p^{n−1}) beats e^{p|Im z|} for every z. The integral therefore
+converges absolutely and locally uniformly on ℂ, and g̃_τ is entire.
+
+**S4. Equality on ℝ.** For real z, integrate the analytic integrand over
+the rectangle with corners ±P and ±P + iσ. On the vertical sides
+ζ = ±P + iu, with u between 0 and σ:
+- Re[iτζⁿ] = −τu(nP^{n−1} + O(P^{n−3})) ≤ C for large P, since τu ≥ 0;
+- |e^{−iζz}| = e^{uz} is bounded;
+- |f̂_*(ζ)| ≤ C_N P^{−N}e^{A|σ|} → 0.
+
+So the vertical sides vanish as P → ∞, and g̃_τ = g_τ on ℝ.
+
+**S5. Positivity.** g_τ is the restriction to ℝ of a nonzero entire
+function (nonzero since ‖g_τ‖₂ = 1). Its real zeros are isolated, so it
+vanishes at only finitely many points of [1, 2]. Hence
+p_n(τ) = ∫₁²|g_τ|² > 0. ∎ (scalar limit)
+
+At τ = 0, g_0 = f_* is supported in (−7/4, −5/4) and p_n(0) = 0. The
+proof needs τ ≠ 0, which in C is c_n ≠ 0. S1–S5 give no numerical value
+of p_n(τ_*) and no bound on it from below.
+
+## Consequences (author candidates, not assigned)
+
+These follow if U-A, U-B, U-C and this report all survive review.
+
+- **U1 → candidate PROVED_UNDER_FROZEN_CONTRACT.** For every rule in C
+  and fixed λ > 0, p_ex → p_n(τ_*), at rate O(L^{−1/4} + L^{−1/n}).
+- **POSITIVE_SCALAR_LIMIT → candidate.** For every odd n ≥ 3, every
+  c_n ≠ 0 and every λ > 0.
+- **Anchors.** Class membership comes from Step 0, plus one deduction.
+  Step 0 certified conditions 1–4 at the levels it states. 0.1 covers
+  conditions 1–3 for both profiles, inherited exactly by V₀^{(q)} and W
+  because the added factors have no k¹ term. 0.2 and 0.3 cover
+  condition 4 for n = 5 and n = 7.
+
+  Condition 5 is not a Step 0 item. It follows because the coin entries
+  √t and √(1 − t) are smooth functions of tanh y or y/√(1+y²) with
+  t ∈ (5/16, 7/16), away from 0 and 1, so all their y-derivatives are
+  bounded. Given that:
+  - **U2:** both rules → p₅(τ_*) with the same τ_*, so the limits are
+    equal;
+  - **U3:** both rules have τ_* = (2/5)c₅, so the limits are equal;
+  - **U4:** p_ex → p₇(2c₇/7).
+
+  The abandonment criterion (a proved difference for U2 or U3) is not
+  met.
+- NOVELTY = OPEN. The scaling with the dispersive order is prior art
+  (Coutant–Parentani–Finazzi 2012). The candidate content is a rigorous
+  discrete class statement.
+
+## Where the chain is thinnest (for the reviewer)
+
+The author's own reading, not a review:
+1. **U-B, step 2(i).** The truncated symbol [M_yP]_{≤n} is used on the
+   whole line through Taylor remainders at bounded shifts, with no
+   spectral localization of F_j. Check that no remainder hides a factor
+   that does not decay with w_j.
+2. **U-C, step 3.** The walk acts on a corrector of width M = L, expanded
+   to first order only. Check that the O(sup‖H″‖) remainder and the new
+   u₊ source are as small as claimed.
+3. **U-B, step 3.** The identity B + Bᵀ = −∂_yA₀ is derived from an
+   O(L⁻¹) expansion of W_L*W_L. Check the route bookkeeping of
+   (W_L*ψ)(x) = Σ_dK_d(x−d)†ψ(x−d).
+4. **Weighted bounds for c_n < 0.** U-A states 0 ≤ s ≤ τ_*. The bounds use
+   only |s| ≤ |τ_*|, as noted above.
+
+## Scope
+
+- With this report, obligations 0–5 of the gate have author candidates.
+  Obligation 6 (cross-family review, with the user's permission and
+  choice of reviewer) is open. Nothing is promoted.
+- The rate holds at fixed λ. No statement for λ → 0 or λ → ∞ with L
+  (excluded by the gate).
+- Dependence: Step 0, U-A, U-B, U-C. No use of the unreviewed quintic
+  transfer or the A/B proof.
+
+codex
+| Unidad | Veredicto |
+| --- | --- |
+| R-A1 | PASS |
+| R-A2 | PASS |
+| R-A3 | PASS |
+| R-B1 | PASS |
+| R-B2 | PASS |
+| R-C1 | PASS |
+| R-C2 | PASS |
+| Lema U-A (reparado) | PASS |
+| Lema U-B (reparado) | PASS |
+| Lema U-C (reparado) | PASS |
+
+Los PASS de U-B y U-C corresponden a sus enunciados reparados: **para cada regla fija, con constantes que pueden depender de las normas locales \(\Lambda_k\)**. No resuelven el cumplimiento de las cláusulas de uniformidad del contrato. Examino esa diferencia por separado al final.
+
+Revisión realizada únicamente sobre los textos adjuntos. No he comprobado hashes ni commits.
+
+**1. Reparaciones locales: R-A1, R-A2, R-B2, R-C1 y R-C2.**
+
+En U-A, punto 5, la suma está correctamente restringida a \(d\ge2\):
+\[
+L^{-1}\sum_{j<m}w_j^{1-d}
+\le
+\frac{L^{-1}\ell^{1-d}}{1-e^{-(d-1)\kappa/L}}
+=O(\ell^{1-d}).
+\]
+La comprobación directa del caso excluido da
+\[
+L^{-1}\sum_{j<m}1
+=\frac1\kappa\left[\left(\frac12-\frac1n\right)\log L-\log\lambda\right]
++O(L^{-1}),
+\]
+como ahora reconoce el documento.
+
+U-B, paso 2(i), utiliza esa suma exclusivamente con \(q\ge2\). En el paso 2(ii) aparece \(L^{-1}w_j^{-a}\), \(a\ge1\), que también tiene decaimiento geométrico. No encuentro una utilización encubierta del caso \(d=1\).
+
+Las cotas reparadas de U-A y U-B usan \(|s|\le|\tau_*|\). En particular, el término de U-A, punto 3, es ahora \(n|s|\), y las derivadas superiores del multiplicador \(e^{isp^n}\) producen polinomios en \(s\) que se acotan mediante potencias de \(|s|\). Ninguna estimación posterior exige \(s\ge0\). Las referencias al intervalo antiguo en el documento 6 son comentarios desactualizados sobre U-A; no aparecen como hipótesis en las pruebas reparadas.
+
+Para R-C1, de \(\rho\ge0\) y \(\int\rho=1\) se obtiene \(0\le R_M\le1\), luego \(|K|\le1\). Además,
+\[
+\operatorname{supp}K(\cdot,z)
+\subseteq[\min(z,-M),\max(z,M)].
+\]
+La longitud de ese intervalo es \(2M\) si \(|z|\le M\), y \(M+|z|\) si \(|z|>M\). En ambos casos es como máximo \(2M+|z|\). Por tanto,
+\[
+\|K(\cdot,z)\|_2\le\sqrt{2M+|z|}.
+\]
+Quedan corregidas tanto la cota puntual como la cota integral.
+
+Para R-C2, escribiendo \(b=g/v_-\), la fórmula de Leibniz es correcta:
+\[
+\partial^{q-1}h_j
+=
+L^{-1}\sum_{r=0}^{q-1}
+\binom{q-1}{r}L^{-r}b^{(r)}(x/L)
+\partial^{q-1-r}F_j.
+\]
+Cada término tiene norma acotada por
+\[
+C_qL^{-1-r}w_j^{1-q+r}
+=C_qL^{-1}w_j^{1-q}(w_j/L)^r.
+\]
+Como \(w_j\le W\le L\), la suma finita queda absorbida por \(C_qL^{-1}w_j^{1-q}\). La misma comprobación con una derivada adicional permite el muestreo. En particular, el término \(L^{-2}b'F_j\) de \(H_j''\) ya está contabilizado.
+
+**2. R-A3: derivadas en \(y\) sin cotas de derivadas de monedas.**
+
+El argumento funciona.
+
+Para \(m\ge1\), \(M_y(0)=I\) implica \(\partial_y^mM_y(0)=0\). Así,
+\[
+\partial_y^mA_y(k)=\frac{\partial_y^mM_y(k)}{ik}
+\]
+tiene singularidad removible en cero. Aplicando el principio del máximo —a las formas escalares de esta matriz— resulta
+\[
+\sup_{y,\ |k|\le r_0}\|\partial_y^mA_y(k)\|
+\le D_m/r_0.
+\]
+Para \(m=0\) se utiliza \(M_y-I\); la cota correspondiente ya está disponible en el primer párrafo de U-A.
+
+La formulación de la condición 5 permite la lectura empleada en U-A. Además, **no es necesario introducir como hipótesis adicional cotas complejas de las derivadas** si se interpreta que las cotas se dan inicialmente para \(k\) real cerca de cero. En esta clase,
+\[
+M_y(k)=\sum_{d=-R}^R B_d(y)e^{-idk}.
+\]
+Evaluando en \(2R+1\) puntos reales fijos y distintos de ese entorno, una matriz de Vandermonde invertible recupera cada \(\partial_y^mB_d(y)\) a partir de las \(\partial_y^mM_y(k_\nu)\). Sus cotas proporcionan, a su vez, cotas en cualquier disco complejo fijo, mediante \(|e^{-idk}|\le e^{R|\operatorname{Im}k|}\). Esta deducción usa el grado finito y las cotas del símbolo, no las derivadas de sus factores.
+
+Con el radio y \(\delta\) indicados,
+\[
+\|A_{y'}(k)-A_y(0)\|
+\le C_1|k|+\frac{D_1}{r_0}|y'-y|
+<g/4.
+\]
+Sobre \(\Gamma_y\), el resolvente de la matriz normal \(A_y(0)\) está acotado por \(2/g\); la serie de Neumann da \(4/g\) para \(A_{y'}(k)\). En \(k=0\), la perturbación desplaza cada autovalor como máximo \(g/8\): \(v(y')\) queda dentro del círculo y \(v_-(y')\) fuera. Para \(k\) complejo pequeño, la proyección conserva rango uno.
+
+Mantener ese contorno fijo permite diferenciar el resolvente repetidamente. Se obtienen cotas uniformes de las derivadas en \(y\) de \(P\) y \(\mu\). Conservando también la reducción del radio que garantiza \(|k\mu|<1/2\), se obtienen las de \(\Omega_+\); Cauchy proporciona las de \(c_d\).
+
+He comprobado también el paso que U-B necesita para el lift. La proyección real \(P(y,0)\) admite sobre \(\mathbb R\) un vector unitario real suave con derivadas acotadas: su derivada satisface \(u_+'=P' u_+\), y las derivadas superiores se controlan iterando. El autovector normalizado puede construirse como
+\[
+p(y,k)=
+\frac{P(y,k)u_+(y)}
+{\langle u_+(y),P(y,k)u_+(y)\rangle}.
+\]
+El denominador está uniformemente cerca de uno al reducir el radio. Por tanto, los coeficientes del lift y sus derivadas también quedan controlados sin \(\Lambda_k\).
+
+**3. R-B1: localización y aplicación a U-C.**
+
+**Región interior.** Con la cota de desplazamientos de las rutas utilizada en el paso 0,
+\[
+|x|\le2L,\quad |r|\le R,\quad L\ge R
+\quad\Longrightarrow\quad
+|(x+r)/L|\le3.
+\]
+Todos los segmentos empleados en el Taylor de las monedas permanecen asimismo en \([-3,3]\). Las expansiones de rutas tienen allí constantes finitas dependientes de \(\Lambda_k\).
+
+Los restos espaciales de los pasos 1–5 son identidades o estimaciones puntuales, con coeficientes acotados, aplicadas a derivadas de \(F_j\) en desplazamientos acotados. Los restos temporales son integrales de expresiones de esa misma naturaleza. Restringir la norma al interior conserva las cotas. No se diferencia el indicador del interior: el muestreo se aplica a las funciones suaves que dominan cada término. Por ello no aparece un término de frontera.
+
+**Región exterior.** Cada producto de una ruta tiene norma como máximo uno, por ser producto de monedas ortogonales y proyectores. Sumando las rutas,
+\[
+\|K_d(x)\|\le N_{\mathrm{rutas}}
+\]
+globalmente, sin derivadas. La constante depende del número de factores y rutas; no de las derivadas de las monedas.
+
+La estimación exterior también incluye la derivada necesaria para muestrear. Para \(h=\theta(x/L)\partial^aF_j\),
+\[
+\|h\|_2\lesssim L^{-N}w_j^{N-a},\qquad
+\|h'\|_2\lesssim
+L^{-N}w_j^{N-a}(L^{-1}+w_j^{-1}).
+\]
+La segunda cota sigue aplicando la misma estimación de colas al término con \(\theta'\) y al término con \(\partial^{a+1}F_j\). Como \(w_j\ge1\) para \(L\) grande, la desigualdad de celda conserva la escala. Los coeficientes \(P_a\) se acotan puntualmente; no es necesario diferenciarlos para este paso.
+
+Esto prueba
+\[
+\|\mathbf1_{|x|>2L}D_j\|_{\rm lat}
+\lesssim (w_j/L)^N,
+\]
+incluyendo \(F_{j+1}\), pues \(w_{j+1}/w_j=e^{\kappa/L}\). Para \(N>0\),
+\[
+\sum_{j<m}(w_j/L)^N
+\lesssim L^{1-N}W^N
+=O(L^{1-N/2}).
+\]
+Con \(N=4\), el coste es \(O(L^{-1})\).
+
+**Fuente e identidad de unitaridad.** En el anillo \(L<|x|\le2L\), \(g_0\) está acotada por constantes locales. Por tanto,
+\[
+\|L^{-1}(1-\chi)g_0u_-F_j\|_{\rm lat}
+\lesssim L^{-1}(w_j/L)^N.
+\]
+Su suma es \(O(L^{-N/2})\), en particular \(o(1)\). Fuera del interior no hace falta estimar \(g_0\): allí se acota directamente el defecto exacto.
+
+He vuelto a comprobar los signos del adjunto. Su coeficiente de orden \(L^{-1}\) es
+\[
+A_0\partial_y+\partial_yA_0+B^\dagger,
+\]
+mientras que el de \(W_L\) es \(-A_0\partial_y+B\). La unitaridad implica puntualmente
+\[
+B+B^\dagger=-\partial_yA_0.
+\]
+Como \(B\) es real y el marco es real y unitario,
+\[
+\langle u_+,(B-A_0\partial_y)u_+\rangle
+=-\tfrac12\partial_yv.
+\]
+Es una identidad exacta del **coeficiente de primer orden**, válida en todo \(y\); no afirma que la expansión completa carezca de restos. La parte antisimétrica de \(B\) sigue sin estar controlada por esta identidad.
+
+**Prueba con \(D_L\).** Para \(C_A(y)=R(Ay^2)\),
+\[
+D_L\psi(x)=R(-2Ay/L-A/L^2)\psi(x).
+\]
+Su símbolo congelado es \(I\), y su coeficiente de primer orden es \(-2AyJ\). En cualquier intervalo fijo \(|y|\le3\), el resto es \(O_A(L^{-2})\), y todas las derivadas de las monedas están acotadas para cada \(A\) fijo. Fuera se utiliza la cota de norma uno del operador multiplicativo.
+
+Así, la reparación cubre \(D_LW_L^{(0)}\) para cada \(A\) fijo. La fuente pasa a
+\[
+g^{(A)}=\chi(g_0-2Ay)
+\]
+con la orientación \(u_-=Ju_+\). Sus constantes pueden crecer con \(A\), pero todos los errores sumados siguen tendiendo a cero para ese \(A\) fijo. La construcción ya no refuta la prueba localizada.
+
+**Corrector de U-C.** El soporte de \(h_j\) está contenido en \([-2L,2L]\). El de \(\rho_M\), con \(M=L\), está en \([-L,L]\). Además,
+\[
+\int(h_j-a_j\rho_M)=0.
+\]
+Por ello \(H_j\) se anula tanto a la izquierda de \(-2L\) como a la derecha de \(2L\). Es suave; no se introduce un corte discontinuo.
+
+En consecuencia,
+\[
+\operatorname{supp}W_L(u_-H_j)\subseteq[-2L-R,2L+R].
+\]
+Las monedas relevantes se evalúan en \(|x'|\le2L+2R\), que implica \(|x'/L|\le3\) si \(L\ge2R\). Esto cubre el paso 3 de U-C con constantes locales. Los restos integrales de Taylor también quedan confinados a esa región ampliada.
+
+Finalmente, la localización no deja un término nuevo \(L^{-1}\) sin decaimiento. No se ha truncado \(QF_j\), por lo que no aparece un conmutador del walk con un corte de ese estado. Las derivadas del corte de la fuente entran en \(b=g/v_-\) y llevan los factores \(L^{-r}\) contabilizados en R-C2. En particular,
+\[
+\sum_j L^{-1}\|H_j\|_{\rm lat}
+\lesssim L^{-1}\sqrt{MW}=O(L^{-1/4}),
+\]
+y
+\[
+\sum_j L^{-1}\|H_j'\|_{\rm lat}
+=O(L^{-1}\log L).
+\]
+La fuente principal se cancela exactamente mediante \(v_-H_j'\). No encuentro otro sumando constante de orden \(L^{-1}\).
+
+**4. Dependencia de constantes y texto del contrato.**
+
+La descripción de la familia \(D_L\) es correcta, con la orientación del marco indicada arriba. Al variar \(A\), permanecen fijos el símbolo congelado, sus cotas, los datos espectrales y el número de factores de la familia. Sin embargo,
+\[
+B^{(A)}=B^{(0)}-2AyJ,\qquad
+g_0^{(A)}=g_0^{(0)}-2Ay.
+\]
+En cualquier intervalo fijo que contenga puntos distintos de cero, estas fuentes no admiten una cota independiente de \(A\). También la fuente truncada \(\chi g_0^{(A)}\) crece con \(A\). Esto demuestra que las cotas del símbolo congelado no determinan ni acotan uniformemente esa fuente. **No demuestra que sea imposible obtener la convergencia mediante otra prueba con estimaciones uniformes.**
+
+Los cuantificadores deben distinguirse:
+
+- **U1** dice «para toda regla en C y todo \(\lambda>0\) fijo». Exige un límite para cada regla; no enuncia convergencia uniforme respecto de la regla.
+- **La obligación 2** exige explícitamente que todas las constantes dependan de la regla solo mediante las cotas de clase.
+- **La obligación 3** añade expresamente que los restos sean \(o(1)\) «uniformly in C».
+
+La prueba reparada proporciona estimaciones de la forma
+\[
+C_{\mathcal C,\Lambda,\lambda,f_*}
+\bigl(L^{-1/4}+L^{-1/n}\bigr),
+\]
+con constantes finitas para cada regla fija. No proporciona una constante controlada únicamente por las cotas de clase ni una estimación uniforme sobre familias con esas cotas fijas y \(\Lambda_k\) no acotadas.
+
+Por la misma razón, el documento 6 puede consumir los errores reparados **con dependencia adicional en \(\Lambda_k\)**; su afirmación de dependencia exclusiva en cotas de clase no se obtiene de estos lemas reparados. Esto identifica exactamente qué exige el texto y qué entrega la prueba, sin decidir el cumplimiento de las obligaciones contractuales.
+tokens used
+44,229
+| Unidad | Veredicto |
+| --- | --- |
+| R-A1 | PASS |
+| R-A2 | PASS |
+| R-A3 | PASS |
+| R-B1 | PASS |
+| R-B2 | PASS |
+| R-C1 | PASS |
+| R-C2 | PASS |
+| Lema U-A (reparado) | PASS |
+| Lema U-B (reparado) | PASS |
+| Lema U-C (reparado) | PASS |
+
+Los PASS de U-B y U-C corresponden a sus enunciados reparados: **para cada regla fija, con constantes que pueden depender de las normas locales \(\Lambda_k\)**. No resuelven el cumplimiento de las cláusulas de uniformidad del contrato. Examino esa diferencia por separado al final.
+
+Revisión realizada únicamente sobre los textos adjuntos. No he comprobado hashes ni commits.
+
+**1. Reparaciones locales: R-A1, R-A2, R-B2, R-C1 y R-C2.**
+
+En U-A, punto 5, la suma está correctamente restringida a \(d\ge2\):
+\[
+L^{-1}\sum_{j<m}w_j^{1-d}
+\le
+\frac{L^{-1}\ell^{1-d}}{1-e^{-(d-1)\kappa/L}}
+=O(\ell^{1-d}).
+\]
+La comprobación directa del caso excluido da
+\[
+L^{-1}\sum_{j<m}1
+=\frac1\kappa\left[\left(\frac12-\frac1n\right)\log L-\log\lambda\right]
++O(L^{-1}),
+\]
+como ahora reconoce el documento.
+
+U-B, paso 2(i), utiliza esa suma exclusivamente con \(q\ge2\). En el paso 2(ii) aparece \(L^{-1}w_j^{-a}\), \(a\ge1\), que también tiene decaimiento geométrico. No encuentro una utilización encubierta del caso \(d=1\).
+
+Las cotas reparadas de U-A y U-B usan \(|s|\le|\tau_*|\). En particular, el término de U-A, punto 3, es ahora \(n|s|\), y las derivadas superiores del multiplicador \(e^{isp^n}\) producen polinomios en \(s\) que se acotan mediante potencias de \(|s|\). Ninguna estimación posterior exige \(s\ge0\). Las referencias al intervalo antiguo en el documento 6 son comentarios desactualizados sobre U-A; no aparecen como hipótesis en las pruebas reparadas.
+
+Para R-C1, de \(\rho\ge0\) y \(\int\rho=1\) se obtiene \(0\le R_M\le1\), luego \(|K|\le1\). Además,
+\[
+\operatorname{supp}K(\cdot,z)
+\subseteq[\min(z,-M),\max(z,M)].
+\]
+La longitud de ese intervalo es \(2M\) si \(|z|\le M\), y \(M+|z|\) si \(|z|>M\). En ambos casos es como máximo \(2M+|z|\). Por tanto,
+\[
+\|K(\cdot,z)\|_2\le\sqrt{2M+|z|}.
+\]
+Quedan corregidas tanto la cota puntual como la cota integral.
+
+Para R-C2, escribiendo \(b=g/v_-\), la fórmula de Leibniz es correcta:
+\[
+\partial^{q-1}h_j
+=
+L^{-1}\sum_{r=0}^{q-1}
+\binom{q-1}{r}L^{-r}b^{(r)}(x/L)
+\partial^{q-1-r}F_j.
+\]
+Cada término tiene norma acotada por
+\[
+C_qL^{-1-r}w_j^{1-q+r}
+=C_qL^{-1}w_j^{1-q}(w_j/L)^r.
+\]
+Como \(w_j\le W\le L\), la suma finita queda absorbida por \(C_qL^{-1}w_j^{1-q}\). La misma comprobación con una derivada adicional permite el muestreo. En particular, el término \(L^{-2}b'F_j\) de \(H_j''\) ya está contabilizado.
+
+**2. R-A3: derivadas en \(y\) sin cotas de derivadas de monedas.**
+
+El argumento funciona.
+
+Para \(m\ge1\), \(M_y(0)=I\) implica \(\partial_y^mM_y(0)=0\). Así,
+\[
+\partial_y^mA_y(k)=\frac{\partial_y^mM_y(k)}{ik}
+\]
+tiene singularidad removible en cero. Aplicando el principio del máximo —a las formas escalares de esta matriz— resulta
+\[
+\sup_{y,\ |k|\le r_0}\|\partial_y^mA_y(k)\|
+\le D_m/r_0.
+\]
+Para \(m=0\) se utiliza \(M_y-I\); la cota correspondiente ya está disponible en el primer párrafo de U-A.
+
+La formulación de la condición 5 permite la lectura empleada en U-A. Además, **no es necesario introducir como hipótesis adicional cotas complejas de las derivadas** si se interpreta que las cotas se dan inicialmente para \(k\) real cerca de cero. En esta clase,
+\[
+M_y(k)=\sum_{d=-R}^R B_d(y)e^{-idk}.
+\]
+Evaluando en \(2R+1\) puntos reales fijos y distintos de ese entorno, una matriz de Vandermonde invertible recupera cada \(\partial_y^mB_d(y)\) a partir de las \(\partial_y^mM_y(k_\nu)\). Sus cotas proporcionan, a su vez, cotas en cualquier disco complejo fijo, mediante \(|e^{-idk}|\le e^{R|\operatorname{Im}k|}\). Esta deducción usa el grado finito y las cotas del símbolo, no las derivadas de sus factores.
+
+Con el radio y \(\delta\) indicados,
+\[
+\|A_{y'}(k)-A_y(0)\|
+\le C_1|k|+\frac{D_1}{r_0}|y'-y|
+<g/4.
+\]
+Sobre \(\Gamma_y\), el resolvente de la matriz normal \(A_y(0)\) está acotado por \(2/g\); la serie de Neumann da \(4/g\) para \(A_{y'}(k)\). En \(k=0\), la perturbación desplaza cada autovalor como máximo \(g/8\): \(v(y')\) queda dentro del círculo y \(v_-(y')\) fuera. Para \(k\) complejo pequeño, la proyección conserva rango uno.
+
+Mantener ese contorno fijo permite diferenciar el resolvente repetidamente. Se obtienen cotas uniformes de las derivadas en \(y\) de \(P\) y \(\mu\). Conservando también la reducción del radio que garantiza \(|k\mu|<1/2\), se obtienen las de \(\Omega_+\); Cauchy proporciona las de \(c_d\).
+
+He comprobado también el paso que U-B necesita para el lift. La proyección real \(P(y,0)\) admite sobre \(\mathbb R\) un vector unitario real suave con derivadas acotadas: su derivada satisface \(u_+'=P' u_+\), y las derivadas superiores se controlan iterando. El autovector normalizado puede construirse como
+\[
+p(y,k)=
+\frac{P(y,k)u_+(y)}
+{\langle u_+(y),P(y,k)u_+(y)\rangle}.
+\]
+El denominador está uniformemente cerca de uno al reducir el radio. Por tanto, los coeficientes del lift y sus derivadas también quedan controlados sin \(\Lambda_k\).
+
+**3. R-B1: localización y aplicación a U-C.**
+
+**Región interior.** Con la cota de desplazamientos de las rutas utilizada en el paso 0,
+\[
+|x|\le2L,\quad |r|\le R,\quad L\ge R
+\quad\Longrightarrow\quad
+|(x+r)/L|\le3.
+\]
+Todos los segmentos empleados en el Taylor de las monedas permanecen asimismo en \([-3,3]\). Las expansiones de rutas tienen allí constantes finitas dependientes de \(\Lambda_k\).
+
+Los restos espaciales de los pasos 1–5 son identidades o estimaciones puntuales, con coeficientes acotados, aplicadas a derivadas de \(F_j\) en desplazamientos acotados. Los restos temporales son integrales de expresiones de esa misma naturaleza. Restringir la norma al interior conserva las cotas. No se diferencia el indicador del interior: el muestreo se aplica a las funciones suaves que dominan cada término. Por ello no aparece un término de frontera.
+
+**Región exterior.** Cada producto de una ruta tiene norma como máximo uno, por ser producto de monedas ortogonales y proyectores. Sumando las rutas,
+\[
+\|K_d(x)\|\le N_{\mathrm{rutas}}
+\]
+globalmente, sin derivadas. La constante depende del número de factores y rutas; no de las derivadas de las monedas.
+
+La estimación exterior también incluye la derivada necesaria para muestrear. Para \(h=\theta(x/L)\partial^aF_j\),
+\[
+\|h\|_2\lesssim L^{-N}w_j^{N-a},\qquad
+\|h'\|_2\lesssim
+L^{-N}w_j^{N-a}(L^{-1}+w_j^{-1}).
+\]
+La segunda cota sigue aplicando la misma estimación de colas al término con \(\theta'\) y al término con \(\partial^{a+1}F_j\). Como \(w_j\ge1\) para \(L\) grande, la desigualdad de celda conserva la escala. Los coeficientes \(P_a\) se acotan puntualmente; no es necesario diferenciarlos para este paso.
+
+Esto prueba
+\[
+\|\mathbf1_{|x|>2L}D_j\|_{\rm lat}
+\lesssim (w_j/L)^N,
+\]
+incluyendo \(F_{j+1}\), pues \(w_{j+1}/w_j=e^{\kappa/L}\). Para \(N>0\),
+\[
+\sum_{j<m}(w_j/L)^N
+\lesssim L^{1-N}W^N
+=O(L^{1-N/2}).
+\]
+Con \(N=4\), el coste es \(O(L^{-1})\).
+
+**Fuente e identidad de unitaridad.** En el anillo \(L<|x|\le2L\), \(g_0\) está acotada por constantes locales. Por tanto,
+\[
+\|L^{-1}(1-\chi)g_0u_-F_j\|_{\rm lat}
+\lesssim L^{-1}(w_j/L)^N.
+\]
+Su suma es \(O(L^{-N/2})\), en particular \(o(1)\). Fuera del interior no hace falta estimar \(g_0\): allí se acota directamente el defecto exacto.
+
+He vuelto a comprobar los signos del adjunto. Su coeficiente de orden \(L^{-1}\) es
+\[
+A_0\partial_y+\partial_yA_0+B^\dagger,
+\]
+mientras que el de \(W_L\) es \(-A_0\partial_y+B\). La unitaridad implica puntualmente
+\[
+B+B^\dagger=-\partial_yA_0.
+\]
+Como \(B\) es real y el marco es real y unitario,
+\[
+\langle u_+,(B-A_0\partial_y)u_+\rangle
+=-\tfrac12\partial_yv.
+\]
+Es una identidad exacta del **coeficiente de primer orden**, válida en todo \(y\); no afirma que la expansión completa carezca de restos. La parte antisimétrica de \(B\) sigue sin estar controlada por esta identidad.
+
+**Prueba con \(D_L\).** Para \(C_A(y)=R(Ay^2)\),
+\[
+D_L\psi(x)=R(-2Ay/L-A/L^2)\psi(x).
+\]
+Su símbolo congelado es \(I\), y su coeficiente de primer orden es \(-2AyJ\). En cualquier intervalo fijo \(|y|\le3\), el resto es \(O_A(L^{-2})\), y todas las derivadas de las monedas están acotadas para cada \(A\) fijo. Fuera se utiliza la cota de norma uno del operador multiplicativo.
+
+Así, la reparación cubre \(D_LW_L^{(0)}\) para cada \(A\) fijo. La fuente pasa a
+\[
+g^{(A)}=\chi(g_0-2Ay)
+\]
+con la orientación \(u_-=Ju_+\). Sus constantes pueden crecer con \(A\), pero todos los errores sumados siguen tendiendo a cero para ese \(A\) fijo. La construcción ya no refuta la prueba localizada.
+
+**Corrector de U-C.** El soporte de \(h_j\) está contenido en \([-2L,2L]\). El de \(\rho_M\), con \(M=L\), está en \([-L,L]\). Además,
+\[
+\int(h_j-a_j\rho_M)=0.
+\]
+Por ello \(H_j\) se anula tanto a la izquierda de \(-2L\) como a la derecha de \(2L\). Es suave; no se introduce un corte discontinuo.
+
+En consecuencia,
+\[
+\operatorname{supp}W_L(u_-H_j)\subseteq[-2L-R,2L+R].
+\]
+Las monedas relevantes se evalúan en \(|x'|\le2L+2R\), que implica \(|x'/L|\le3\) si \(L\ge2R\). Esto cubre el paso 3 de U-C con constantes locales. Los restos integrales de Taylor también quedan confinados a esa región ampliada.
+
+Finalmente, la localización no deja un término nuevo \(L^{-1}\) sin decaimiento. No se ha truncado \(QF_j\), por lo que no aparece un conmutador del walk con un corte de ese estado. Las derivadas del corte de la fuente entran en \(b=g/v_-\) y llevan los factores \(L^{-r}\) contabilizados en R-C2. En particular,
+\[
+\sum_j L^{-1}\|H_j\|_{\rm lat}
+\lesssim L^{-1}\sqrt{MW}=O(L^{-1/4}),
+\]
+y
+\[
+\sum_j L^{-1}\|H_j'\|_{\rm lat}
+=O(L^{-1}\log L).
+\]
+La fuente principal se cancela exactamente mediante \(v_-H_j'\). No encuentro otro sumando constante de orden \(L^{-1}\).
+
+**4. Dependencia de constantes y texto del contrato.**
+
+La descripción de la familia \(D_L\) es correcta, con la orientación del marco indicada arriba. Al variar \(A\), permanecen fijos el símbolo congelado, sus cotas, los datos espectrales y el número de factores de la familia. Sin embargo,
+\[
+B^{(A)}=B^{(0)}-2AyJ,\qquad
+g_0^{(A)}=g_0^{(0)}-2Ay.
+\]
+En cualquier intervalo fijo que contenga puntos distintos de cero, estas fuentes no admiten una cota independiente de \(A\). También la fuente truncada \(\chi g_0^{(A)}\) crece con \(A\). Esto demuestra que las cotas del símbolo congelado no determinan ni acotan uniformemente esa fuente. **No demuestra que sea imposible obtener la convergencia mediante otra prueba con estimaciones uniformes.**
+
+Los cuantificadores deben distinguirse:
+
+- **U1** dice «para toda regla en C y todo \(\lambda>0\) fijo». Exige un límite para cada regla; no enuncia convergencia uniforme respecto de la regla.
+- **La obligación 2** exige explícitamente que todas las constantes dependan de la regla solo mediante las cotas de clase.
+- **La obligación 3** añade expresamente que los restos sean \(o(1)\) «uniformly in C».
+
+La prueba reparada proporciona estimaciones de la forma
+\[
+C_{\mathcal C,\Lambda,\lambda,f_*}
+\bigl(L^{-1/4}+L^{-1/n}\bigr),
+\]
+con constantes finitas para cada regla fija. No proporciona una constante controlada únicamente por las cotas de clase ni una estimación uniforme sobre familias con esas cotas fijas y \(\Lambda_k\) no acotadas.
+
+Por la misma razón, el documento 6 puede consumir los errores reparados **con dependencia adicional en \(\Lambda_k\)**; su afirmación de dependencia exclusiva en cotas de clase no se obtiene de estos lemas reparados. Esto identifica exactamente qué exige el texto y qué entrega la prueba, sin decidir el cumplimiento de las obligaciones contractuales.
