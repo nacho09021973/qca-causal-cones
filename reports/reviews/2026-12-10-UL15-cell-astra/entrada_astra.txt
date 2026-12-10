@@ -1,0 +1,577 @@
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+# Encargo de revisión adversarial: casilla U_L a anchura L^{1/5}
+
+No tienes herramientas. Usa solo los documentos adjuntos. Si te falta
+espacio, da primero los veredictos.
+
+Para el revisor: actúas como revisor adversarial independiente, de una familia de modelos distinta de la del autor (Claude). Intenta refutar antes de aceptar. Trabaja solo con los documentos adjuntos. Si algo no está en ellos, dilo; no lo supongas.
+
+## Documentos adjuntos (con SHA256)
+
+1. `reports/2026-12-09--dispersive-horizon-cubic-quintic-comparison.md` (`90fa99f2…c5f7297ce`): derivación candidata. La casilla bajo revisión es la sección «Transferencia candidata para U a la misma escala».
+2. `reports/2026-12-09--dispersive-horizon-cubic-quintic-transfer-audit.md` (`3cf47d8e…a1944eb2d6`): revisión interna (misma familia). La sección relevante es «U a L^(1/5)».
+3. `theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md` (`1d50d975…9e4a43`): contrato cúbico, para la regla U_L, el pulso f_*, la ventana y las convenciones.
+4. `theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md` (`e805f65b…30c91101`): contrato quíntico, para el protocolo a ℓ = L^{1/5}, m = ⌊(3/5) L log L⌋ y el criterio de sumabilidad.
+
+Advertencia de alcance: el contrato quíntico excluye expresamente «the comparison with U at the same ℓ». La casilla de U a L^{1/5} no está cubierta por ningún contrato congelado. Revísala como derivación candidata, no como ejecución de un contrato.
+
+## Afirmación bajo revisión
+
+Mismo protocolo que en la fila quíntica: pulso interior f_* de anchura ℓ = L^{1/5}, ventana [√L, 2√L] sobre ambos espines y tiempo m = ⌊(3/5) L log L⌋. Para el paseo original U_L:
+
+- la probabilidad en la ventana tiende a cero;
+- la masa en la semirrecta positiva tiende a uno;
+- la posición reescalada r/(w_m s_m) converge en ley a 3P², donde P tiene densidad |f̂_*(p)|²; s_m ~ (35/48) L^{2/5} y la escala espacial es Q = O(L^{9/10}).
+
+## Prioridad 1: expansión congelada de la regla exacta con pesos Q_t
+
+Es el punto que ambos informes señalan como pendiente. El pulso alcanza distancias r ~ Q_t = w_t S, con S = O(L^{2/5}) y Q = O(L^{9/10}). Eso deja solo un margen L^{1/10} respecto de la escala L del perfil. Comprueba, en este orden, e identifica la primera igualdad o cota que no se justifique:
+
+1. **Coordenada.** Con r = L sinh(x/L) y la transformación unitaria de semidensidad, ¿el transporte −v∂ₓ − v′/2 pasa exactamente a −r/(2L)∂_r − 1/(4L)? ¿Es correcta la conjugación de ∂ₓ, r′(x)∂_r + r″/(2r′)?
+2. **Momentos.** ¿Está justificado que ‖r^h ∂_r^q F_t‖₂ = O(Q_t^h w_t^{−q}), con «cada derivada en p cuesta O(S)», incluida la fase quíntica b_t p⁵? ¿Valen las cotas L¹ ponderadas con el factor extra √Q_t?
+3. **Muestreo.** Revisa la desigualdad de celda ‖S_δ h‖² ≤ ‖h‖² + 2‖h‖‖h′‖ aplicada después del cambio de coordenadas. ¿Es cierto que el Jacobiano no consume ninguna potencia de L?
+4. **Coeficiente cúbico local.** γ(r/L) = γ₀ + γ₁ r/L + O((r/L)²). ¿La suma del resto es O(L⁻¹ S² ℓ⁻¹)? ¿Absorbe correctamente b′_t el término i·3s_t p⁵ que sale de γ₁/(L w²) ∂_p(p³ ·)? ¿Es O(L⁻¹ w⁻²) por paso el resto (3p² f̂, p³ f̂′, i 5b_t p⁷ f̂)?
+5. **Productos ausentes de λ − 1.** Términos v·γ k⁴, v² k², γ² k⁶ y similares, con v ~ Q_t/L. ¿Es O(L⁻² S² + L⁻¹ S w⁻³) por paso, sumable a o(1)?
+6. **Taylor temporal.** ¿Es O((S/L)² + w⁻⁶) por paso? Sobre m ~ L log L pasos debe dar L⁻¹ S² log L = O(L^{−1/5} log L).
+7. **Rutas.** ¿Siguen siendo uniformes la expansión de rutas K_{d,L} = K_d + L⁻¹ J_d + O(L⁻²) y el marco de banda de grado cuatro (residuo O(k⁶)) a distancias |x| ~ L^{9/10}? ¿Se mantienen los dos gradientes de primer orden (−v′/2 y la fuente u₋ L⁻¹ g F)?
+
+## Prioridad 2: primitiva de la rama opuesta con anchura auxiliar L
+
+1. **Fuente.** h_t = b(x) F_t / L. ¿Es exacta la identidad ∂_t h_t = ∂ₓ J_t + R_t, con J_t como está escrito? ¿Es correcto T_L(∂ₓ J_t) = J_t? (Requiere que J_t decaiga en ambos extremos.)
+2. **Cotas.** ‖J_t‖_lat ≲ L⁻¹(Q_t/L + w_t⁻²); R_t de orden O(L⁻²) en L² y O(L⁻² √Q_t) en L¹ ponderada; T_L R_t de orden O(L⁻² √(L Q_t)).
+3. **Suma total.** ¿Es O((Q/L) log L + ℓ⁻² + √(Q/L) log L) = O(L^{−1/20} log L) → 0? ¿Hay algún log L o alguna potencia oculta que impida que tienda a cero, dado el margen pequeño (L^{−1/20})?
+4. **Origen del log L (comprobación central).** El log L de la suma sale de acotar cada paso con la anchura máxima Q en lugar de Q_j = w_j S, con S = O(L^{2/5}). Si la cota por paso conserva Q_j, la suma sobre j es geométrica en w_j y daría O(L^{−1/20}) sin logaritmo. Comprueba en qué estimaciones (J_t, T_L R_t, la fuente ancha restante, el término L⁻¹ H_t de las rutas) se puede conservar Q_j y en cuáles no. Si en alguna no se puede, di cuál y por qué. Aquí está la prueba, no en que los exponentes cuadren.
+
+## Prioridad 3: límite en la ventana
+
+1. **Signo.** Con la inversa e^{−ipz} y el multiplicador e^{i s p³}, ¿el desplazamiento dispersivo va hacia z > 0 (fuera del horizonte)?
+2. **Ley límite.** Revisa el desplazamiento p ↦ p + t/s_m que da la fase límite 3tp², y que b_m acotado no afecta a la ley. La ley de 3P² no tiene átomo en cero, y Portmanteau da masa cero en la ventana contraída y masa uno en la semirrecta.
+3. **Paso de r a x.** Como W s_m = o(L), ¿no cambia el límite?
+
+## Entrega
+
+Para cada prioridad, un veredicto PASS / REPAIR_REQUIRED / INCONCLUSIVE. Indica qué comprobaste, qué no pudiste comprobar y, si procede, la primera igualdad o cota que falla y la reparación mínima. Da un veredicto global para la casilla U_L a L^{1/5}. No interpretes ni amplíes el alcance físico. Un PASS de la ley límite no equivale a un PASS de la transferencia al paseo exacto.
+
+
+=== DOCUMENT 1: 2026-12-09--dispersive-horizon-cubic-quintic-comparison.md ===
+
+# Matriz de lectura del horizonte: comparación cúbica frente a quíntica
+
+Fecha: 2026-12-09. Base: `8bde7ae`. Nota de trabajo; no promueve resultados ni modifica contratos. La fila crítica cúbica se cita del contrato correspondiente; las dos transferencias a anchura quíntica son candidatas. No es una reivindicación de originalidad.
+
+## Validación del símbolo quíntico
+
+**PASS: validado el símbolo quíntico de \(V_0\) en el horizonte.** Recalculé la traza a partir del producto exacto de matrices, con aritmética exacta y sin ejecutar el verificador del repositorio. El cálculo recupera el cúbico \(35/32\) del paseo original \(U\) y confirma que se cancela en \(V_0\).
+
+En la rama saliente de \(V_0\), la pendiente es cero y la simetría elimina los términos pares. El primer término no nulo es
+\[
+\Omega_+(k)=\left(\frac{9793}{2048}+\frac{315\sqrt{25265}}{16384}\right)k^5+O(k^7),
+\qquad c_5\approx7{,}83771657928.
+\]
+Coincide exactamente con el [certificado del repositorio](https://github.com/nacho09021973/qca-causal-cones/blob/e3128ab3b9efaa793d59f507351ece4b95d2a3bb/reports/2026-12-03--dispersive-horizon-v0-surviving-term.md).
+
+## Comparación bajo una lectura común
+
+La comparación da un **cruce de lecturas**. Con el mismo pulso interior, la misma ventana \([\sqrt L,2\sqrt L]\) y el mismo tiempo para ambos paseos en cada escala:
+
+| Anchura inicial | \(U_L\), cúbico | \(V_{0,L}\), quíntico |
+|---|---|---|
+| \(L^{1/3}\) | Límite positivo | Límite cero |
+| \(L^{1/5}\) | Límite cero en la ventana; masa exterior total \(\to1\) | Límite positivo en la ventana |
+
+La primera fila está establecida en el [contrato cúbico](https://github.com/nacho09021973/qca-causal-cones/blob/9d08b76bc78bd9a9c0bb8e8eaea3366efc19203c/theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md). **La segunda fila es candidata**, incluida la casilla nueva de \(U_L\): a esa resolución el pulso cúbico no se queda dentro, sino que sobrepasa la ventana. Su distancia típica es del orden de \(L^{9/10}\), frente a la ventana de orden \(L^{1/2}\).
+
+Esa es la distinción física que importa: **la ventana distingue dónde llega el pulso, no simplemente si cruza el horizonte**. El transporte de primer orden, en cambio, mantiene el pulso dentro en ambas escalas.
+
+## Transferencia candidata para V₀ a escala quíntica
+
+## 1. Del símbolo al autómata exacto
+
+Mantengo el [contrato congelado](https://github.com/nacho09021973/qca-causal-cones/blob/8bde7ae980709c602ef6a3b1d015009f541acdee/theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md): misma regla \(V_{0,L}\), mismo pulso interior \(f_*\), \(\ell=L^{1/5}\), \(m=\lfloor(3/5)L\log L\rfloor\), y misma ventana. También mantengo la anchura auxiliar \(M=L^{5/6}\) del contrato, en vez de la \(L^{3/4}\) del informe anterior.
+
+Con \(a=x/(2L)\), \(w_t=\ell e^{t/(2L)}\) y \(W\asymp\sqrt L\) la anchura final, defino
+\[
+F_t(x)=w_t^{-1/2}G_{s_t}(x/w_t),\quad
+\widehat G_s(p)=e^{isp^5}\widehat f_*(p),\quad
+s_t=\tfrac{2c_5}{5}(1-e^{-5t/(2L)}).
+\]
+Con la inversa \(e^{-ipz}\), se cumple \(\dot F_t=\mathcal A F_t\), \(\mathcal A=-a\partial_x-a'/2-c_5\partial_x^5\). Como \(s_t\) está acotado, derivar el multiplicador en \(p\) solo da factores polinómicos, y \(G_{s_t}\) tiene cotas uniformes de Schwartz. En particular, \(\|x^h\partial_x^q F_t\|_2\lesssim w_t^{h-q}\), y las cotas pasan a muestras desplazadas por
+\[
+\|\mathcal S_\delta h\|_2^2\le\|h\|_2^2+2\|h\|_2\|h'\|_2.
+\]
+Esta última sale comparando \(|h(j+\delta)|^2\) con su media en la celda unidad e integrando la derivada de \(|h|^2\).
+
+**A. El cúbico residual no se acumula.** Si \(\gamma(y)\) es el coeficiente cúbico local, \(y=x/L\), entonces \(\gamma(0)=0\) y \(|\gamma(y)|\lesssim|y|\). La cota ponderada da \(\|\gamma(x/L)\partial_x^3 F_t\|_2\lesssim L^{-1}w_t^{-2}\); su derivada cuesta \(O(L^{-1}w_t^{-3})\). Por muestreo y suma geométrica, su contribución acumulada es \(O(\ell^{-2})=O(L^{-2/5})\).
+
+**B. Expansión de las rutas y corrección de polarización.** Escribo el paseo exacto como \(\sum_d K_{d,L}(y)\psi(x+d)\) con alcance fijo. Cada ruta es un producto de matrices con argumentos \(y+r/L\), \(r\) acotado. Expandir en el sitio de salida da \(K_{d,L}=K_d+L^{-1}J_d+O(L^{-2})\), uniformemente. Si \(A=-\sum_d dK_d\) y \(B=\sum_d J_d\), la unitariedad da \(B+B^\top=-\partial_y A\): sobre una constante, el término de primer orden del adjunto es \(B^\top+\partial_y A^\top\), porque la ruta inversa se evalúa en \(y-d/L\). Así el gradiente sobre \(u_+F\) tiene componente saliente \(-(\partial_y v)/(2L)F\) y componente opuesta \(L^{-1}g(y)F\), con \(g\) suave y acotada.
+
+El cociente \((S(y,k)-I)/(ik)\) tiene en cero las velocidades \(v=\tfrac12\tanh y\) y \(v_-=-2-\tfrac12\tanh y\), separadas por al menos 1. Esto da una proyección analítica uniforme cerca de \(k=0\), sin postular una brecha uniforme para \(S\) mismo. Tomo la columna saliente del marco unitario local, normalizada para \(k\) real, y su Taylor \(P_4\) hasta grado cuatro. Como el error del vector es \(O(k^5)\) y \(S-\lambda_+I=O(k)\),
+\[
+(S-I)P_4=(\lambda_+-1)P_4+O(k^6).
+\]
+Al trasladarlo a red, se expanden los desplazamientos hasta grado total cinco. Los restos integrales se controlan con muestras desplazadas. Variar un coeficiente de una parte ya diferenciada del marco cuesta \(O(L^{-1}w^{-1})\); en la parte sin derivadas se conservan los dos gradientes anteriores. Los grados 2 a 4 de \(\lambda_+-1\) se anulan en el horizonte y el grado 5 vale \(ic_5\); las diferencias de coeficiente fuera del horizonte son \(O(|x|/L)\). Se conserva la dispersión de quinto orden y los errores de símbolo, rutas y evolución temporal suman
+\[
+O\big(L\ell^{-6}+\ell^{-1}+W/L+\log L/L+\ell^{-5}+L\ell^{-10}\big).
+\]
+Aquí el resto temporal por paso es \(O(L^{-2}+L^{-1}w^{-5}+w^{-10})\), al integrar \(\mathcal A^2F\). Los términos constantes se cuentan sobre \(O(L\log L)\) pasos; para los demás se usa \(\sum_j w_j^{-p}=O(L\ell^{-p})\).
+
+**C. Fuga y control global.** Para cancelar la fuente opuesta, pongo \(h=L^{-1}(g/v_-)F\), \(\mu=\int h\) y \(H'=h-\mu\rho_M\), con \(\rho_M\) suave de integral uno y \(H(-\infty)=0\). El transporte \(-v_-H'\) cancela la fuente y deja \(v_-\mu\rho_M\). No se divide por \(k\): \(|v_-|\ge3/2\).
+
+El núcleo de la primitiva con media sustraída, \(\mathbf 1_{x\ge z}-\int_{-\infty}^x\rho_M\), tiene norma en \(x\) acotada por \(C\sqrt M+\sqrt{|z|}\). De ahí salen \(|\mu|\lesssim L^{-1}\sqrt w\), \(\|H\|\lesssim L^{-1}\sqrt{Mw}\) y \(\|\dot H\|\lesssim L^{-1}\sqrt{Mw}(L^{-1}+w^{-5})\), también en muestras. Para las derivadas se usa directamente \(H'=h-\mu\rho_M\). La fuente restante suma \(O(\sqrt{W/M})\); la evolución y las rutas de la primitiva suman
+\[
+O\big(L^{-1}\sqrt{MW}+\sqrt M\,\ell^{-9/2}+\ell^{-1}+\sqrt W M^{-3/2}\big).
+\]
+Con \(M=L^{5/6}\), el término dominante es \(\sqrt{W/M}=O(L^{-1/6})\). El marco corregido y la primitiva son \(o(1)\) en ambos extremos, con error total \(O(L^{-1/6})\) incluido el de normalización. Telescopando por unitariedad en **toda la red** se obtiene
+\[
+\big\|V_{0,L}^{m}\psi_L-\mathcal S(u_+F_m)\big\|_{\ell^2}
+=O(L^{-1/6}).
+\]
+La norma global controla también cualquier masa omitida en la otra polarización o fuera del sector de bajas frecuencias; no hace falta suponer que no haya otros canales.
+
+## 2. Del autómata al detector
+
+La ventana \(I_L=[\sqrt L,2\sqrt L]\) proyecta sobre ambos espines. Como \(u_+\) tiene norma uno, la cota anterior cambia la probabilidad en \(O(L^{-1/6})\); pasar de la suma a la integral cuesta \(O(w_m^{-1})\) por la variación total de la densidad y los dos bordes. Además, \(w_m/\sqrt L=1+O(L^{-1})\) y \(s_m\to2c_5/5\). Por tanto
+\[
+\lim_{L\to\infty}p_{\rm ex}(V_0)
+=\int_1^2 |G_{2c_5/5}(z)|^2\,dz>0.
+\]
+La desigualdad es analítica: se desplaza el contorno Fourier a \(p=u+i\eta\), con \(\eta>0\). El factor \(e^{isp^5}\) da amortiguamiento cuártico para \(s>0\), y \(f_*\) es suave de soporte compacto, así que \(G_s\) se prolonga a una función entera. Plancherel le da norma uno; por el principio de identidad no puede anularse en todo \((1,2)\). El transporte de primer orden, en cambio, mantiene el pulso a la izquierda.
+
+**Alcance:** esto conecta el símbolo certificado de \(V_0\) con la lectura de su autómata exacto en el protocolo fijado. No compara los dos autómatas a anchura \(L^{1/5}\), no clasifica escalas más finas y no establece una frontera universal.
+
+## Transferencia candidata para U a la misma escala
+
+### La casilla nueva: \(U_L\) con pulso de anchura \(L^{1/5}\)
+
+No basta extrapolar la prueba cúbica anterior. En esta escala la fase cúbica acumulada crece como \(L^{2/5}\), de modo que usar el ancho del pulso como cota de su distancia al horizonte deja de funcionar. La derivación candidata corrige eso en tres pasos.
+
+**1. Seguir el transporte exacto.** Uso \(r=L\sinh(x/L)\), con la transformación unitaria de amplitud que conserva la norma. Como \(v(x)=\tfrac12\tanh(x/L)\), se cumple \(v(x)\,dr/dx=r/(2L)\): el transporte se convierte exactamente en dilatación. Escribo \(w_t=\ell e^{t/(2L)}\), y en la coordenada \(z=r/w_t\) tomo un perfil con transformada
+\[
+e^{i(s_t p^3+b_t p^5)}\widehat f_*(p),\qquad
+\dot s_t=\gamma_0 w_t^{-3},\qquad \gamma_0=35/32 .
+\]
+Si \(\gamma_1\) es la derivada del coeficiente cúbico respecto a \(x/L\) en cero y \(c_5^{U}=-1897/2048\), tomo
+\[
+\dot b_t=c_5^{U}w_t^{-5}+3\gamma_1 s_t/(Lw_t^2),\qquad s_0=b_0=0.
+\]
+El segundo término sale de \(z\partial_z^3\), que en Fourier actúa como \(\partial_p(p^3\,\cdot)\): al derivar la fase cúbica produce \(i\,3s_t p^5\). No se puede descartar esa contribución por ser localmente pequeña. Su integral es \(O(1)\), como la del quinto término propio de \(U_L\). Así \(b_t\) queda acotado mientras \(s_m\sim(35/48)L^{2/5}\).
+
+**2. Controlar el error en toda la red.** Pongo \(S=1+\sup_{t\le m}s_t=O(L^{2/5})\). Los momentos espaciales de orden \(h\) del perfil se acotan con \((w_t S)^h\) y sus derivadas de orden \(q\) con \(w_t^{-q}\); se ve diferenciando el multiplicador en \(p\). La extensión máxima a controlar es \(Q=O(\sqrt L\,S)=O(L^{9/10})=o(L)\). Con esas cotas y el marco de banda hasta grado cuatro, los restos principales acumulados son:
+- Taylor de rutas a partir del grado seis: \(O(L\ell^{-6})\).
+- Parte cuadrática en \(r/L\) del coeficiente cúbico y del cambio de coordenadas: \(O(L^{-1}S^2\ell^{-1})\).
+- Variación del quinto término: \(O(S\ell^{-4})\).
+- Defecto temporal y paso de la fase al operador de un paso: \(O(L^{-1}S^2\log L+L\ell^{-6}+S\ell^{-3})\). Para el término mixto \(S\ell^{-3}\) va un factor \(L^0\): también tiende a cero.
+
+Para la rama opuesta uso la misma primitiva con media sustraída, ahora de anchura auxiliar \(L\). El término distribuido suma \(O(\sqrt{Q/L}\log L)\). Para su variación temporal conviene integrar por partes: la derivada temporal de la fuente se escribe como \(\partial_x J+R\). La primitiva devuelve \(J\) directamente, con suma \(O((Q/L)\log L+\ell^{-2})\); en \(R\) queda una derivada en los coeficientes lentos y su primitiva se suma con la cota \(O(\sqrt{Q/L}\log L)\). Así los restos son \(o(1)\) y el telescopado unitario da la aproximación global. Éste es el paso de la nueva casilla que requiere auditoría, especialmente el muestreo ponderado tras el cambio de coordenadas.
+
+**3. Distinguir ventana y escape.** La ley de la posición reescalada \(r/(w_m s_m)\) converge a la de \(3P^2\), donde \(P\) tiene densidad \(|\widehat f_*(p)|^2\) en convención unitaria. Basta calcular la función característica: el desplazamiento Fourier \(p\mapsto p+t/s_m\) deja la fase límite \(3tp^2\); el término con \(b_m\) desaparece porque \(b_m\) está acotado. La ley límite es positiva y no tiene átomo en cero. Por tanto la masa a la derecha tiende a uno, pero la ventana fija, que en esa coordenada se contrae hacia cero, recibe masa que tiende a cero. Como \(w_m s_m=o(L)\), sustituir \(r\) por \(x\) no cambia este límite.
+
+
+=== DOCUMENT 2: 2026-12-09--dispersive-horizon-cubic-quintic-transfer-audit.md ===
+
+# Revisión analítica de la comparación cúbico–quíntica
+
+Fecha: 2026-12-09. Texto revisado: [comparación y derivaciones](2026-12-09--dispersive-horizon-cubic-quintic-comparison.md), en 8bb247b7c1d4b69205493d0c4e55eedcf4fe7be4. Revisión interna de Albert; no es una revisión independiente ni modifica el estado canónico. No hay simulaciones ni veredictos de novedad.
+
+## Matriz de resultados
+
+| Anchura inicial | U (cúbico) | V₀ (cúbico cancelado) | Estado de esta revisión |
+| --- | --- | --- | --- |
+| L^(1/3) | Ventana: límite positivo P2 | Ventana: límite cero P0 | Cotejo con el registro del contrato existente; sin promoción nueva |
+| L^(1/5) | Ventana: límite cero; semirrecta exterior: masa tendente a uno | Ventana: límite positivo | Cotas internamente comprobadas; ambas entradas siguen candidatas |
+
+En cada fila se usa el mismo f_* y la misma ventana para los dos paseos, con el tiempo fijado por la dilatación (respectivamente floor((L/3) log L) y floor((3L/5) log L)). La primera fila se cotejó con el [contrato cúbico](../theory/DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md) y el estado de main en 214ac23: P0 es el brazo rho=0 y P2 incluye rho=1, el U original. No se ha repetido una revisión independiente de esa demostración.
+
+## V₀ a L^(1/5)
+
+El término cúbico local se anula solo en el horizonte. Su coeficiente y su derivada espacial cumplen, respectivamente, O(|x|/L) y O(L^-1). Al multiplicar por F''' se obtienen O(L^-1 w^-2) en L² y O(L^-1 w^-3) para la derivada. El muestreo trasladado y la suma geométrica dan O(L^-2/5). El marco de grado cuatro da residuo O(k^6) porque S-lambda I=O(k); los restos de las rutas a orden cinco suman O(L ell^-6). El término de orden L^-1 sin derivadas se divide en el gradiente de transporte -v'/2 y la fuente de la rama opuesta. Se controla esta última con la primitiva de media sustraída, con M=L^(5/6) como exige el contrato. La fuente ancha suma O(sqrt(W/M))=O(L^-1/6), la propagación de la primitiva O(L^-1 sqrt(MW))=O(L^-1/3) y el término temporal dispersivo O(sqrt(M) ell^-9/2)=O(L^-29/60). El resto temporal constante vale O(log L/L), no O(L^-1). De aquí la cota interna O(L^-1/6) en toda la red. La proyección en ambos espines es contractiva; el error de Riemann es O(W^-1), y el límite escalar es positivo por prolongación entera y Plancherel. El análisis sigue pendiente de la revisión formal exigida por el [contrato quíntico](../theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md).
+
+## U a L^(1/5): control de las dos estimaciones delicadas
+
+Pongo r=L sinh(x/L), W≈sqrt(L), ell=L^(1/5), S=1+sup s=O(L^(2/5)), Q_t=w_t S y Q=max Q_t=O(L^(9/10)). Con v(x)=(1/2)tanh(x/L), el transporte de la semidensidad se transforma exactamente en -r/(2L) ∂_r-1/(4L). La derivada física, conjugada a la coordenada r, es r'(x) ∂_r+r''(x)/(2r'(x)). Se tiene r'=sqrt(1+(r/L)^2) y r''=r/L². Sobre el perfil dado por el multiplicador del informe, para enteros h,q fijos, la norma L² de r^h ∂_r^q es O(Q_t^h w_t^-q). Sale de la regla de Leibniz en Fourier: cada derivada en p cuesta a lo sumo O(S), incluido el factor de fase quíntica, cuyo coeficiente b_t está acotado. Los pesos polinómicos adicionales en r/L son uniformemente controlados, pues Q_t/L=o(1). El mismo argumento y Cauchy–Schwarz con el peso (1+|r|/Q_t)^2 dan las cotas L¹ ponderadas con factor adicional sqrt(Q_t). Para el muestreo se usa la desigualdad de celda de la comparación, aplicada antes de cualquier Taylor integral y con una derivada física adicional. En particular, el Jacobiano no consume una potencia de L.
+
+El coeficiente principal de la derivada cúbica en r difiere de gamma_0+gamma_1 r/L por O((r/L)^2) con, a lo sumo, un peso polinómico en r/L. La suma del resto vale O(L^-1 S² ell^-1); los términos con derivadas en r' ganan al menos L^-1 y una potencia sumable de w^-1. La variación del término quíntico suma O(S ell^-4). En el perfil reescalado la variación lineal cúbica actúa en Fourier como gamma_1/(Lw²) ∂_p(p³ ·). La parte i 3s_t p⁵ se absorbe en b'_t. El resto, incluidos 3p² fhat, p³ fhat' e i 5b_t p⁷ fhat, tiene norma ponderada de escala O(L^-1 w^-2), al ser b_t acotado, y suma O(ell^-2). En la expansión de lambda-1 de orden cinco, los productos ausentes de i Omega contienen dos factores v o un factor v por el cúbico; aportan O(L^-2 S²+L^-1 S w^-3) por paso en el perfil. El Taylor temporal, usando |b'_t|=O(w^-3) porque Sw/L=o(1), cuesta O((S/L)^2+w^-6) en la misma norma por paso. En conjunto estos restos suman o(1).
+
+Para la primitiva, escribo la fuente como h_t=b(x)F_t/L, donde b=g/v_- es un coeficiente lento, distinto de b_t. Denoto por T_L la primitiva con sustracción de la media a anchura L. En variables físicas la ecuación del perfil toma la forma
+\[
+\dot F_t=-v F'_t-\tfrac12 v'F_t+\sum_{q=0}^{5}d_q(x)\partial_x^q F_t+E_t .
+\]
+Los coeficientes d_3,d_5 y sus primeras derivadas están acotados por O(1), O(L^-1), respectivamente; los otros surgen al derivar el Jacobiano y ganan al menos L^{-(n-q)} en el término de orden original n=3 o 5. El resto E_t, que viene de la parte de la ecuación en Fourier no absorbida por b'_t, cuesta O(L^-1 w^-2) en norma L² y O(L^-1 w^-2 sqrt(Q_t)) en L¹ con peso de escala Q_t. En consecuencia
+\[
+\partial_t h_t=\partial_x J_t+R_t,\qquad
+J_t=L^{-1}\left(-bvF_t+b\sum_{q\ge1}d_q\partial_x^{q-1}F_t\right).
+\]
+La regla del producto deja en R_t los gradientes de b, v, d_q, el término d_0 y E_t. Sus normas son O(L^-2) en L² y O(L^-2 sqrt(Q_t)) en L¹ ponderada. Por decaimiento T_L(∂_x J_t)=J_t exactamente. Las cotas de muestreo dan \(\|J_t\|_{\rm lat}\lesssim L^{-1}(Q_t/L+w_t^{-2})\); para T_L R_t, el núcleo indicador menos primitiva de rho_L da O(L^-2 sqrt(L Q_t)) en L², y su derivada se acota usando R_t-(∫R_t)rho_L. Así la suma temporal está acotada por O((Q/L) log L+ell^-2+sqrt(Q/L) log L), y tiende a cero. La fuente ancha restante y el término L^-1 H_t de la expansión de rutas cuestan a lo sumo O(sqrt(Q/L) log L). La segunda derivada de la primitiva se acota directamente a partir de H'=h-(∫h)rho_L, y suma O(ell^-1+sqrt(Q)L^-3/2). No se emplea una brecha uniforme de cuasienergías.
+
+La aproximación final es global por telescopado. Las proyecciones en intervalos tienen error de cuadratura o(1), incluido el semieje, porque \(\int |(|F|^2)'|\le 2\|F\|_2\|F'\|_2=O(W^{-1})\) y los términos de borde son O(W^-1). La prueba de la ley de 3P² usa el desplazamiento p↦p+t/s_m y continuidad de traslaciones en L². La fase b_m permanece acotada y no afecta a esa ley. No hay átomo en cero: por Portmanteau la ventana contraída tiene masa tendente a cero, mientras que la semirrecta positiva tiene masa tendente a uno. La escala espacial W s_m es de orden L^(9/10); al ser o(L), r y x dan la misma ley límite reescalada.
+
+## Decisión
+
+Cotejo favorable para las dos casillas de L^(1/3); revisión analítica interna favorable para las dos de L^(1/5), con las estimaciones explicitadas arriba. Quedan pendientes revisiones independientes, en particular de la expansión congelada con los pesos Q_t en la casilla de U. No se modifica la rama main ni se promueven los dos candidatos.
+
+=== DOCUMENT 3: DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md ===
+
+# Cubic dispersion and the exact intermediate readout
+
+**Frozen contract.** Status OPEN. NOVELTY = OPEN.
+Branch research/dispersive-horizon-channels.
+Base 2c6a16845713613e6acc7f0205df27de7673b971.
+The user authorized freezing (2026-12-03, «congélalo y haz commit del
+contrato»). Execution, including Step 0, requires separate
+authorization.
+
+## Basis and question
+
+The [intermediate-readout result](../reports/2026-12-01--localized-emission-intermediate-readout.md)
+(`6da6f0a`, promoted in `587ad51`) gives positive limiting readout at
+width \(L^{1/3}\) and vanishing readout at width \(L^{1/2}\) for the original
+walk under the [frozen protocol](DISPERSIVE_HORIZON_INTERMEDIATE_READOUT_GATE.md).
+The [state record](../state/CURRENT_STATE.md) documents one reviewing
+house (Google Gemini) in two rounds. The second prompt pointed to the
+formulas behind the sign objection. Parts of obligations 3–5 and 7 rest
+on round one. The finite-size diagnostic gives \(\Delta P<0\) at all nine
+tested sizes. The promoted result concerns the asymptotic comparison.
+
+The original A already establishes a positive readout where the
+first-order scalar equation gives zero. Ask whether a modified exact
+walk with zero horizon cubic coefficient realizes that zero readout
+at the original scale. Separately, ask whether two walks with different
+positive horizon cubic coefficients have the same limiting readout
+after cubic rescaling.
+
+## Candidate rules and preparation
+
+Write \(U_L=L_-W^2\) for the inherited walk with
+\(t_L(x)=3/8+\tanh(x/L)/16\). Use its symbol convention
+\(e^{+i\Omega_+}\) and its polarization \(u_\pm(x)\). Set
+\(Q_h=(u_+(0),u_-(0))\) in the phase convention of the inherited coin
+frame. Use a constant frame for every added shift. With the inherited
+sign of \(k\), define the Laurent symbols
+\[
+ S_X=e^{ikX},\qquad S_B=e^{ik(\cos\phi\,X+\sin\phi\,Z)},\qquad
+ G_\phi=[[S_X,S_B],S_X^{-1}],\qquad [A,B]=ABA^{-1}B^{-1},
+\]
+where \(X,Y,Z\) are the standard Pauli matrices. Each exponential is
+implemented by the two unit translations with the corresponding
+spectral projectors in this symbol convention. Define
+\(V_{\rho,L}=U_L Q_h G_{\phi_\rho}Q_h^\dagger\), with the rightmost
+operator acting first, \(\phi_\rho=\arcsin((1-\rho)35/128)\) on the
+principal branch, and \(\rho\in\{0,1,2\}\). For \(\rho=1\) use \(U_L\)
+directly. The proposed horizon coefficients are
+\(\gamma_\rho=\rho(35/32)\), subject to Step 0.
+
+**Ordering of \(G_\phi\).** The candidate discussed before this draft
+used \(G_\phi=[S_X,[S_X,S_B]]\) in the horizon frame. Both orderings
+give \(I-4i\sin\phi\,Zk^3+O(k^4)\) (hand expansion, not yet a
+certificate) and differ from order \(k^4\) on. This draft fixes the
+ordering above. No argument made for the earlier ordering is
+inherited; every obligation below concerns the ordering fixed here.
+
+**Quantifiers.** One spatial dimension, internal dimension 2, no
+symmetry group imposed. Each factor \(e^{ikA}\) is a conditional
+translation of range 1 and \(G_\phi\) has ten factors, so the range of
+\(V_{\rho,L}\) is at most the range of \(U_L\) plus 10. The rule is
+translation-variant only through \(t_L\) in \(U_L\); the added factor
+is translation-invariant.
+
+**Horizon-only cancellation.** \(G_\phi\) is uniform, whereas the
+cubic coefficient of \(U_L\) varies with \(t_L(x)\) (inherited sheet
+check: \(715/256\), \(35/32\), \(105/256\) at \(t=5/16,3/8,7/16\)).
+Hence for \(\rho=0\) the cubic coefficient is
+\(\gamma_{\rm orig}(x)-35/32\): zero at the horizon, \(O(|x|/L)\) near it,
+\(435/256\) at \(t=5/16\) and \(-175/256\) at \(t=7/16\), changing sign
+across the horizon. The \(\rho=0\) arm is not a walk without cubic
+dispersion; it only has zero cubic coefficient at the horizon.
+
+Use the inherited vacuum and normalized lattice sample of
+\(f(x/\ell)u_+(x)\), including its Fourier-tail condition. For the
+primary comparisons take exactly the fixed witness \(f_*\) of the
+inherited contract. Use the same profile and sitewise polarization
+in all arms. The observable is the squared norm after restriction to
+both spin components at the integer sites of \(I_L=[\sqrt L,2\sqrt L]\).
+
+- **Cancellation.** Compare \(\rho=0,1\) with \(\ell=L^{1/3}\) and
+  \(m_L=\lfloor (L/3)\log L\rfloor\) for both.
+- **Positive cubic comparison.** Compare \(\rho=1,2\) with
+  \(\ell_{\rho,L}=\rho^{1/3}L^{1/3}\) and
+  \(m_{\rho,L}=\lfloor(L/\kappa)\log(\sqrt L/\ell_{\rho,L})\rfloor\),
+  \(\kappa=1/2\), for sufficiently large integer \(L\). This choice
+  holds the final dilated width at \(\sqrt L\) up to time rounding.
+  The proposed scalar comparison uses the common cubic ratio
+  \(\gamma_\rho L/\ell_{\rho,L}^3\). Derive the scalar limits and
+  account for rounding and finite rescaled time before comparing
+  exact readouts.
+
+## Ordered obligations
+
+0. **Exact sign and band check.** After authorization, add a permanent
+   fail-closed verifier under `scripts/`, with its documented scope
+   and exact allowlist entries. At constant \(t=3/8\), construct the
+   inherited walk and the added shifts from their exact matrices.
+   Derive the analytic sheet from the first-order eigenproblem of
+   the symbol at (k=0) and transport its eigenvector to (Q_h).
+   Check the phase convention directly against the inherited
+   symbol. Extract the phase through degree three from the exact
+   characteristic equation with the branch fixed by its derivative.
+   Cross-check the cubic change by projecting the cubic matrix
+   perturbation onto the first-order eigenspace. Require unchanged
+   coefficients through degree two and exact cubic coefficients
+   (0,35/32,35/16) in the three arms. Stop if either derivation
+   fails to give those values.
+1. **Control the rest of the spectrum.** Bound the contribution
+   to the two-component detector from outside the shrinking
+   momentum region used in the scalar approximation. If using a
+   cutoff \(K/\ell\), quantify the error in the ordered limits
+   \(L\to\infty\), then \(K\to\infty\). Account for the complementary
+   polarization, interband conversion and possible additional
+   propagating channels of the modified symbol. A full-lattice
+   norm approximation by a trajectory with controlled tails also
+   discharges this obligation. Initial Fourier tails alone give
+   no bound on dynamically generated tails.
+2. **Transfer.** Derive the modified scalar trajectory and its
+   correction in the full spatial profile. In particular bound
+   \(U_L(Q_hG_{\phi_\rho}Q_h^\dagger-I)(u_- H_j)\), where \(H_j\)
+   is the primitive in the inherited corrected-trajectory proof.
+   Include the action on the other correction and on the main
+   polarized envelope, the variation of the local basis away
+   from the horizon, and the changed shift sites. The two sheets
+   are degenerate at \(k=0\) (\(\lambda_+(0)=U_{--}(0)\) in the inherited
+   proof), with \(O(k)\) splitting. The cubic sheet shift is a valid
+   first-order perturbation at the horizon only because
+   \(Q_hZQ_h^\dagger\) is diagonal in \((u_+(0),u_-(0))\). Away from the
+   horizon its off-diagonal part in \((u_+(x),u_-(x))\) is \(O(|x|/L)\);
+   bound the resulting interband term explicitly, both in the defect
+   and in the channel obligation. Establish
+   \(o(1)\) initial and final lifting errors and a summable global
+   defect, or bound the accumulated defect after propagation to
+   the detector. Any global bound used for the channel obligation
+   must control the full exact walk up to the stated readout.
+3. **Review.** Before requesting promotion, obtain an authorized
+   independent review from a family other than Google. Give it
+   the exact verifier, the branch and phase conventions, the
+   modified transfer proof and the dependence on inherited A/B.
+   Record the reviewed hashes and the actual scope of review.
+
+## Proposed verdicts and stopping rule
+
+The two predictions under test are:
+
+- **P0 (zero arm).** For \(\rho=0\), \(\ell=L^{1/3}\), \(m_L\) and \(f_*\),
+  the scalar equation with zero horizon cubic coefficient (pure
+  dilation, support left of \(x=0\)) predicts \(p_{\rm ex}\to0\).
+- **P2 (positive comparison).** For \(\rho=1,2\) with
+  \(\ell_{\rho,L},m_{\rho,L}\) and \(f_*\), the cubic scalar equation
+  predicts the same strictly positive limit in both arms.
+
+Record a separate verdict for each. P0 is **PASS** if
+\(p_{\rm ex}(V_{0,L})\to0\) is proved; together with the inherited A
+this gives two finite-range rules with the same first-order profile
+and different limiting readouts under one protocol. P2 is **PASS** if
+both exact probabilities are proved to converge to the same strictly
+positive limit. A proved \(\limsup p_{\rm ex}(V_{0,L})>0\) gives
+**COUNTEREXAMPLE_VERIFIED** for P0. A proved difference of limiting
+readouts for \(\rho=1,2\) gives **COUNTEREXAMPLE_VERIFIED** for P2.
+A common zero limit for \(\rho=1,2\) also fails P2 and must be
+recorded explicitly if proved.
+
+**Scope of a P2 PASS.** By construction the cubic scalar equation
+gives identical predictions in the two arms (same \(\gamma_\rho
+L/\ell_{\rho,L}^3\), same final width, same window in units of that
+width). A P2 PASS therefore shows only that the cubic scalar
+reduction transfers to a second rule. It does not test a universal
+law against higher-order changes. That test needs rules the cubic
+theory does not decide in advance, for example the same \(\gamma_h\)
+with a different \(k^4\) term or a different profile \(\gamma(x)\),
+and a new charter.
+
+**Abandoning the line.** Separately from the per-prediction verdicts:
+abandon this pair of candidate rules if Step 0 fails. If P0
+receives **COUNTEREXAMPLE_VERIFIED**, abandon the added-commutator
+construction as a route to the question "does the first-order profile
+fail to determine the readout between finite-range rules" in this
+protocol; other constructions would need a new charter, and this
+outcome says nothing about them. Abandon the
+proposed scalar transfer for an arm if an order-one discrepancy with
+its scalar detector prediction is proved. If estimates leave a required
+comparison undecided, close the first analytic attempt as
+**OPEN_AFTER_CUBIC_READOUT_ANALYSIS**, giving the surviving term,
+its scale and the missing inequality. A size sweep cannot settle
+these limiting verdicts.
+
+The zero-cubic case concerns only the declared width and time.
+The first surviving higher-order dispersion and its possible
+preparation scale remain open. The positive comparison is restricted
+to this pair of rules and the fixed witness.
+
+=== DOCUMENT 4: DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md ===
+
+# Quintic readout of the cancelled-cubic walk V₀ at ℓ ≍ L^{1/5}
+
+**Frozen contract.** Status OPEN. NOVELTY = OPEN.
+Branch research/dispersive-horizon-channels.
+Base e3128ab3b9efaa793d59f507351ece4b95d2a3bb.
+The user authorized drafting (2026-12-03, «autorizado») and freezing
+with execution («CONGELALO y ejecuta», 2026-12-03).
+The structure (three transfer lemmas, analytic stop rule) follows a
+proposal pasted by the user from another model; the estimates quoted
+from it below were rechecked by the author and are scoping estimates,
+not results.
+
+## Known
+
+- [Cubic readout gate](DISPERSIVE_HORIZON_CUBIC_READOUT_GATE.md) (9d08b76):
+  P0 and P2 ESTABLISHED within its protocol (0a48ece; merged to `main`
+  in PR #33). For V₀ = U_L Q_hG_{φ₀}Q_hᵀ, sin φ₀ = 35/128, at ℓ = L^{1/3}:
+  p_ex(V₀) → 0.
+- [V₀ surviving-term gate](DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md)
+  (b3202f5), LEADING_TERM_K5 ESTABLISHED (e3128ab; Codex review PASS,
+  7615059). At t = 3/8 the + sheet phase of V₀ is
+  Ω₊ = c₅k⁵ + O(k⁷), c₅ = 9793/2048 + 315√25265/16384 ≈ 7.84. Horizon
+  symbol only.
+- [Transfer report](../reports/2026-12-03--dispersive-horizon-cubic-readout-transfer.md)
+  (repaired, 579c4e6). Away from the horizon the cubic coefficient of
+  the local + sheet of V₀ is γ_orig(x) − γ_h cos 2δ(x),
+  δ = θ_L(x) − θ_h (Repair 2). It vanishes at x = 0 and is bounded by
+  C|x|/L on the whole line (smooth in x/L, bounded profile).
+- In that proof the per-step remainders are O(w⁻⁴) plus terms carrying
+  L⁻¹. Over the readout they sum to O(Lℓ⁻⁴), which tends to zero at
+  ℓ = L^{1/3} and diverges at ℓ = L^{1/5}. The inherited estimates
+  [I1] (local defect of U_L) and [I2] (corrections αF′, H_j) are stated
+  only to that order. **The existing proof does not carry over.**
+- Scaling, not a result: with w_s = ℓe^{κs/L}, κ = 1/2, and
+  τ′ = c₅w⁻⁵, the readout time below gives
+  τ_L → τ_* = c₅λ⁻⁵/(5κ) = (2/5)c₅λ⁻⁵ at ℓ = λL^{1/5}. The same formula
+  with exponent 3 gives the 35/48 of P2.
+
+## Question
+
+For V₀ as frozen in the cubic readout gate, the fixed witness f_*, the
+window I_L = [√L, 2√L], ℓ = L^{1/5} (λ = 1) and the readout time fixed by
+the dilation, does the exact probability p_ex(V₀) converge to the mass
+p_sc that the quintic scalar equation predicts?
+
+A proof would show that, **in this protocol and for this V₀ only**,
+c₇ and the profile variations that the reduction omits do not affect
+the limit. Saying the same for other rules needs a declared class of
+modifications, or a second rule with the same c₅, and a new charter.
+
+## Rule, preparation, readout
+
+- Rule: V_{0,L} exactly as in the cubic readout gate (ordering
+  G_φ = [[S_X,S_B],S_X⁻¹], Q_h = C(θ_h), rightmost factor first,
+  profile t_L(x) = 3/8 + tanh(x/L)/16).
+- Preparation: the inherited vacuum and normalized lattice sample of
+  f_*(x/ℓ)u₊(x), with f_*(z) ∝ exp[−1/(1−16(z+3/2)²)] on |z+3/2| < 1/4
+  (support z ∈ (−7/4, −5/4), left of the horizon), unit L² norm.
+- ℓ_L = L^{1/5}; m_L = ⌊(L/κ) log(√L/ℓ_L)⌋ = ⌊(3/5) L log L⌋, so the
+  final dilated width is √L up to time rounding.
+- Observable: p_ex = ‖P_{I_L} V_{0,L}^{m_L} ψ_L‖², both spin components
+  at the integer sites of I_L.
+- Scalar comparison: in y = x/w the target is ∂_τ g = −∂_y⁵ g with
+  g(0) = f_* (sign to be confirmed by Step 0; with eigenvalues e^{+iΩ}
+  and k = i∂ₓ, e^{ic₅k⁵} = e^{−c₅∂ₓ⁵}), and
+  p_sc = ∫₁² |g(τ_*, y)|² dy, with rounding of m_L and the finite-time
+  correction to τ_L accounted for.
+
+## Ordered obligations
+
+**Summability criterion** (applies to every lemma). Over j < m_L, a
+per-step defect term of size w_j^{−p} sums to O(Lℓ^{−p}); one of size
+L⁻¹w_j^{−p} sums to O(ℓ^{−p}). At ℓ = L^{1/5}:
+
+| per-step term | sum | at ℓ = L^{1/5} |
+| --- | --- | --- |
+| w⁻⁴ | Lℓ⁻⁴ | L^{1/5}: fails |
+| w⁻⁵ | Lℓ⁻⁵ | O(1): fails |
+| w⁻⁶ | Lℓ⁻⁶ | L^{−1/5}: passes |
+| L⁻¹w^{−p}, p > 0 | ℓ^{−p} | passes |
+| L⁻¹ (no decay) | O(log L) | fails unless corrected (H_j-type) |
+
+0. **Step 0, exact (after authorization).** A permanent fail-closed
+   verifier under `scripts/`, with its scope in `scripts/README.md` and
+   exact allowlist entries; it may import the reviewed verifiers
+   read-only and must not change their bytes.
+   1. At t = 3/8, an exact unitary frame T(k) = (u₊,u₋) + O(k) that
+      block-diagonalizes the symbol of V₀ through k⁶. Require that the
+      + diagonal entry reproduces e^{iΩ₊} with Ω₊ = c₅k⁵ + O(k⁷), and
+      list, order by order through k⁵, the off-diagonal terms that the
+      corrected trajectory must absorb.
+   2. The sign of the scalar generator, −c₅∂ₓ⁵, checked against the
+      symbol convention.
+   3. τ_* = (2/5)c₅ from the dilation integral.
+   Stop if any item fails.
+1. **Lemma A, cubic residual.** On the corrected trajectory, the
+   off-horizon cubic term has coefficient O(|x|/L). Prove the weighted
+   bound ‖x∂ₓ³F_j‖ ≤ Cw_j⁻² for the quintic scalar solution, its
+   lattice-norm version (translated sampling), and the resulting sum
+   Σ_j L⁻¹w_j⁻² = O(ℓ⁻²).
+2. **Lemma B, higher-order corrected trajectory.** Build
+   Φ_j = T_x(k̂)u₊F_j + (inherited-type corrections), with T_x the local
+   frame of item 0.1 at t_L(x), and prove Σ_j ‖Φ_{j+1} − V₀Φ_j‖_lat = o(1)
+   under the criterion above. This requires redoing the local defect
+   [I1] of the exact walk through order w⁻⁵, with remainders
+   O(w⁻⁶) + O(L⁻¹w^{−p}) + summable L⁻¹ terms, and rechecking that
+   [I2]'s corrections (αF′, H_j with M = L^{5/6}) keep their bounds at
+   ℓ = L^{1/5}. Re-derive the scalar bounds (a)–(c) of the transfer
+   report with γw⁻³ replaced by c₅w⁻⁵. That Ω₊ is odd removes k⁴ and k⁶
+   only from the scalar phase, not from the off-diagonal or
+   x-dependent parts of the operator.
+3. **Lemma C, rest of the spectrum and band mixing.** As obligation 1
+   of the cubic gate, at ℓ = L^{1/5}: control the detector contribution
+   from outside the shrinking momentum region, the complementary
+   polarization, interband conversion and any additional propagating
+   channel of the modified symbol; or a full-lattice approximation by a
+   trajectory with controlled tails.
+4. **Endpoints.** o(1) initial lifting error (the frame correction
+   T − I is O(ℓ⁻¹) on the data) and o(1) final lifting error on the
+   detector.
+5. **Scalar limit.** Existence of p_sc and convergence of the finite-L
+   scalar readout to it. Strict positivity of p_sc is a separate
+   claim; if made, it needs an analytic argument or a rigorous
+   enclosure, no floating point.
+6. **Review.** Before any promotion, review by a family other than the
+   author's (Claude), with the user's permission, given the exact
+   verifier, the transfer proof and the dependence on the inherited
+   A/B proof. Record hashes and actual scope.
+
+Lemma order: Step 0, then A, B, C, endpoints. The stop rule is applied
+lemma by lemma.
+
+## Verdicts
+
+- **PASS** if |p_ex(V₀) − p_sc| → 0 is proved.
+- **COUNTEREXAMPLE_VERIFIED** if limsup |p_ex(V₀) − p_sc| > 0 is proved
+  (an order-one discrepancy). This refutes the proposed quintic transfer
+  for V₀ in this protocol.
+- **OPEN_AFTER_QUINTIC_READOUT_ANALYSIS** if, after the corrected
+  trajectory is built, a term remains whose sum does not tend to zero and
+  whose contribution to the detector cannot be bounded. Record the term,
+  its scale and the missing inequality.
+- Separately, **POSITIVE_SCALAR_LIMIT** if p_sc > 0 is proved. Only PASS
+  together with POSITIVE_SCALAR_LIMIT says that V₀ is not opaque at this
+  scale in this protocol.
+
+## Abandoning the line
+
+Separately from the verdicts:
+- Stop with no verdict if Step 0 fails (the block-diagonal entry does not
+  reproduce c₅, or the sign check fails).
+- On COUNTEREXAMPLE_VERIFIED, abandon the quintic scalar reduction as the
+  description of V₀'s detector at ℓ ≍ L^{1/5}. This says nothing about
+  other rules or other scales.
+- On OPEN, close the attempt; do not continue it by numerics.
+- Finite sizes do not decide between these outcomes. At L = 10⁵ and 10⁶,
+  ℓ = L^{1/5} is 10 and about 16 sites, and L^{1/5} and L^{1/4} differ by
+  a factor L^{1/20}, about 2 at L = 10⁶. No size sweep is part of this
+  gate; any finite-size computation would be orientation only.
+
+## What this draft does not cover
+
+- Any λ ≠ 1, any other witness, any other rule, including other
+  cubic-cancelling factors (which would generally have a different c₅).
+- Universality of the quintic law, or whether c₅ alone determines the
+  readout across rules.
+- The comparison with U at the same ℓ (its cubic effective time is of
+  order L^{2/5}, so its scalar limit is a different question).
+- Orders above those needed by the summability criterion.
