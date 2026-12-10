@@ -48,9 +48,24 @@ O(L^{−1/4} + L^{−1/n}) at fixed λ; p_n(τ) > 0 for every odd n ≥ 3 and
 τ ≠ 0 (contour shift with σ of the sign of τ, entire extension,
 isolated zeros). Author candidates only, not assigned: U1
 PROVED_UNDER_FROZEN_CONTRACT, POSITIVE_SCALAR_LIMIT, equal limits for
-U2 and U3, U4 → p₇(2c₇/7). Obligations 0–5 have author candidates;
-obligation 6 (cross-family review, user permission and reviewer
-choice) open. Nothing promoted.
+U2 and U3, U4 → p₇(2c₇/7). Obligation 6, round 1 (user permission
+«si», reviewer Astra gpt-6-astra, brief 4a7546e, record 7379f45):
+U-A, U-B, U-C FAIL; Step 0, endpoints, condition-5 deduction
+INCONCLUSIVE; scalar limit PASS. U-B failed on route bounds that class C
+does not give (D_L construction: coin R(y²), frozen symbol I, unbounded
+source). Author repairs, class unchanged: U-A R-A1–R-A3 and U-C
+R-C1–R-C2 (a8f9bf9), U-B R-B1 localization to |x| ≤ 2L and R-B2
+(8c639c6), U-C note (d96cfc5). Round 2 (Astra, record d199407): all
+seven repairs and repaired U-A, U-B, U-C PASS, for each rule with
+constants depending on local coin norms Λ_k on [−3, 3]; the uniformity
+clauses of obligations 2 and 3 are not met. Endpoints constants sentence
+corrected (ea313b7). Amendment 1
+(theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE_AMENDMENT_1.md)
+APPROVED by the user 2026-12-10 («si»): declares those two clauses not met, assesses U1 on
+its frozen per-rule criterion, uniformity over C OPEN. Still open before
+any verdict: endpoints not re-checked after the repairs; Step 0 and
+condition 5 for the anchors lack the identification of the inherited U_L
+coins. Nothing promoted.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
