@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-10
 
-**Leading-order universality of the horizon readout — branch-local OPEN.**
+**Leading-order universality of the horizon readout — branch-local PROMOTED (per rule, Amendment 1).**
 The user authorized freezing and execution of
 theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md («Ejecuta el
 contrato», 2026-12-09), frozen at the commit adding this entry (base
@@ -66,6 +66,39 @@ its frozen per-rule criterion, uniformity over C OPEN. Still open before
 any verdict: endpoints not re-checked after the repairs; Step 0 and
 condition 5 for the anchors lack the identification of the inherited U_L
 coins. Nothing promoted.
+Update 2026-12-10. Identification of the inherited U_L coins with the
+Step 0 symbol: reports/2026-12-10--dispersive-horizon-leading-order-universality-UL-coin-identification.md
+(71ced8f). Round 3 (Astra, record a0f468f): identification, Step 0 for
+the anchors, condition 5 for the anchors, endpoints E1–E6 per rule, all
+PASS. Round 4, second family (Grok grok-4.7, xAI, user authorization
+«otra ronda pero hecha por Grok», record 8d0420b, Astra reports not
+attached): Step 0 with identification, U-A, U-B, U-C, endpoints, scalar
+limit and condition 5, all PASS per rule; no step needs uniformity over C
+once the rule is fixed. No reviewer ran the verifier or checked hashes;
+the verifier record is the author's run 2 (46 checks, exit 0).
+**Promotion** (user authorization «autorizacion para ejecutar de una
+vez», 2026-12-10), under the frozen gate (8625fbb) as amended by
+Amendment 1 (5f61b2b):
+- **U1 — PROVED_UNDER_FROZEN_CONTRACT**, for each rule in C, with
+  constants depending on the class bounds and on the local norms Λ_k of
+  the coin profiles on [−3, 3]; not uniform over C. For each rule in C
+  and each fixed λ > 0, p_ex → p_n(τ_*), at rate O(L^{−1/4} + L^{−1/n}).
+- **U2, U3, U4 — PASS** (implied by U1, the anchors being in C by Step 0,
+  the identification and the condition-5 deduction): equal limits
+  p₅(τ_*) for the tanh and y/√(1+y²) profiles; equal limits for V₀ and
+  V₀^{(q)} with τ_* = (2/5)c₅; p_ex → p₇(2c₇/7) for W at L^{1/7}.
+- **POSITIVE_SCALAR_LIMIT**: p_n(τ) > 0 for every odd n ≥ 3 and every
+  real τ ≠ 0, hence for every rule in C and every λ > 0. No numerical
+  value or lower bound of p_n(τ_*) is given.
+- The abandonment criterion (a proved difference of limits for U2 or U3)
+  is not met. Not claimed: uniformity over C or a class-uniform rate
+  (OPEN; obligations 2 and 3 uniformity clauses declared not met by
+  Amendment 1; a uniform version needs a new charter); λ → 0 or ∞ with L;
+  internal dimension > 2, interactions, several horizons; any physical
+  realization. NOVELTY = OPEN (scaling with the dispersive order is prior
+  art, Coutant–Parentani–Finazzi 2012; the candidate content is the
+  rigorous discrete per-rule class statement). Branch-local:
+  promotion to main is a separate user decision.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
