@@ -17,6 +17,14 @@ computation; no new script. Every gate verdict below is an **author
 candidate**. None is assigned or promoted before obligation 6, review by
 another family.
 
+**Correction after the Astra re-review**
+(reports/reviews/2026-12-10-leading-order-universality-repairs-astra/informe_astra.md,
+d199407). The constants sentence of the Statement said C depends "only on
+the class bounds". After U-B R-B1 (8c639c6) the errors consumed in E2 and
+E3 carry constants that also depend on the local norms Λ_k of the coin
+profiles on [−3, 3], so that sentence is corrected below. Nothing else in
+this report is changed here.
+
 ## Notation
 
 Fourier convention: f̂(p) = ∫e^{ipz}f(z)dz, with inverse
@@ -43,7 +51,13 @@ For every rule in C with horizon order n and every fixed λ > 0,
 
   |p_ex − p_n(τ_*)| ≤ C (L^{−1/4} + L^{−1/n})   for L ≥ L₀,
 
-with C depending only on the class bounds, f_* and λ. In addition, for
+with C and L₀ depending on the class bounds, on the local norms Λ_k of
+the coin profiles on [−3, 3] (U-B R-B1), on f_* and on λ. C is finite for
+every rule in C but is not controlled by the class bounds alone: the
+D_L family with coin R(Ay²) keeps every class bound fixed while the
+first-order source grows with A. The estimate is a limit for each rule,
+not uniform over C; gate obligations 2 and 3 ask for that uniformity,
+which this proof does not give. In addition, for
 every odd n ≥ 3 and every real τ ≠ 0, p_n(τ) = ∫₁²|g_τ|² is finite and
 strictly positive. Since c_n ≠ 0 in C, τ_* ≠ 0.
 
