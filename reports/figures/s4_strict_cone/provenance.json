@@ -1,0 +1,13 @@
+{
+  "script": "scripts/plot_s4_strict_cone_counterexample.py",
+  "script_sha256": "93a084df1602709afc09861947c6181c5041c55f143c50a1681d7884a13f3ad0",
+  "git_head": "9c1d602afc9e579687caaedcd45a17aec4c73cbb",
+  "a_panel": 0.5,
+  "theta": "pi/4",
+  "max_unitarity_error": 4.440892098500626e-16,
+  "small_k_slope": 0.28867638459662004,
+  "expected_slope": 0.2886751345948129,
+  "numpy": "1.26.4",
+  "matplotlib": "3.10.8",
+  "status": "illustration; panels (a),(c) closed forms, (b) float diagonalization"
+}
