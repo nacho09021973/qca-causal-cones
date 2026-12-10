@@ -4,7 +4,8 @@ Preregistration: `632301fb98f75758c89fc16024497f774bf41e2e`,
 `theory/THIRRING_GENERIC_CHI_FLAVOUR_GATE.md`. Branch:
 `research/thirring-isolated-spectator`. User authorized continuation.
 This report records the author analysis of T1 and T3 and the execution
-of T2. Evidence level: PRELIMINARY. Independent review is pending.
+of T2. Evidence level: PRELIMINARY. Reviewed by Astra (`35237b5`); repairs
+in Sec. 6. Promotion is pending.
 
 ## 1. Known, question and abandonment
 
@@ -64,15 +65,20 @@ this is the separation from q_r=q_l, where the shifted and swapped
 partners coalesce. The total momenta are −mu+O(delta) and pi−mu+O(delta),
 so neither half-total momentum is a multiple of pi/2. To check the
 exceptional eigenvalues of Lemma 1 independently, their phases at these
-two total momenta are, relative to 0 or pi, ±[q_r+q_l]. The scattering
-phases relative to those origins have magnitudes given by
-omega(q_r)+omega(q_l) and omega(q_r)−omega(q_l), up to a sign. After
-division by mu the exceptional magnitudes tend uniformly to 1. The
-scattering magnitudes tend to sqrt(2)+sqrt(5) and sqrt(5)−sqrt(2),
-respectively. The first is greater than 1 and the second is strictly
-less than 1 by the strict Lipschitz inequality for sqrt(1+Q²) on [1,2].
-Thus the spectral distances from the exceptional eigenvalues are
-bounded below by a positive constant times mu for sufficiently small mu.
+two total momenta are, relative to 0 or pi, ±[q_r+q_l]. In the (+,+)
+sector the scattering eigenvalue is e^{−i[omega(q_r)+omega(q_l)]}. In
+the mixed sector the second carrier is band − at q_l+pi; since
+cos omega = nu cos q gives omega(q_l+pi) = pi − omega(q_l), its
+eigenvalue is e^{−i omega(q_r)} e^{+i omega(q_l+pi)}
+= −e^{−i[omega(q_r)+omega(q_l)]}. So in both sectors the scattering
+phase relative to its origin has magnitude omega(q_r)+omega(q_l).
+(Repaired after the Astra review, Sec. 6: the first version used
+omega(q_r)−omega(q_l) for the mixed sector, which is wrong.) After
+division by mu the exceptional magnitudes tend uniformly to 1 and the
+scattering magnitude tends uniformly to sqrt(2)+sqrt(5) > 1. Thus the
+spectral distances from the exceptional eigenvalues are bounded below
+by a positive constant times mu for sufficiently small mu, with limiting
+constant sqrt(2)+sqrt(5)−1 after division by mu.
 
 ## 3. Packet transfer (T1)
 
@@ -216,3 +222,54 @@ relativistic regime, coexistence and novelty remain OPEN. The next
 gate-cycle stage is independent review of the analytic bridge and exact
 checks, subject to separate authorization. No external review or promotion
 is recorded here.
+
+## 6. Independent review and repairs
+
+Sealed review by GPT-6 Astra (`gpt-6-astra`, OpenAI), one round,
+authorized by the user («pues pasaloo a Astra», 2026-12-10), recorded at
+`35237b5` in `reports/reviews/2026-12-10-thirring-generic-chi-flavour-astra/`.
+Tool `~/herramientas` `4a4fcca`. Reviewed copy of this report: SHA256
+`c01a54a4…` (commit `5bde9a8`). The contract proposed Grok (Sec. 9); the
+user chose Astra. Reviewer verdicts: G1 repair needed in the written
+proof, conclusion kept after the repair; G2 holds.
+
+Repairs, each checked by the author before applying:
+
+- **R1 (mixed-sector spectral phase, Sec. 2).** The mixed-sector
+  scattering phase was written with omega(q_r)−omega(q_l). With the
+  second carrier at q_l+pi in band −, omega(q_l+pi) = pi − omega(q_l) and
+  the eigenvalue is −e^{−i[omega(q_r)+omega(q_l)]}. The magnitude is the
+  sum in both sectors. Second route: applying Gamma to one carrier gives
+  one sign per step, as stated in Sec. 2 for the free partners. The
+  Lipschitz step is removed. The margin from the exceptional
+  eigenvalues is larger: (sqrt(2)+sqrt(5)−1)mu in the limit. The
+  conclusion of Sec. 2 is unchanged. Sec. 2 is corrected in place.
+- **R2 (erratum to the contract transcription).** The frozen contract,
+  Sec. 1 ("Source formula"), writes g_± in both arguments. The formula
+  used here and in the verifier is
+  T_{+,s} = [g_+(q_1) + z g_s(q_2)] / [g_s(q_2) + z g_+(q_1)], with
+  s = − and q_2 = q_l+pi in the mixed sector, derived in Sec. 2 from the
+  contact equation. The contract bytes are not changed. The reviewer marks
+  the literal attribution to Eq. (12) of 1711.03920 as [UNVERIFIED] on its
+  side, since that page was not attached.
+- **R3 (run 1 to run 2).** The reviewer could not audit which code
+  changed between runs. `git diff d3ed146 9c1d602 --
+  scripts/verify_thirring_generic_chi_flavour.py` shows 7 insertions and
+  2 deletions, all in the two predicates "beta is nonzero" and
+  "det B(-PV) != 1", replaced by exact witnesses of the same
+  propositions. No criterion changed.
+- **Labels and scope of checks.** The verifier label "centre value"
+  means the limiting value at the centres, not the exact transmission
+  at mu > 0. Check F4 builds the images S → T_+ S, X → T_− X inside the
+  code, so its no-leakage result does not test the physical leakage;
+  that is a written argument (Secs. 3–4). The verifier bytes are not
+  changed, since a change would need a new review.
+
+Accepted scope (reviewer, after R1–R2): for this single collision, with
+the declared packets, times and frames, ‖K_mu − V‖, ‖E_mu‖ = O(mu^(1/2));
+the crossing gate is not an allowable matchgate.
+`A5_OBSTRUCTION_LIFTED_AT_CHI` means only that the identification of each
+crossing with a matchgate used in A5 fails in this instance. It does not
+show hardness of classical simulation, composition, universality, F or
+coexistence. The repairs were not re-reviewed. Promotion requires a
+separate user decision.

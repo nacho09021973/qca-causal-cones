@@ -4315,3 +4315,19 @@ in the declared geometry. The operator-norm packet comparison is analytic.
 Independent review and promotion remain pending separate authorization.
 F, COEXISTENCE and NOVELTY remain OPEN. Execution closed. Branch-local
 on `research/thirring-isolated-spectator`.
+
+**Fixed-coupling Thirring flavour collision reviewed — 2026-12-10:** user
+«pues pasaloo a Astra». Sealed GPT-6 Astra review, one round, recorded at
+`35237b5` (the contract proposed Grok; the user chose Astra). Reviewer
+verdicts: G1 repair needed in the written proof, conclusion kept; G2
+holds. Repairs R1–R3 applied by the author, each checked first: R1
+mixed-sector spectral phase (sum, not difference, of the two omegas;
+margin (sqrt(2)+sqrt(5)−1)mu); R2 erratum to the contract's transcription
+of the source formula, contract bytes unchanged; R3 run-1 to run-2 diff
+confined to two nonzero witnesses. [Report, Sec. 6](../reports/2026-12-09--thirring-generic-chi-flavour-t1.md).
+Accepted scope: this single collision, O(mu^(1/2)) in operator norm, not
+an allowable matchgate; `A5_OBSTRUCTION_LIFTED_AT_CHI` means only that
+A5's matchgate identification fails here. Repairs not re-reviewed.
+Status: PRELIMINARY; INDEPENDENT_REVIEW_REPAIR_APPLIED; PROMOTION_PENDING
+(user decision). F, COEXISTENCE and NOVELTY remain OPEN. Branch-local on
+`research/thirring-isolated-spectator`.
