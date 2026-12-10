@@ -10,6 +10,35 @@ frozen at 8625fbb. Uses Step 0 (5a5f0e7) and
 by a Claude model. It needs review by another family (gate obligation 6).
 No computation; no new script.
 
+**Repairs after the Astra review**
+(reports/reviews/2026-12-10-leading-order-universality-astra/informe_astra.md,
+7379f45: U-B FAIL on f49c7171…; applied by the author, not re-reviewed).
+Class C is unchanged.
+
+- **R-B1 (route expansion, steps 0 and 3).** The review's D_L
+  construction (coin R(y²), frozen symbol I, first-order route term −2yJ)
+  shows that class C does not give K_d = K_d^{fr} + L⁻¹J_d + O(L⁻²) with
+  J_d bounded uniformly on ℝ, nor a bounded source g. The repair does not
+  use that expansion outside |x| ≤ 2L. There, every coin is evaluated at
+  |y| ≤ 3, where each fixed smooth profile has bounded derivatives. Outside,
+  the defect is bounded with ‖K_d‖ bounded and the Schwartz tails of F_j,
+  at total cost O(L^{1−N/2}) for any N. The source becomes g = χg₀, with χ
+  a fixed cutoff supported in |y| ≤ 2 (new step 0′). The identity
+  B + Bᵀ = −∂_yA₀ is pointwise and still gives −v′/2 exactly, at every y.
+- **R-B2 (sign of s, step 0).** "s ≤ τ_*" now reads |s| ≤ |τ_*|, as in
+  U-A R-A2.
+- **Deviation from the obligation's wording, not repaired.** Gate
+  obligation 2 says "All constants depend on the rule only through the
+  class bounds." After R-B1 the constants also depend on the local norms
+  Λ_k of the coin profiles on [−3, 3]. These are finite for every rule in
+  C but are not class bounds. The D_L family with coin R(Ay²) keeps the
+  frozen symbol, hence every class bound, fixed for all A, while the
+  first-order source is g₀^{(A)} = g₀ − 2Ay. So the first-order source is
+  not determined by the class bounds; this proof cannot meet that clause.
+  Whether another proof could is not decided here. U1 is a per-rule limit
+  at fixed λ and does not use uniformity in the rule; whether this
+  satisfies obligation 2 is for the user and the reviewer.
+
 ## Statement
 
 Let W_L be in class C with horizon order n, ℓ = λL^{1/n} and
@@ -23,15 +52,19 @@ Let p(y, k) be the analytic + eigenvector of M_y(k), normalized by
 polynomial; P_0 = u₊. Define the lifted state
 (QF)(x) = Σ_a P_a(x/L)(i∂ₓ)^aF(x), sampled on ℤ.
 
-Then there is a smooth bounded function g(y) such that
+Then there is a smooth function g(y), supported in |y| ≤ 2 and bounded
+with all its derivatives (g = χg₀, step 0′; R-B1), such that
 
   W_L(QF_j) = QF_{j+1} + L⁻¹ g(x/L) u₋(x/L) F_j + R_j,
 
   Σ_{j<m} ‖R_j‖_lat ≲ Lℓ^{−(n+1)} + ℓ^{−1} + W/L + L⁻¹ log L
                    = O(λ^{−n−1}L^{−1/n} + λ^{−1}L^{−1/n} + L^{−1/2}).
 
-The constants depend on the rule only through the class bounds (range,
-number of factors, gap g, coin-profile derivatives), and on f_* and τ_*.
+The constants depend on the rule through the class bounds (range,
+number of factors, gap, condition-5 bounds on M_y) and through the local
+norms Λ_k = max over coin profiles of sup_{|y|≤3}|∂_y^k(profile)|, which
+are finite for every rule in C but are not class bounds (R-B1); and on f_*
+and |τ_*|.
 The u₊ component of the first-order gradient is exactly −v′/2, for every
 rule in C.
 
@@ -42,11 +75,13 @@ is a sum over routes of products of real matrices: coins, and the
 projectors of the conditional shifts. Coins are evaluated at sites x + r,
 with |r| ≤ R. Freezing them at y = x/L gives K_d^{fr}(y), and the frozen
 symbol M_y(k) = Σ_d K_d^{fr}(y)e^{−ikd}. Taylor expansion of each coin
-profile about the exit site x gives, uniformly,
+profile about the exit site x gives, for |x| ≤ 2L and L ≥ R (step 0′),
 
   K_d(x) = K_d^{fr}(y) + L⁻¹J_d(y) + O(L⁻²),
 
-with J_d smooth, bounded and **real**. Moments:
+with J_d smooth and **real**, J_d and the O(L⁻²) remainder bounded on
+|y| ≤ 3 by constants depending on Λ₁, Λ₂, R and the number of factors.
+On ℝ, J_d need not be bounded (R-B1). Moments:
 Σ_d d^m K_d^{fr} = i^m ∂_k^m M_y(0). With M = I + ikA₀ + O(k²), this gives
 Σ_d K_d^{fr} = I and Σ_d d K_d^{fr} = −A₀. A₀(y) is real symmetric
 (U-A, point 1), with eigenpairs (v, u₊), (v₋, u₋). So on a smooth Φ,
@@ -56,9 +91,38 @@ Taylor remainder at shifted points.
 Lattice norms are controlled by the cell inequality
 ‖h|_{ℤ+δ}‖² ≤ ‖h‖² + 2‖h‖‖h′‖ (uniform in δ), applied after Minkowski
 to integral remainders. For F_t, ‖x^h∂ₓ^qF_t‖₂ ≲ w_t^{h−q}, by the same
-Fourier argument as U-A point 3, with s ≤ τ_*. Sums:
+Fourier argument as U-A point 3, with |s| ≤ |τ_*| (R-B2). Sums:
 Σ_{j<m}w_j^{−p} = O(Lℓ^{−p}) and Σ_{j<m}w_j = O(LW) are geometric;
 Σ_{j<m}1 = O(L log L).
+
+**0′. Localization (R-B1).** Fix χ ∈ C_c^∞(ℝ), 0 ≤ χ ≤ 1, χ = 1 on
+[−1, 1], supp χ ⊂ [−2, 2]. Write the defect as
+D_j = W_L(QF_j) − QF_{j+1} − L⁻¹g(x/L)u₋(x/L)F_j, g = χg₀, and split its
+lattice norm over |x| ≤ 2L and |x| > 2L.
+
+- *Outer region.* For |x| > 2L, χ(x/L) = 0, and D_j(x) involves only
+  (QF_j)(x + d), |d| ≤ R, and (QF_{j+1})(x), all at |x′| ≥ 2L − R ≥ L.
+  Each K_d(x) is a sum over a fixed number of routes of products of
+  orthogonal coins and projectors, so ‖K_d(x)‖ ≤ N_R for every x, with no
+  derivative bound needed. The P_a are bounded on ℝ (condition 5, via
+  U-A R-A3). With a smooth θ, θ = 1 on |y| ≥ 1, θ = 0 on |y| ≤ 1/2, the
+  cell inequality applied to θ(x/L)∂^aF_j and
+  ‖θ(x/L)∂^aF_j‖₂ ≤ (L/2)^{−N}‖x^N∂^aF_j‖₂ ≲ L^{−N}w_j^{N−a} give
+  ‖1_{|x|>2L}D_j‖_lat ≲ (w_j/L)^N for every N, with constants depending on
+  N_R, R, f_*, |τ_*| and condition 5. Summing,
+  Σ_{j<m}(w_j/L)^N = O(L^{1−N}W^N) = O(L^{1−N/2}); N = 4 gives O(L⁻¹).
+- *Inner region.* For |x| ≤ 2L and L ≥ R, every coin entering K_d(x) is
+  evaluated at |y| ≤ 3. There the expansion of step 0 holds with
+  constants depending on Λ₁, Λ₂. Steps 1–5 below are pointwise in x,
+  multiplied by norms of derivatives of F_j at bounded shifts.
+  Restricting every norm to |x| ≤ 2L only decreases it, so the bounds of
+  steps 1–5 hold on the inner region with the global coin bounds replaced
+  by Λ_k. Step 3 defines g₀ on |y| < 3. On |x| ≤ L, χ = 1 and g = g₀. On
+  L < |x| ≤ 2L the replacement of g₀ by g costs
+  ‖L⁻¹(1 − χ)g₀u₋F_j‖_lat ≲ L⁻¹(w_j/L)^N, which sums to o(1).
+
+Together, the localization adds O(L⁻¹) to the sum of the statement and
+changes no rate.
 
 **1. Frozen identity.** M_y − λ₊I = O(k) and P − p = O(k^n), so
 
@@ -121,8 +185,12 @@ Now project the first-order term on u₊:
   = −½∂_yv (Hellmann–Feynman).
 
 Since v′(x) = L⁻¹∂_yv, the u₊ component is exactly −(v′/2)F. The u₋
-component is L⁻¹g F, with g = ⟨u₋, Bu₊⟩ − v₋⟨u₋, u₊′⟩, smooth and
-bounded. For U_L the repository audit found the same structure (−v′/2
+component is L⁻¹g₀F, with g₀ = ⟨u₋, Bu₊⟩ − v₋⟨u₋, u₊′⟩. g₀ is smooth on
+ℝ and bounded with its derivatives on |y| ≤ 3 by constants depending on
+Λ_k and condition 5; it need not be bounded on ℝ (R-B1). The identity
+B + B† = −∂_yA₀ is pointwise: at each y it follows from W_L*W_L = I
+applied to φ supported near y. So the u₊ component −v′/2 is exact at
+every y. The source carried forward is g = χg₀ (step 0′). For U_L the repository audit found the same structure (−v′/2
 and θ_L′) by explicit route computation; here it holds for every rule
 in C.
 
@@ -167,6 +235,13 @@ statement. ∎
 - Not covered: the opposite-branch correction (U-C), the endpoints
   (initial and final lift, normalization, detector), and the scalar limit
   and its positivity.
+- **Consequence for U-C (R-B1).** With g = χg₀, h_j = L⁻¹(g/v₋)F_j is
+  supported in |x| ≤ 2L. ρ_M is supported in [−L, L] and H_j(x) =
+  ∫_{−∞}^x(h_j − a_jρ_M) vanishes for x > 2L, so H_j is supported in
+  |x| ≤ 2L. The walk acting on u₋H_j in U-C step 3 then evaluates coins
+  only at |y| ≤ 3, where the route expansion holds with constants Λ_k.
+  This is the condition recorded in U-C's "Not repaired here" note. That
+  note is not edited here.
 - Dependence: U-A and Step 0 only. It does not use the unreviewed
   quintic transfer, the U_L route audit or the A/B proof. The audit is
   cited only as a consistency check for one rule.
