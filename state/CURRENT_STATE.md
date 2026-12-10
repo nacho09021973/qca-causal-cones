@@ -4331,3 +4331,27 @@ A5's matchgate identification fails here. Repairs not re-reviewed.
 Status: PRELIMINARY; INDEPENDENT_REVIEW_REPAIR_APPLIED; PROMOTION_PENDING
 (user decision). F, COEXISTENCE and NOVELTY remain OPEN. Branch-local on
 `research/thirring-isolated-spectator`.
+
+**Fixed-coupling Thirring flavour gate promoted — 2026-12-10:** user «1»,
+choosing promotion among the two pending decisions. Contract `632301f`;
+execution `d3ed146`/`9c1d602`/`5bde9a8` (report
+`reports/2026-12-09--thirring-generic-chi-flavour-t1.md`, verifier
+`scripts/verify_thirring_generic_chi_flavour.py`, 37/37, SHA-256
+`80c776c0…`); sealed review GPT-6 Astra (`gpt-6-astra`, `revision-ciega
+astra`, `~/herramientas` `4a4fcca`) at `35237b5`; repairs R1–R3 at
+`33d2c36`. Promoted outcomes, **ESTABLISHED for the declared instance
+only** (z = (3−4i)/5, the flavour-packet contract's two packets, code,
+times and frames, μ → 0):
+G1 `FLAVOUR_GATE_AT_CHI_ESTABLISHED`, ‖K_μ − V‖, ‖E_μ‖ = O(μ^(1/2)) in
+operator norm, uniform over the code, with no residual global phase;
+G2 `NON_MATCHGATE_CROSSING`, det A(−PV) = 1 ≠ det B(−PV); line
+`A5_OBSTRUCTION_LIFTED_AT_CHI`, meaning only that A5's identification of
+each crossing with an allowable matchgate fails at this instance.
+Caveats: the bridge, tail, spectral-margin, phase-fixing and T3 steps are
+written arguments, checked by one reviewing family; repairs R1–R2 were
+checked by the author and not re-reviewed. Not promoted: hardness of
+classical simulation, composition, universality, other χ, codes or
+packets, finite-μ corrections. F, COEXISTENCE and NOVELTY remain OPEN.
+No push or merge to main authorized by this entry. The repository pause
+remains in force otherwise. Branch-local on
+`research/thirring-isolated-spectator`.
