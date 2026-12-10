@@ -1439,6 +1439,25 @@ from this reconciliation. The repository pause remains in force.
 NOVELTY: candidacy closed (user decision 2026-11-17; see the Sec. 4
 table).**
 
+**Cross-family review (2026-12-10, user «sí, lanza la revisión ciega con
+Grok»):** the 2026-09-15 review (`aeec462`) does not record which model or
+person performed it, so it did not count as a different-family review.
+Sealed blind review by Grok (`grok-4.7`, `revision-ciega grok`,
+`~/herramientas` `4a4fcca`) of the analytic note and both certificates as of
+`1dae941`/`aeec462`, unchanged since: **se sostiene**, no correctness
+objections. Grok re-derived by hand the vertex trace (including
+`|a(2a^2-1)| < 1` on `(0,1)`), `conv(S_n/n) = C_micro` for every `n`,
+irreducibility, `P_+ Gamma_i P_+ = a sigma_i P_+` and the metric identity, and
+judged that multiplicity 4, Floquet-shifted nodes and comparing one doublet
+with the full symbol's body are the content of the counterexample, not a
+hidden assumption excluded by the strong form. It notes that the two
+certificates are independent in method but not in origin, and that neither
+certifies the asymptotic body or the passage from compression to `c_0`
+(analytic). [Brief and unaltered report](../reports/reviews/2026-12-10-s4-strict-cone-counterexample-grok/informe_grok.md)
+(`3be231e`). Status unchanged; this adds the cross-family review. Illustration
+(not a certificate): [figure](../reports/figures/s4_strict_cone/s4_strict_cone.png),
+`scripts/plot_s4_strict_cone_counterexample.py` (`823ba34`).
+
 | Item | Declaration |
 | --- | --- |
 | Geometry | d=3, `N_3 = {(+/-1,+/-1,+/-1)/sqrt(3)}`, all eight modes active, no on-site coefficient, one complete update per time unit, phase `exp(-i k.h)` |
