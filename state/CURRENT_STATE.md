@@ -4355,3 +4355,20 @@ packets, finite-μ corrections. F, COEXISTENCE and NOVELTY remain OPEN.
 No push or merge to main authorized by this entry. The repository pause
 remains in force otherwise. Branch-local on
 `research/thirring-isolated-spectator`.
+
+**Thirring bound-state speed gate frozen — 2026-12-10:** user «b» (draft)
+and «autorizo congelacion». `theory/THIRRING_BOUND_STATE_SPEED_GATE.md`,
+OPEN / NOT EXECUTED, frozen by this commit. Motivation: the naturalness
+problem of `astro-ph/0505267v2` (p. 11, Sec. 3.4), recorded in
+`investigaciones/2026-12-10-jacobson-liv-observational/comprobacion.md`
+(`eee364a`). The one-particle dispersion is interaction-independent
+(1711.03920 Eq. (2)), so the only candidate second species is the bound
+band. S1 asks for the uniform scaling limit
+ω_b(μQ)/μ → sqrt(2 + Q²) at χ = π/2, beyond the PRELIMINARY P²
+coefficient c_b² − c_f² = −μ²/3 + O(μ⁴) of the 2026-11-09 two-particle IR
+report. S2 asks for the low-energy composite, the limit of c_b² and the
+O(μ²) split at z = (3−4i)/5. A proved O(1) split or non-relativistic limit
+is `COUNTEREXAMPLE_VERIFIED`. Execution, verifier, external transmission,
+review and promotion require separate authorization. F, COEXISTENCE and
+NOVELTY remain OPEN. The repository pause remains in force otherwise.
+Branch-local on `research/thirring-isolated-spectator`.
