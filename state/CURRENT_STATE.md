@@ -1,6 +1,6 @@
 # CURRENT_STATE
 
-**Date:** 2026-12-09
+**Date:** 2026-12-10
 
 **Leading-order universality of the horizon readout — branch-local OPEN.**
 The user authorized freezing and execution of
@@ -39,7 +39,18 @@ author PASS (candidate proof), unreviewed: mean-subtracted primitive with
 M = L cancels the u₋ source exactly; total defect sum with U-B
 O(L^{−1/4} + L^{−1/n}) in full lattice norm for every rule in C at fixed
 λ (M = L balances √(W/M) and L⁻¹√(MW)). Endpoints and scalar limit
-pending.
+authorized («Si», 2026-12-10) and written:
+reports/2026-12-10--dispersive-horizon-leading-order-universality-endpoints-scalar-limit.md,
+author PASS (candidate proofs), unreviewed: initial lift and
+normalization O(ℓ⁻¹), telescoping by unitarity, final lift, norm to
+window probability and Riemann sum give |p_ex − p_n(τ_*)| =
+O(L^{−1/4} + L^{−1/n}) at fixed λ; p_n(τ) > 0 for every odd n ≥ 3 and
+τ ≠ 0 (contour shift with σ of the sign of τ, entire extension,
+isolated zeros). Author candidates only, not assigned: U1
+PROVED_UNDER_FROZEN_CONTRACT, POSITIVE_SCALAR_LIMIT, equal limits for
+U2 and U3, U4 → p₇(2c₇/7). Obligations 0–5 have author candidates;
+obligation 6 (cross-family review, user permission and reviewer
+choice) open. Nothing promoted.
 
 **Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
 authorized freezing and execution of
