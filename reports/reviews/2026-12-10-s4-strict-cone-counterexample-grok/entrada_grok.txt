@@ -1,0 +1,662 @@
+IMPORTANT: you have no tools in this session: no code execution, no terminal, no files, no file search, no web. Do not emit tool calls of any kind and do not look for further files: everything you will receive is in this message. Write your answer directly.
+
+Revisa adversarialmente el contraejemplo adjunto a la afirmación fuerte
+B_infty^*: c_0 = c_strict^iso, donde c_strict^iso es el inradio del cuerpo
+causal estricto asintótico C_infty^strict (definido por el soporte exacto de
+Fourier de A^n, n -> infinito) y c_0 es la pendiente lineal de Weyl en el
+nodo. La familia es, en C^4 = C^2_sigma ⊗ C^2_tau, con 0<a<1, b=sqrt(1-a^2):
+T_x=b tau_x+a tau_z, T_y=b tau_y+a tau_z, T_z=-b tau_x+a tau_z,
+Gamma_i=sigma_i ⊗ T_i, A(k)=W_theta prod_i exp(-i k_i Gamma_i/sqrt3),
+W_theta=I ⊗ exp(-i theta tau_z), theta=pi/4. Veredicto del autor:
+C_infty^strict=C_micro=[-1/sqrt3,1/sqrt3]^3, c_strict^iso=1/sqrt3, pero
+c_0(a)=a/sqrt3 < 1/sqrt3; la familia es irreducible y D2-covariante con
+R_i=sigma_i ⊗ I. Tu objetivo es encontrar un error, un supuesto oculto o un
+hueco real, o explicar por qué se sostiene. No aceptes los PASS de los
+scripts como prueba.
+
+Comprueba desde las definiciones:
+(1) T_i Hermíticas e involutivas; descomposición en ocho coeficientes BCC
+    A_h = W P_x^{s_x} P_y^{s_y} P_z^{s_z}, sin término on-site; unitariedad;
+(2) covariancia D2: R_l A(k) R_l^† = A(l k), incluido que la acción sobre k
+    es la correcta para las rotaciones binarias;
+(3) la fórmula de la traza de los coeficientes de vértice y que no se anula
+    para 0<a<1 en theta=pi/4; si traza no nula implica no nilpotencia, y si
+    el argumento «n h_s solo se alcanza con la palabra h_s+...+h_s» da
+    conv(S_n/n)=C_micro para todo n; si la definición de C_infty^strict
+    usada es la que hace relevante la afirmación B_infty^*;
+(4) el argumento de irreducibilidad (conmutante común escalar), incluidas
+    las sumas con signo que recuperan W y W Gamma_i;
+(5) nodos en k=0: dos dobletes de rango dos en e^{∓i theta}, compresión
+    P_+ Gamma_i P_+ = a sigma_i P_+, y que de ahí sale un cono isótropo no
+    degenerado de velocidad a/sqrt3 (y que la teoría de perturbaciones de
+    primer orden es válida con dobletes separados en cuasienergía);
+(6) la métrica cuántica g_ij(0)=(1-a^2)/(6 sin^2 theta) delta_ij y la
+    identidad c_0^2 + 2 sin^2(theta) g_ii = 1/3, y que se presenta solo
+    como identidad de la familia;
+(7) si el contraejemplo refuta realmente la forma fuerte declarada
+    (localidad, unitaridad, homogeneidad, covariancia D2 discreta en la
+    vecindad BCC fija) o si depende de algo que esa forma excluía
+    implícitamente (p. ej. nodo a cuasienergía no nula, W no global,
+    multiplicidad interna, comparación de c_0 de un doblete con el cuerpo
+    del símbolo completo de dimensión 4);
+(8) correspondencia de los dos scripts con el documento, y si el segundo es
+    realmente independiente del primero.
+
+Se adjuntan el documento analítico y los dos scripts. No tienes acceso al
+repositorio ni puedes ejecutar código. Distingue lo que derivas a mano de lo
+que solo inspeccionas. No afirmes haber leído PDFs no adjuntados.
+
+Entrega en español: veredicto (se sostiene / reparación necesaria /
+refutado / no decidido), derivaciones críticas, objeciones ordenadas por
+gravedad con sección y reparación concreta, y el alcance exacto que
+aceptarías. Si no hay fallos, dilo sin inventar objeciones. Ninguna
+propuesta de protocolo o búsqueda adicional es necesaria.
+
+=== DOCUMENT 1: S4_STRICT_CONE_COUNTEREXAMPLE.md ===
+
+# S4 strict-cone counterexample family
+
+**Branch-local status:** analytic freeze for independent review.  
+**Canonical state:** unchanged; `state/CURRENT_STATE.md` remains authoritative until a later explicit promotion commit.
+
+## 1. Claim under test
+
+The strong form of the working hypothesis was
+
+\[
+B_\infty^*:\qquad c_0=c_{\rm strict}^{\rm iso},
+\]
+
+with the strict asymptotic body defined from exact Fourier support under iteration.
+
+This note gives an explicit `s=4` family on the same BCC neighborhood and the same non-trivial Pauli projective `D_2` symmetry class for which
+
+\[
+C_\infty^{\rm strict}=C_{\rm micro},\qquad
+c_{\rm strict}^{\rm iso}=\frac1{\sqrt3},
+\]
+
+but
+
+\[
+c_0(a)=\frac{a}{\sqrt3},\qquad 0<a<1.
+\]
+
+Thus the strict causal body alone does not fix the Weyl slope once the internal multiplicity is enlarged from `s=2` to `s=4`.
+
+This does **not** refute the classified `s=2` Pavia result.
+
+## 2. Definition of the family
+
+Let `sigma_i` act on the Pauli factor and `tau_i` on a two-dimensional multiplicity factor,
+
+\[
+\mathbb C^4=\mathbb C^2_\sigma\otimes\mathbb C^2_\tau.
+\]
+
+For
+
+\[
+0<a<1,\qquad b=\sqrt{1-a^2},
+\]
+
+define
+
+\[
+T_x=b\tau_x+a\tau_z,\qquad
+T_y=b\tau_y+a\tau_z,\qquad
+T_z=-b\tau_x+a\tau_z,
+\]
+
+and
+
+\[
+\Gamma_x=\sigma_x\otimes T_x,\qquad
+\Gamma_y=\sigma_y\otimes T_y,\qquad
+\Gamma_z=\sigma_z\otimes T_z.
+\]
+
+Each `T_i` is Hermitian and satisfies `T_i^2=I`, hence each `Gamma_i` is Hermitian and involutory.
+
+The original one-parameter counterexample uses
+
+\[
+W=I\otimes e^{-i\pi\tau_z/4}
+\]
+
+and
+
+\[
+A_a(\mathbf k)
+=W e^{-iq_x\Gamma_x}e^{-iq_y\Gamma_y}e^{-iq_z\Gamma_z},
+\qquad q_i=k_i/\sqrt3.
+\]
+
+A useful two-parameter deformation is
+
+\[
+A_{a,\theta}(\mathbf k)
+=W_\theta e^{-iq_x\Gamma_x}e^{-iq_y\Gamma_y}e^{-iq_z\Gamma_z},
+\qquad
+W_\theta=I\otimes e^{-i\theta\tau_z}.
+\]
+
+The counterexample itself requires only `theta=pi/4`.
+
+## 3. Exact unitarity and BCC Fourier support
+
+Because `Gamma_i^2=I`,
+
+\[
+e^{-iq_i\Gamma_i}=e^{-iq_i}P_i^+ + e^{iq_i}P_i^-,
+\qquad
+P_i^\pm=\frac{I\pm\Gamma_i}{2}.
+\]
+
+Therefore, with
+
+\[
+h_s=\frac{(s_x,s_y,s_z)}{\sqrt3},\qquad s_i\in\{\pm1\},
+\]
+
+and the repository Fourier convention `exp(-i k.h)`, the only Fourier coefficients are
+
+\[
+A_{h_s}^{(a,\theta)}
+=W_\theta P_x^{s_x}P_y^{s_y}P_z^{s_z}.
+\]
+
+There are exactly eight BCC modes and no on-site coefficient `A_e`.
+
+Unitarity is exact for every `k`, since the four factors in `A_{a,theta}(k)` are unitary.
+
+## 4. Exact D2 covariance
+
+Use
+
+\[
+R_x=\sigma_x\otimes I,\qquad
+R_y=\sigma_y\otimes I,\qquad
+R_z=\sigma_z\otimes I.
+\]
+
+These realize the same non-trivial Pauli projective class used by the minimal Weyl walk. They commute with `W_theta`. Conjugation by `R_x` fixes `Gamma_x` and flips `Gamma_y,Gamma_z`; cyclically for `R_y,R_z`. Hence
+
+\[
+R_l A_{a,\theta}(\mathbf k)R_l^\dagger
+=A_{a,\theta}(l\mathbf k)
+\]
+
+for the binary rotations of the BCC tetrahedral generators.
+
+## 5. Vertex survival and the strict asymptotic body
+
+For a BCC vertex coefficient,
+
+\[
+\operatorname{tr}A_{h_s}^{(a,\theta)}
+=
+\frac12\left[
+\cos\theta
++s_xs_ys_z\,a\left(\sin\theta-2(1-a^2)\cos\theta\right)
+\right].
+\]
+
+At the counterexample point `theta=pi/4`, this becomes
+
+\[
+\operatorname{tr}A_{h_s}^{(a)}
+=
+\frac{\sqrt2}{4}
+\left[1+s_xs_ys_z\,a(2a^2-1)\right].
+\]
+
+For `0<a<1`,
+
+\[
+|a(2a^2-1)|<1,
+\]
+
+so every trace is nonzero. Therefore no vertex coefficient is nilpotent.
+
+Let `S_n` be the exact Fourier support of `A_a^n`. Since each `h_s` is an extreme vertex of
+
+\[
+C_{\rm micro}=\operatorname{conv}\{h_s\}
+=[-1/\sqrt3,1/\sqrt3]^3,
+\]
+
+the displacement `n h_s` can arise from only the word `h_s+...+h_s`. Its coefficient is therefore exactly
+
+\[
+(A_{h_s}^{(a)})^n\neq0.
+\]
+
+Hence every vertex of `C_micro` lies in `S_n/n` for every `n`, while every `n`-step average lies in `C_micro`. Thus
+
+\[
+\boxed{\operatorname{conv}(S_n/n)=C_{\rm micro}\quad\forall n\ge1}
+\]
+
+and consequently
+
+\[
+\boxed{C_\infty^{\rm strict}=C_{\rm micro}},\qquad
+\boxed{c_{\rm strict}^{\rm iso}=1/\sqrt3}.
+\]
+
+For fixed `a`, the same vertex-survival conclusion persists on an open interval of `theta` around `pi/4` by continuity of the nonzero trace condition. No global all-`theta` strict-cone claim is made here.
+
+## 6. Irreducibility
+
+Suppose `X` commutes with all eight Fourier coefficients. Summing the coefficients gives
+
+\[
+W_\theta=\sum_s A_{h_s}^{(a,\theta)},
+\]
+
+and sign-weighted sums give
+
+\[
+W_\theta\Gamma_i=\sum_s s_i A_{h_s}^{(a,\theta)}.
+\]
+
+Therefore `X` commutes with `W_theta` and all three `Gamma_i`.
+
+For `sin(theta) != 0`, the two eigenvalues of `W_theta` on the `tau_z` factor are distinct, so `[X,W_theta]=0` makes `X` block diagonal in the `tau_z` decomposition. Because `a!=0` and `b!=0`, commuting with `Gamma_x` forces the two blocks to coincide and to commute with `sigma_x`. Commuting with `Gamma_y` then forces that common block also to commute with `sigma_y`. The only such `2x2` matrix is scalar. Hence
+
+\[
+\boxed{\{X:[X,A_{h_s}]=0\ \forall s\}=\mathbb C I_4}.
+\]
+
+The family is not a direct sum of two decoupled `s=2` Weyl walks.
+
+## 7. Weyl sectors and tunable velocity
+
+At `k=0`,
+
+\[
+A_{a,\theta}(0)=W_\theta
+\]
+
+has two rank-two eigenspaces with eigenvalues `exp(-i theta)` and `exp(+i theta)`. For `0<theta<pi/2` they are spectrally separated by quasienergy
+
+\[
+\Delta\varepsilon=2\theta.
+\]
+
+On the `tau_z=+1` doublet,
+
+\[
+P_+\Gamma_iP_+=a\,\sigma_iP_+,
+\]
+
+so the first-order effective Hamiltonian is
+
+\[
+H_{\rm eff,+}
+=\theta I_2
++\frac{a}{\sqrt3}\,\mathbf k\cdot\boldsymbol\sigma
++O(|\mathbf k|^2).
+\]
+
+The other doublet has the opposite linear orientation and the same speed magnitude. Therefore
+
+\[
+\boxed{c_0(a)=a/\sqrt3}.
+\]
+
+At `theta=pi/4`, for every `0<a<1`,
+
+\[
+0<c_0(a)<c_{\rm strict}^{\rm iso}=1/\sqrt3.
+\]
+
+This is the explicit counterexample to the strong `B_infty*` claim in the declared `s=4` class.
+
+## 8. Two-parameter deformation and projector quantum metric
+
+Let `P_+(k)` denote the rank-two spectral projector continuing the `exp(-i theta)` doublet near `k=0`, and define
+
+\[
+g_{ij}(0)=\frac12\operatorname{Tr}[(\partial_iP_+)(\partial_jP_+)].
+\]
+
+For a normal unitary,
+
+\[
+Q(\partial_iP_+)P_+
+=
+\frac{Q(\partial_iA)P_+}
+{e^{-i\theta}-e^{+i\theta}},
+\qquad Q=I-P_+.
+\]
+
+At `k=0`,
+
+\[
+\partial_{k_i}A=-\frac{i}{\sqrt3}W_\theta\Gamma_i,
+\]
+
+and the off-doublet part of `T_i` has magnitude `b=sqrt(1-a^2)`. Since `Tr(sigma_i^2)=2`,
+
+\[
+\boxed{g_{ij}(0)=\frac{1-a^2}{6\sin^2\theta}\,\delta_{ij}}.
+\]
+
+Thus
+
+\[
+\boxed{
+ c_0^2+2\sin^2(\Delta\varepsilon/2)\,g_{ii}(0)
+ =\frac13
+ =(c_{\rm strict}^{\rm iso})^2
+}
+\]
+
+(no sum on `i`). At `theta=pi/4`, the prefactor is one and this reduces to `c0^2+g_ii=1/3`.
+
+This weighted identity is **established for this family only**. It is not promoted here to a general QCA theorem. The more primitive structural fact is the intra/inter-sector decomposition `a^2+b^2=1` of the microscopic involutions `Gamma_i`.
+
+## 9. Scope and interpretation limits
+
+1. The `s=2` Pavia classification and its fixed `c0=1/sqrt(3)` remain intact.
+2. `A_{a,theta}(0)=W_theta` is not a global phase. The Weyl doublets live at nonzero Floquet quasienergy.
+3. `C_infty^strict` is an exact-support body. Vertex amplitudes may decay exponentially with iteration even though they remain nonzero. No claim is made here about an essential/ballistic/Lieb-Robinson front defined by amplitude decay.
+4. The weighted quantum-metric rule is a family identity, not yet a substrate principle.
+5. No novelty claim is made by this note. Prior-art comparison is a separate gate.
+
+=== DOCUMENT 2: cert_Aa_s4_counterexample.py ===
+
+#!/usr/bin/env python3
+"""Reproducible certificate for the BCC s=4 family A_{a,theta}.
+
+SymPy-only, zero tolerance. The accompanying analytic note carries the all-
+parameter proofs; this script supplies exact algebraic spot checks of the
+construction, the original six-point a panel, irreducibility, Weyl slope, and
+the theta-deformed quantum-metric sum rule.
+"""
+
+from itertools import product
+import sympy as sp
+
+I = sp.I
+SQRT3 = sp.sqrt(3)
+I2 = sp.eye(2)
+I4 = sp.eye(4)
+SX = sp.Matrix([[0, 1], [1, 0]])
+SY = sp.Matrix([[0, -I], [I, 0]])
+SZ = sp.Matrix([[1, 0], [0, -1]])
+PAULI = (SX, SY, SZ)
+
+
+def kron(a, b):
+    return sp.kronecker_product(a, b)
+
+
+def dagger(m):
+    return m.conjugate().T
+
+
+def zmat(m):
+    return all(sp.simplify(sp.expand_complex(x)) == 0 for x in m)
+
+
+def core(a, theta):
+    b = sp.sqrt(1 - a**2)
+    ts = (
+        b * SX + a * SZ,
+        b * SY + a * SZ,
+        -b * SX + a * SZ,
+    )
+    gammas = tuple(kron(s, t) for s, t in zip(PAULI, ts))
+    wt = sp.diag(sp.cos(theta) - I * sp.sin(theta),
+                 sp.cos(theta) + I * sp.sin(theta))
+    w = kron(I2, wt)
+    rs = tuple(kron(s, I2) for s in PAULI)
+    return b, w, ts, gammas, rs
+
+
+def coefficients(a, theta):
+    b, w, ts, gammas, rs = core(a, theta)
+    coeffs = {}
+    for signs in product((1, -1), repeat=3):
+        m = w
+        for sign, gamma in zip(signs, gammas):
+            m = m * (I4 + sign * gamma) / 2
+        coeffs[signs] = m
+    return b, w, ts, gammas, rs, coeffs
+
+
+def vec(m):
+    return sp.Matrix([m[r, c] for c in range(m.cols) for r in range(m.rows)])
+
+
+def commutant_nullity(mats):
+    basis = []
+    for c in range(4):
+        for r in range(4):
+            e = sp.zeros(4)
+            e[r, c] = 1
+            basis.append(e)
+    blocks = []
+    for a in mats:
+        blocks.append(sp.Matrix.hstack(*(vec(e*a-a*e) for e in basis)))
+    return 16 - sp.Matrix.vstack(*blocks).rank()
+
+
+def structural_check():
+    a = sp.Rational(1, 2)
+    theta = sp.pi / 4
+    b, w, ts, gammas, rs, coeffs = coefficients(a, theta)
+
+    for t in ts:
+        assert zmat(dagger(t) - t)
+        assert zmat(t*t - I2)
+    for gamma in gammas:
+        assert zmat(dagger(gamma) - gamma)
+        assert zmat(gamma*gamma - I4)
+    assert zmat(w*dagger(w)-I4)
+
+    assert len(coeffs) == 8 and (0, 0, 0) not in coeffs
+    total = sum(coeffs.values(), sp.zeros(4))
+    assert zmat(total-w)
+
+    transforms = (
+        lambda s: (s[0], -s[1], -s[2]),
+        lambda s: (-s[0], s[1], -s[2]),
+        lambda s: (-s[0], -s[1], s[2]),
+    )
+    for rmat, tfm in zip(rs, transforms):
+        for signs, ah in coeffs.items():
+            assert zmat(rmat*ah*dagger(rmat)-coeffs[tfm(signs)])
+
+    # If X commutes with every A_h, it commutes with W=sum A_h and with
+    # W Gamma_i=sum s_i A_h. Hence scalar commutant of {W,Gamma_i} is enough.
+    for axis, gamma in enumerate(gammas):
+        weighted = sp.zeros(4)
+        for signs, ah in coeffs.items():
+            weighted += signs[axis] * ah
+        assert zmat(weighted-w*gamma)
+    assert commutant_nullity([w, *gammas]) == 1
+
+    # Exact Weyl projection P_+ Gamma_i P_+ = a sigma_i on tau_z=+.
+    p_tau = sp.diag(1, 0)
+    p = kron(I2, p_tau)
+    for sigma, gamma in zip(PAULI, gammas):
+        assert zmat(p*gamma*p - a*kron(sigma, p_tau))
+
+
+def original_a_panel_check():
+    panel = (
+        sp.Rational(1, 5), sp.Rational(2, 5), sp.Rational(1, 2),
+        1/sp.sqrt(2), sp.Rational(4, 5), sp.Rational(99, 100),
+    )
+    theta = sp.pi / 4
+    for a in panel:
+        b, w, ts, gammas, rs, coeffs = coefficients(a, theta)
+        for signs, ah in coeffs.items():
+            parity = signs[0]*signs[1]*signs[2]
+            expected = sp.sqrt(2)/4 * (1 + parity*a*(2*a**2-1))
+            tr = sp.trace(ah)
+            assert sp.simplify(sp.expand_complex(tr-expected)) == 0
+            assert sp.simplify(expected) != 0
+        assert commutant_nullity([w, *gammas]) == 1
+
+
+def theta_metric_check():
+    # The all-theta identity is proved in the note. Verify exact representative
+    # points with independently variable theta.
+    a = sp.Rational(1, 2)
+    for theta in (sp.pi/6, sp.pi/4, sp.pi/3):
+        b, w, ts, gammas, rs = core(a, theta)
+        p = kron(I2, sp.diag(1, 0))
+        q = I4-p
+        lp = sp.cos(theta)-I*sp.sin(theta)
+        lm = sp.cos(theta)+I*sp.sin(theta)
+        gap_sq = sp.simplify((lp-lm)*sp.conjugate(lp-lm))
+        assert sp.simplify(gap_sq-4*sp.sin(theta)**2) == 0
+        for gamma in gammas:
+            du = -I*w*gamma/SQRT3
+            k = q*du*p/(lp-lm)
+            gii = sp.simplify(sp.expand_complex(sp.trace(dagger(k)*k)))
+            expected_g = sp.simplify(b**2/(6*sp.sin(theta)**2))
+            assert sp.simplify(gii-expected_g) == 0
+            lhs = sp.simplify(a**2/3 + 2*sp.sin(theta)**2*gii)
+            assert sp.simplify(lhs-sp.Rational(1, 3)) == 0
+
+
+def main():
+    structural_check()
+    original_a_panel_check()
+    theta_metric_check()
+    print('S4_STRICT_CONE_COUNTEREXAMPLE_CERTIFICATE: PASS')
+    print('a_panel=1/5,2/5,1/2,1/sqrt(2),4/5,99/100')
+    print('theta_panel=pi/6,pi/4,pi/3 at a=1/2')
+    print('backend=sympy_exact')
+    print('tolerance=0')
+
+
+if __name__ == '__main__':
+    main()
+
+=== DOCUMENT 3: review_Aa_s4_exact.py ===
+
+#!/usr/bin/env python3
+"""Independent symbolic review of commit 1dae941 (no certificate imports).
+
+Frozen checks: both Laurent unitarity identities at every difference,
+D2 covariance, general trace, both Weyl blocks, projector differential
+equations, full metric tensor and weighted identity. All checks are exact
+polynomial identities on a^2+b^2=c^2+d^2=1, with d != 0 for projectors.
+The report supplies the open-domain inequalities and commutant proof.
+"""
+
+from itertools import product
+import sympy as sp
+
+a, b, c, d = sp.symbols("a b c d", real=True)
+eye2, eye4 = sp.eye(2), sp.eye(4)
+sx = sp.Matrix([[0, 1], [1, 0]])
+sy = sp.Matrix([[0, -sp.I], [sp.I, 0]])
+sz = sp.diag(1, -1)
+pauli = (sx, sy, sz)
+checks = 0
+
+
+def reduced(expr):
+    """Reduce modulo b^2=1-a^2 and c^2=1-d^2; no sampling."""
+    poly = sp.Poly(sp.expand(expr), a, b, c, d)
+    return sp.expand(sum(
+        coeff * a**ia * b**(ib % 2) * (1-a*a)**(ib // 2)
+        * c**(ic % 2) * (1-d*d)**(ic // 2) * d**idd
+        for (ia, ib, ic, idd), coeff in poly.terms()
+    ))
+
+
+def matrix_reduced(matrix):
+    return matrix.applyfunc(reduced)
+
+
+def require_zero(matrix, label):
+    global checks
+    if any(reduced(entry) != 0 for entry in matrix):
+        raise AssertionError(label)
+    checks += 1
+
+
+def main():
+    # c=cos(theta), d=sin(theta). Build coefficients directly as polynomials.
+    tau = (b*sx+a*sz, b*sy+a*sz, -b*sx+a*sz)
+    gamma = tuple(sp.kronecker_product(s, t) for s, t in zip(pauli, tau))
+    w = sp.kronecker_product(eye2, c*eye2-sp.I*d*sz)
+    signs = tuple(product((-1, 1), repeat=3))
+    coeff = {}
+    for h in signs:
+        value = w
+        for hi, gi in zip(h, gamma):
+            value = matrix_reduced(value*(eye4+hi*gi)/2)
+        coeff[h] = value
+
+    # This checks convolution of actual coefficients, rather than relying
+    # on a product-of-unitaries assertion or testing momenta on a mesh.
+    right, left = {}, {}
+    for h in signs:
+        for hp in signs:
+            ell = tuple(v-u for u, v in zip(h, hp))
+            right.setdefault(ell, sp.zeros(4))
+            left.setdefault(ell, sp.zeros(4))
+            right[ell] += coeff[h].H*coeff[hp]
+            left[ell] += coeff[hp]*coeff[h].H
+    for ell in right:
+        target = eye4 if ell == (0, 0, 0) else sp.zeros(4)
+        require_zero(right[ell]-target, f"UdagU at {ell}")
+        require_zero(left[ell]-target, f"UUdag at {ell}")
+    print("both_fourier_unitarity_identities: PASS (27 differences each)", flush=True)
+
+    require_zero(sum(coeff.values(), sp.zeros(4))-w, "zero momentum")
+    for axis, sigma in enumerate(pauli):
+        weighted = sum((h[axis]*coeff[h] for h in signs), sp.zeros(4))
+        require_zero(weighted-w*gamma[axis], "signed coefficient moment")
+        rotation = sp.kronecker_product(sigma, eye2)
+        for h in signs:
+            rotated = tuple(hi if j == axis else -hi for j, hi in enumerate(h))
+            require_zero(rotation*coeff[h]*rotation.H-coeff[rotated], "D2")
+    for h in signs:
+        parity = h[0]*h[1]*h[2]
+        expected = (c+parity*a*(d-2*b*b*c))/2
+        require_zero(sp.Matrix([sp.trace(coeff[h])-expected]), "general trace")
+    print("covariance_moments_and_all_parameter_trace: PASS", flush=True)
+
+    p = sp.kronecker_product(eye2, sp.diag(1, 0))
+    q = eye4-p
+    differential_scaled = []
+    for sigma, gi in zip(pauli, gamma):
+        require_zero(p*gi*p-a*sp.kronecker_product(sigma, sp.diag(1, 0)), "plus Weyl")
+        require_zero(q*gi*q+a*sp.kronecker_product(sigma, sp.diag(0, 1)), "minus Weyl")
+        # J = d * partial_k P: polynomial even though partial_k P has 1/d.
+        # Obtain it from the off-block differentiated [U,P]=0 equation.
+        lower = q*w*gi*p/(2*sp.sqrt(3))
+        j = lower+lower.H
+        du = -sp.I*w*gi/sp.sqrt(3)
+        require_zero(p*j+j*p-j, "differentiated P^2=P")
+        require_zero(j-j.H, "projector derivative Hermiticity")
+        require_zero(w*j-j*w+d*(du*p-p*du), "differentiated [U,P]=0")
+        differential_scaled.append(j)
+
+    for i in range(3):
+        for j in range(3):
+            # d^2*g_ij = Tr(J_i J_j)/2; no band metric substituted.
+            metric_scaled = sp.trace(differential_scaled[i]*differential_scaled[j])/2
+            target = b*b/6 if i == j else 0
+            require_zero(sp.Matrix([metric_scaled-target]), f"metric {i},{j}")
+            if i == j:
+                require_zero(sp.Matrix([a*a/3+2*metric_scaled-sp.Rational(1, 3)]), "sum rule")
+    print("both_weyl_blocks_projector_equations_and_full_metric: PASS", flush=True)
+    print("S4_INDEPENDENT_SYMBOLIC_REVIEW: PASS")
+    print(f"matrix_or_scalar_identities={checks}")
+    print(f"sympy={sp.__version__}; tolerance=0; parameter_sampling=none")
+
+
+if __name__ == "__main__":
+    main()
