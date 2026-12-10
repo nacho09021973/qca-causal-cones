@@ -33,6 +33,15 @@ Class C is unchanged.
   on exactly these bounds for class C (the D_L construction). Until U-B
   is repaired, U-C holds for the rules of C for which those bounds hold,
   not for all of C.
+  **Update (U-B repair R-B1, 8c639c6; not re-reviewed).** U-B now
+  carries g = χg₀ with supp χ ⊂ [−2, 2]. Then h_j is supported in
+  |x| ≤ 2L, and so is H_j: ρ_M is supported in [−L, L] and
+  ∫(h_j − a_jρ_M) = 0. In step 3, W_L(u₋H_j) is supported in
+  |x| ≤ 2L + R and evaluates coins only at sites |x′| ≤ 2L + 2R, so at
+  |y| ≤ 3 for L ≥ 2R, where the route expansion and the bound on B hold with
+  the local constants Λ_k of R-B1. The condition above is met for every
+  rule in C, with constants depending on Λ_k, which are not class bounds.
+  The same deviation from obligation 2 recorded in U-B R-B1 applies here.
 
 ## Statement
 
@@ -145,5 +154,6 @@ have L⁻² summands. ∎
   covered: the scalar limit and its strict positivity.
 - Dependence: U-A, U-B, Step 0. No use of the unreviewed quintic
   transfer or the A/B proof. After the Astra review, the class-wide
-  statement is conditional on the U-B route bounds (see "Not repaired
+  statement depended on the U-B route bounds. U-B R-B1 (8c639c6) supplies
+  them locally, with constants Λ_k (see the update to "Not repaired
   here" above).
