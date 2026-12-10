@@ -1,6 +1,148 @@
 # CURRENT_STATE
 
-**Date:** 2026-12-03
+**Date:** 2026-12-10
+
+**Leading-order universality of the horizon readout — branch-local PROMOTED (per rule, Amendment 1).**
+The user authorized freezing and execution of
+theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md («Ejecuta el
+contrato», 2026-12-09), frozen at the commit adding this entry (base
+8d715c7, draft 3877bb9). Question: for the declared two-band class C
+(real coins, single horizon with slope κ, separated opposite branch,
+first horizon term c_n kⁿ, n odd ≥ 3), with f_*, I_L = [√L, 2√L],
+ℓ = λL^{1/n} and m_L fixed by the dilation, does p_ex converge to the
+scalar mass p_n(τ_*), τ_* = c_n λ⁻ⁿ/(nκ), fixed by (n, c_n, κ) alone?
+Anchors U2 (V₀ with tanh vs y/√(1+y²) profile), U3 (V₀ vs V₀ Q_h T4(q=3/5)
+Q_hᵀ, rescaled λ), U4 (septic W at L^{1/7}). Verdicts
+PROVED_UNDER_FROZEN_CONTRACT / PASS per anchor / COUNTEREXAMPLE_VERIFIED /
+OPEN_AFTER_UNIVERSALITY_ANALYSIS, POSITIVE_SCALAR_LIMIT separately.
+Abandon "leading coefficient determines the readout" in C on a proved
+difference for U2 or U3. No size sweep. NOVELTY = OPEN (scaling is prior
+art, CPF 2012). Step 0 run (verifier ebbb57f, fixed 40d2701; report
+reports/2026-12-09--dispersive-horizon-leading-order-universality-step0.md):
+run 1 exit 1 on a verifier defect, run 2 46 checks PASS; author PASS,
+unreviewed. c₅^{(q)} = c₅ + 48/5 exactly; c₇ enclosure reproduced; both
+U2 profiles satisfy the class conditions with κ = 1/2. Lemma U-A
+authorized («Adelante con el lema U-A») and written:
+reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UA.md,
+author PASS (candidate proof), unreviewed: uniform analytic odd + branch;
+c_d(0) = 0 and |c_d(y)| ≤ C|y| for 3 ≤ d < n (and for the k^d coefficients
+of λ₊ − 1, 2 ≤ d < n); ‖x∂^dF_j‖ ≲ w_j^{1−d}; lattice version; sum
+O(ℓ^{1−d}). Lemma U-B authorized («Adelante con el lema U-B») and
+written: reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UB.md,
+author PASS (candidate proof), unreviewed: lift of degree n − 1, exit-site
+route expansion, gradients from unitarity (B + Bᵀ = −∂_yA₀ gives −v′/2
+exactly for every rule in C, plus a bounded u₋ source L⁻¹g u₋ F),
+linearization O(W/L), time step; Σ‖R_j‖ = O(L^{−1/n}) at fixed λ.
+Lemma U-C authorized («Adelante con el lema U-C») and written:
+reports/2026-12-09--dispersive-horizon-leading-order-universality-lemma-UC.md,
+author PASS (candidate proof), unreviewed: mean-subtracted primitive with
+M = L cancels the u₋ source exactly; total defect sum with U-B
+O(L^{−1/4} + L^{−1/n}) in full lattice norm for every rule in C at fixed
+λ (M = L balances √(W/M) and L⁻¹√(MW)). Endpoints and scalar limit
+authorized («Si», 2026-12-10) and written:
+reports/2026-12-10--dispersive-horizon-leading-order-universality-endpoints-scalar-limit.md,
+author PASS (candidate proofs), unreviewed: initial lift and
+normalization O(ℓ⁻¹), telescoping by unitarity, final lift, norm to
+window probability and Riemann sum give |p_ex − p_n(τ_*)| =
+O(L^{−1/4} + L^{−1/n}) at fixed λ; p_n(τ) > 0 for every odd n ≥ 3 and
+τ ≠ 0 (contour shift with σ of the sign of τ, entire extension,
+isolated zeros). Author candidates only, not assigned: U1
+PROVED_UNDER_FROZEN_CONTRACT, POSITIVE_SCALAR_LIMIT, equal limits for
+U2 and U3, U4 → p₇(2c₇/7). Obligation 6, round 1 (user permission
+«si», reviewer Astra gpt-6-astra, brief 4a7546e, record 7379f45):
+U-A, U-B, U-C FAIL; Step 0, endpoints, condition-5 deduction
+INCONCLUSIVE; scalar limit PASS. U-B failed on route bounds that class C
+does not give (D_L construction: coin R(y²), frozen symbol I, unbounded
+source). Author repairs, class unchanged: U-A R-A1–R-A3 and U-C
+R-C1–R-C2 (a8f9bf9), U-B R-B1 localization to |x| ≤ 2L and R-B2
+(8c639c6), U-C note (d96cfc5). Round 2 (Astra, record d199407): all
+seven repairs and repaired U-A, U-B, U-C PASS, for each rule with
+constants depending on local coin norms Λ_k on [−3, 3]; the uniformity
+clauses of obligations 2 and 3 are not met. Endpoints constants sentence
+corrected (ea313b7). Amendment 1
+(theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE_AMENDMENT_1.md)
+APPROVED by the user 2026-12-10 («si»): declares those two clauses not met, assesses U1 on
+its frozen per-rule criterion, uniformity over C OPEN. Still open before
+any verdict: endpoints not re-checked after the repairs; Step 0 and
+condition 5 for the anchors lack the identification of the inherited U_L
+coins. Nothing promoted.
+Update 2026-12-10. Identification of the inherited U_L coins with the
+Step 0 symbol: reports/2026-12-10--dispersive-horizon-leading-order-universality-UL-coin-identification.md
+(71ced8f). Round 3 (Astra, record a0f468f): identification, Step 0 for
+the anchors, condition 5 for the anchors, endpoints E1–E6 per rule, all
+PASS. Round 4, second family (Grok grok-4.7, xAI, user authorization
+«otra ronda pero hecha por Grok», record 8d0420b, Astra reports not
+attached): Step 0 with identification, U-A, U-B, U-C, endpoints, scalar
+limit and condition 5, all PASS per rule; no step needs uniformity over C
+once the rule is fixed. No reviewer ran the verifier or checked hashes;
+the verifier record is the author's run 2 (46 checks, exit 0).
+**Promotion** (user authorization «autorizacion para ejecutar de una
+vez», 2026-12-10), under the frozen gate (8625fbb) as amended by
+Amendment 1 (5f61b2b):
+- **U1 — PROVED_UNDER_FROZEN_CONTRACT**, for each rule in C, with
+  constants depending on the class bounds and on the local norms Λ_k of
+  the coin profiles on [−3, 3]; not uniform over C. For each rule in C
+  and each fixed λ > 0, p_ex → p_n(τ_*), at rate O(L^{−1/4} + L^{−1/n}).
+- **U2, U3, U4 — PASS** (implied by U1, the anchors being in C by Step 0,
+  the identification and the condition-5 deduction): equal limits
+  p₅(τ_*) for the tanh and y/√(1+y²) profiles; equal limits for V₀ and
+  V₀^{(q)} with τ_* = (2/5)c₅; p_ex → p₇(2c₇/7) for W at L^{1/7}.
+- **POSITIVE_SCALAR_LIMIT**: p_n(τ) > 0 for every odd n ≥ 3 and every
+  real τ ≠ 0, hence for every rule in C and every λ > 0. No numerical
+  value or lower bound of p_n(τ_*) is given.
+- The abandonment criterion (a proved difference of limits for U2 or U3)
+  is not met. Not claimed: uniformity over C or a class-uniform rate
+  (OPEN; obligations 2 and 3 uniformity clauses declared not met by
+  Amendment 1; a uniform version needs a new charter); λ → 0 or ∞ with L;
+  internal dimension > 2, interactions, several horizons; any physical
+  realization. NOVELTY = OPEN (scaling with the dispersive order is prior
+  art, Coutant–Parentani–Finazzi 2012; the candidate content is the
+  rigorous discrete per-rule class statement). Branch-local:
+  promotion to main is a separate user decision.
+
+**Quintic readout of V₀ at ℓ ≍ L^{1/5} — branch-local OPEN.** The user
+authorized freezing and execution of
+theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md («CONGELALO y
+ejecuta»), frozen at the commit adding this entry (base e3128ab).
+Question: for V₀, f_*, I_L = [√L, 2√L], ℓ = L^{1/5}, m_L = ⌊(3/5)L log L⌋,
+does p_ex(V₀) converge to the quintic scalar mass p_sc (τ_* = (2/5)c₅)?
+Obligations: exact Step 0, Lemmas A–C, endpoints, scalar limit, review.
+Verdicts PASS / COUNTEREXAMPLE_VERIFIED /
+OPEN_AFTER_QUINTIC_READOUT_ANALYSIS, and POSITIVE_SCALAR_LIMIT
+separately. No size sweep. NOVELTY = OPEN.
+Step 0 run (verifier 4ec0c92, report
+reports/2026-12-03--dispersive-horizon-v0-quintic-readout-step0.md):
+author PASS, unreviewed. Horizon frame block-diagonalizes the symbol
+through k⁷ with λ₊ = e^{iΩ₊}; generator −c₅∂ₓ⁵; τ_* = (2/5)c₅ ≈ 3.135.
+Correctors needed at k¹, k³, k⁴ (k² vanishes). Lemmas A–C pending.
+
+**First surviving dispersion term of V₀ — branch-local LEADING_TERM_K5, promoted 2026-12-03 by user decision «promuevelo».** The user
+authorized freezing theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md
+(«AUTORIZO CONTRATO»), frozen at the commit adding this entry (base
+99496cd). Question: the first nonzero coefficient c_n, n ≥ 4, of the
+horizon + sheet phase of V₀ at t = 3/8, exact, with U as control.
+Verdicts LEADING_TERM_K4…K7 or OPEN_AFTER_ORDER_7. Horizon symbol only;
+the detector at the scale it indicates needs its own charter. Step 0
+authorized («adelante con el paso 0») and executed:
+reports/2026-12-03--dispersive-horizon-v0-surviving-term.md, verifier
+scripts/verify_dispersive_horizon_v0_surviving_term.py (14 checks after
+the 39 cubic Step 0 checks). Author verdict, unreviewed:
+**LEADING_TERM_K5**, c₄ = c₆ = 0,
+c₅ = 9793/2048 + 315√25265/16384 ≈ 7.84 (U control: −1897/2048), two
+routes agree through k⁷. c₅ is specific to this commutator. Review:
+OpenAI Codex, local, not blind (model version not recorded),
+reports/2026-12-03--dispersive-horizon-v0-surviving-term-codex-review.md:
+PASS — LEADING_TERM_K5 on 05c5c32. Independent checks: parity
+V₀(−k) = conj V₀(k) gives Ω₊ odd (zeros at k⁴, k⁶); c₅ rederived by
+projection on the U band, −1897/2048 + 4q + 8qα² + 8pqα, matching the
+verifier (arithmetic rechecked by the author). k⁷ only by the verifier's
+two routes. Scale L^{1/5} a candidate only; a detector statement needs
+profile and lift control and a new charter. **Promotion (2026-12-03,
+«promuevelo»):** LEADING_TERM_K5 ESTABLISHED for the frozen horizon
+symbol of V₀ at t = 3/8: Ω₊ = c₅k⁵ + O(k⁷) (Ω₊ odd by parity, so c₄ = c₆ = 0),
+c₅ = 9793/2048 + 315√25265/16384 (three routes: characteristic equation,
+Rayleigh–Schrödinger, Codex projection). Scope: this commutator only;
+no variable-profile, detector or general γ_h = 0 statement. NOVELTY = OPEN.
 
 **Cubic dispersion and the intermediate readout — branch-local PASS (P0 and P2).**
 The user authorized freezing

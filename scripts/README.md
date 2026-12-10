@@ -935,3 +935,106 @@ Certified:
 Does **not** certify the analytic estimates of the transfer report (defect
 bounds, reuse of the A/B proof, endpoint arguments). Not independently
 reviewed.
+
+## Dispersive-horizon V₀ surviving term (2026-12-03)
+
+`verify_dispersive_horizon_v0_surviving_term.py` supports
+[`DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE`](../theory/DISPERSIVE_HORIZON_V0_SURVIVING_TERM_GATE.md)
+(`b3202f5`). Imports the cubic Step 0 verifier read-only (39 checks run
+first), then 14 checks, about 45 s. Exact SymPy. Output:
+`reports/2026-12-03--dispersive-horizon-v0-surviving-term.txt`.
+
+Certified, at t = 3/8 only, for the horizon + sheet (slope 0):
+- **C1–C2 (control U).** Ω₊ through k⁷ from the characteristic equation:
+  35/32 at k³, −1897/2048 at k⁵, 218161/196608 at k⁷, even orders zero; k⁵
+  and k⁷ agree with the series of −k + 2E, cos E = f_{3/8}.
+- **P1–P3 (V₀).** Ω₊ through k⁷: zero through k⁴ and at k⁶;
+  c₅ = 9793/2048 + 315√25265/16384 (minimal polynomial
+  268435456x² − 2567176192x + 3630862711); c₇ ≠ 0. Route 2 (Rayleigh–
+  Schrödinger series for A(k) = (V − I)/k) agrees with route 1 through k⁷,
+  for V₀ and for U; the route-1 series satisfies the characteristic
+  equation through k⁸.
+- **V.** Zero/nonzero of c₄…c₇ decided by exact minimal polynomials:
+  LEADING_TERM_K5.
+
+Does **not** certify: anything off the horizon or for the variable
+profile; any detector statement; orders above k⁷. c₅ depends on the
+commutator ordering fixed in the cubic gate. Not independently reviewed.
+
+## Dispersive-horizon V₀ quintic readout, Step 0 (2026-12-03)
+
+`verify_dispersive_horizon_v0_quintic_readout_step0.py` supports Step 0 of
+[`DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE`](../theory/DISPERSIVE_HORIZON_V0_QUINTIC_DETECTOR_GATE.md)
+(`1bbaef4`). Imports the surviving-term verifier read-only (its 14 checks
+and the 39 cubic Step 0 checks run first). Exact SymPy. Output:
+`reports/2026-12-03--dispersive-horizon-v0-quintic-readout-step0.txt`.
+
+Certified, at t = 3/8 only:
+- **F1–F3.** Eigenvector series ψ±(k) of the horizon symbol of V₀ through
+  k⁷, with V ψ± = λ± ψ± through k⁷, λ₊ = e^{iΩ₊} with the certified Ω₊
+  (c₅ leading), and ψ₋†ψ₊ = 0 through k⁷ for real k. So
+  T(k) = (ψ₊, ψ₋) = (u₊, u₋) + O(k) block-diagonalizes the symbol through k⁷.
+- **F4.** Records exactly the off-diagonal blocks through k⁶ and the frame
+  components u₋ᵀψ₊ through k⁶ (no pass condition beyond exactness).
+- **S1.** Sign convention: the symbol factor e^{ick^n} corresponds to the
+  generator i c (i∂ₓ)^n; +γ∂ₓ³ for n = 3 (the inherited generator) and
+  −c₅∂ₓ⁵ for n = 5.
+- **T1.** τ = (2/5)c₅(1 − L^{−3/2}) at ℓ = L^{1/5} with the dilation readout;
+  35/48 for the cubic control.
+
+Does **not** certify: Lemmas A–C, the endpoints, the scalar limit or its
+positivity, anything off the horizon symbol, any detector statement. Not
+independently reviewed.
+
+## Dispersive-horizon septic symbol, review check (2026-12-08)
+
+`check_dispersive_horizon_septic_symbol.py` supports the review
+[`2026-12-08--dispersive-horizon-septic-symbol-and-transfer-review.md`](../reports/2026-12-08--dispersive-horizon-septic-symbol-and-transfer-review.md).
+Review check, not a gate verifier: no charter exists for the septic
+construction. Imports nothing from `scripts/`; needs `mpmath` (installed with
+SymPy). 57 checks, under 1 s. Exact rational arithmetic in
+Q(i, √6, √10, √15159)(r), r² = 1 − q², series through k⁹; c₇ enclosed with
+mpmath `iv` (outward rounding).
+
+Checked, at t = 3/8 only, for W = V_L Q_h T4 Q_h^T (T0 = S_B,
+T_{j+1} = [S_X, T_j], q = −c₅/16):
+- T4 = I + 16 i q Z k⁵ + O(k⁶).
+- For U, V_L, W: det = e^{−2ik} through k⁹, value I at k = 0, X(−k) = conj X(k);
+  slopes exactly 0 and −2.
+- Controls: U gives 35/32, −1897/2048, 218161/196608 at k³, k⁵, k⁷ (the values
+  of the V₀ surviving-term verifier); V_L gives c₃ = 0 and
+  c₅ = 9793/2048 + 315√25265/16384.
+- W: c₂ … c₆ = 0 and c₈ = 0; c₇ from the characteristic equation equals
+  −([z⁸] tr W − 2⁸/8!)/2; 234.79415955 < c₇ < 234.79415957.
+
+Does **not** certify: anything off the horizon or for the variable profile;
+any detector or transfer statement (part B of the review); orders above k⁹.
+Written by a Claude model; not independently reviewed.
+
+## Dispersive-horizon leading-order universality, Step 0 (2026-12-09)
+
+`verify_dispersive_horizon_leading_order_universality_step0.py` supports
+[`DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE`](../theory/DISPERSIVE_HORIZON_LEADING_ORDER_UNIVERSALITY_GATE.md)
+(frozen at `8625fbb`). Imports nothing from `scripts/`. 46 checks, about
+2 s. Exact rationals in Q(i, √6, √10, √15159)(r), series through k⁹; SymPy for
+the symbolic profile items and τ_*; mpmath `iv` only for enclosures. Output:
+`reports/2026-12-09--dispersive-horizon-leading-order-universality-step0-run-2.txt`
+(run 1 failed on a verifier defect, see the Step 0 report).
+
+Certified:
+- **0.1** Frozen U symbol is I at k = 0 for every coin angle, with first-order
+  velocities 8t − 3 and −(8t − 1). The added factors have no k¹ term. Profiles
+  tanh and y/√(1+y²): t(0) = 3/8, κ = 1/2, increasing with limits 5/16 and
+  7/16, and t_a − t_b = y³/96 + O(y⁵).
+- **0.2** T4(B_q) = I + (48/5) i Z k⁵ + O(k⁶), q = 3/5; V₀^{(q)} has slopes 0
+  and −2, c₂ = c₃ = c₄ = c₆ = 0 and c₅^{(q)} = c₅ + 48/5 exactly.
+- **0.3** W (septic construction, fresh code): c₂ … c₆ = c₈ = 0, c₇ by two
+  routes, 234.79415955 < c₇ < 234.79415957.
+- **0.4** τ_* = c_n λ⁻ⁿ/(nκ) and its finite-time form; equal τ_* in U3 after
+  λ_q⁵ = c₅^{(q)}/c₅; τ_* = 2c₇/7 in U4.
+- Controls: U at k³, k⁵, k⁷ and the established c₅ of V₀.
+
+Does **not** certify Lemmas U-A, U-B, U-C, the endpoints, the scalar limit or
+any detector statement, or anything at y ≠ 0 beyond first order in k. The sign
+item only evaluates powers of i under the convention fixed by earlier Step 0
+verifiers. Not independently reviewed.

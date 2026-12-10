@@ -1,0 +1,103 @@
+# Output of scripts/verify_dispersive_horizon_v0_quintic_readout_step0.py, sha256 0cb4b4ab6db76af07f126c3f74c2f8842b6150c257f784624bf81ca1035e685c, imports scripts/verify_dispersive_horizon_v0_surviving_term.py sha256 b18c3f3a05bc6e8b972fe8f61b37447dba64e13838087e830e2f7cf29c0b2fcd and scripts/verify_dispersive_horizon_cubic_readout_step0.py sha256 732ce885f81015ef748f71f6bc9c73d6eac25886c9b558cd83fe057c8b902048, 2026-12-03T13:28:31Z, base 4ec0c92, sympy 1.14.0, exit 0
+PASS S1 W(z=1) = I  [0.1s]
+PASS S1 (1/2) tr W = A cos 3k + (1-A) cos k  (inherited dispersion relation)  [0.1s]
+PASS S1 U unitary on |z| = 1  [0.1s]
+PASS S2 U(0) = I (two sheets degenerate at k = 0)  [0.3s]
+PASS S2 V u_+ = (8t-3) u_+ = 0  [0.3s]
+PASS S2 V u_- = -(8t-1) u_- = -2 u_-  [0.3s]
+PASS S2 eigenvalues of V simple (0 != -2)  [0.3s]
+PASS S2 Q_h = (u_+, u_-) = C(theta_h), real orthogonal  [0.3s]
+PASS S3 S_X unitary, S_X S_X^{-1} = I, range 1  [0.9s]
+PASS S3 G_phi(0) = I (symbolic phi)  [1.7s]
+PASS S3 G_phi has no k and no k^2 term (symbolic phi)  [1.7s]
+PASS S3 k^3 coefficient of G_phi = -4 i sin(phi) Z (symbolic phi)  [1.7s]
+PASS S3 rho=0: B Hermitian involution, S_B unitary range 1  [1.9s]
+PASS S3 rho=0: G unitary on |z| = 1  [2.0s]
+PASS S3 rho=0: Laurent degree of G in z is 8 <= 10  [2.1s]
+PASS S3 rho=2: B Hermitian involution, S_B unitary range 1  [9.2s]
+PASS S3 rho=2: G unitary on |z| = 1  [9.2s]
+PASS S3 rho=2: Laurent degree of G in z is 8 <= 10  [9.2s]
+PASS S4 rho=0: orders k^0, k^1 vanish identically  [16.4s]
+PASS S4 rho=0: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.4s]
+PASS S4 rho=0: order k^3 linear in a2 with unique root  [16.4s]
+PASS S4 rho=0: order k^4 linear in a3 with unique root  [16.4s]
+     rho=0: Omega_+ = 0*k + (0) k^2 + (0) k^3 + O(k^4)
+PASS S4 rho=0: Omega_+ coefficients (0, 0, 0)  [16.4s]
+PASS S4 rho=1: orders k^0, k^1 vanish identically  [16.5s]
+PASS S4 rho=1: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.5s]
+PASS S4 rho=1: order k^3 linear in a2 with unique root  [16.5s]
+PASS S4 rho=1: order k^4 linear in a3 with unique root  [16.5s]
+     rho=1: Omega_+ = 0*k + (0) k^2 + (35/32) k^3 + O(k^4)
+PASS S4 rho=1: Omega_+ coefficients (0, 0, 35/32)  [16.5s]
+PASS S4 rho=2: orders k^0, k^1 vanish identically  [16.7s]
+PASS S4 rho=2: order k^2 gives slopes [-2, 0] = [-2, 0]  [16.7s]
+PASS S4 rho=2: order k^3 linear in a2 with unique root  [16.7s]
+PASS S4 rho=2: order k^4 linear in a3 with unique root  [16.7s]
+     rho=2: Omega_+ = 0*k + (0) k^2 + (35/16) k^3 + O(k^4)
+PASS S4 rho=2: Omega_+ coefficients (0, 0, 35/16)  [16.7s]
+PASS S5 rho=0: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.7s]
+PASS S5 rho=2: V_rho(k) - U(k) has no k^0, k^1, k^2 terms  [16.7s]
+     rho=0: projected Delta gamma = -35/32, off-diagonal = 0
+PASS S6 rho=0: projected Delta gamma = gamma_rho - 35/32 = -35/32  [17.4s]
+PASS S6 rho=0: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.4s]
+     rho=2: projected Delta gamma = 35/32, off-diagonal = 0
+PASS S6 rho=2: projected Delta gamma = gamma_rho - 35/32 = 35/32  [17.4s]
+PASS S6 rho=2: Q_h G3 Q_h^dag diagonal in (u_+, u_-)  [17.4s]
+
+All 39 checks passed.
+     control U:  Omega_+ = (0) k^1 + (0) k^2 + (35/32) k^3 + (0) k^4 + (-1897/2048) k^5 + (0) k^6 + (218161/196608) k^7
+PASS C1 control: k^3 coefficient = 35/32  [24.0s]
+PASS C1 control: k, k^2, k^4, k^6 coefficients zero  [24.0s]
+PASS P3 control: route-1 series satisfies the characteristic equation through k^8  [24.0s]
+PASS C2 E'(0) = 4t - 1 = 1/2 (positive branch)  [24.1s]
+     control E-route: slope 0 , k^3 35/32 , k^5 -1897/2048 , k^7 218161/196608
+PASS C2 E-route slope 0 and k^3 = 35/32  [24.1s]
+PASS C2 control k^5 agrees between routes  [24.1s]
+PASS C2 control k^7 agrees between routes  [24.1s]
+PASS P2 control: route 2 has mu(0) = 0, gap -2i  [24.2s]
+PASS P2 control: route 2 agrees with route 1 through k^7  [24.2s]
+     V_0:        Omega_+ = (0) k^1 + (0) k^2 + (0) k^3 + (0) k^4 + (315*sqrt(25265)/16384 + 9793/2048) k^5 + (0) k^6 + (-588347635/100663296 + (-940800*sqrt(25265) + 42875*sqrt(15159) + 4116000*sqrt(15))/33554432) k^7
+PASS P1 V_0: coefficients through k^3 are zero (consistent with cubic Step 0)  [41.6s]
+PASS P3 V_0: route-1 series satisfies the characteristic equation through k^8  [41.6s]
+PASS P2 V_0: route 2 has mu(0) = 0, gap -2i  [41.9s]
+PASS P2 V_0: route 2 agrees with route 1 through k^7  [41.9s]
+     c_4(V_0) = 0
+     c_5(V_0) = 315*sqrt(25265)/16384 + 9793/2048  ~ 7.83771657928 [orientation only]
+     c_6(V_0) = 0
+     c_7(V_0) = -588347635/100663296 + (-940800*sqrt(25265) + 42875*sqrt(15159) + 4116000*sqrt(15))/33554432  ~ -9.66893686266 [orientation only]
+     minimal polynomial of c_4: x
+     minimal polynomial of c_5: 268435456*x**2 - 2567176192*x + 3630862711
+     minimal polynomial of c_6: x
+     minimal polynomial of c_7: 25669924654621645380308239908864*x**4 + 600132920788718735349696021135360*x**3 + 4228853403189986626509600089702400*x**2 + 8499411998658589825803428560896000*x + 4954727539132548671696492954580625
+PASS V zero/nonzero of each c_n, n = 4..7, decided by its exact minimal polynomial  [41.9s]
+
+VERDICT (author, unreviewed): LEADING_TERM_K5
+All 14 checks passed (after the 39 cubic Step 0 checks).
+PASS F1 A(0) eigenvalues 0 (+) and -2i (-), simple  [0.2s]
+PASS F1 V psi_+ = lambda_+ psi_+ through k^7  [0.3s]
+PASS F1 V psi_- = lambda_- psi_- through k^7  [0.4s]
+PASS F2 lambda_+ = exp(i Omega_+) through k^7 with the certified c_n (c_5 leading)  [0.6s]
+PASS F3 psi_-^dag psi_+ = 0 through k^7 (real k)  [0.6s]
+     F4 off-diagonal blocks of the horizon symbol in the frame (u_+, u_-):
+       k^1: u_-^T V u_+ = 0   u_+^T V u_- = 0
+       k^2: u_-^T V u_+ = 3*sqrt(15)/4   u_+^T V u_- = -3*sqrt(15)/4
+       k^3: u_-^T V u_+ = -3*sqrt(15)*I/4   u_+^T V u_- = 3*sqrt(15)*I/4
+       k^4: u_-^T V u_+ = (-4480*sqrt(15) + 35*sqrt(15159))/4096   u_+^T V u_- = (-35*sqrt(15159) + 4480*sqrt(15))/4096
+       k^5: u_-^T V u_+ = (-35*sqrt(15159)*I + 48*sqrt(15)*I + 1225*I)/2048   u_+^T V u_- = (-3408*sqrt(15)*I + 1225*I)/2048
+       k^6: u_-^T V u_+ = (-175*sqrt(15159) - 2804*sqrt(15))/7680 + 356475/262144   u_+^T V u_- = (-39184*sqrt(15) + 175*sqrt(15159))/30720 - 42875/262144
+     F4 frame components u_-^T psi_+ (corrector amplitudes, k^j):
+       k^1: -3*sqrt(15)*I/8   ~ -1.4523688*I [orientation only]
+       k^2: 0
+       k^3: (-4048*sqrt(15)*I - 35*sqrt(15159)*I)/8192   ~ -2.4398319*I [orientation only]
+       k^4: (-3360*sqrt(15) - 35*sqrt(15159))/8192 + 1225/4096   ~ -1.8154895 [orientation only]
+       k^5: (-998375*I + 930688*sqrt(15)*I + 34825*sqrt(15159)*I)/2621440   ~ 2.629808*I [orientation only]
+       k^6: 5690125/201326592 + (-204960*sqrt(15) + 11305*sqrt(15159))/1572864   ~ 0.40851619 [orientation only]
+PASS F4 blocks and components are exact (no Float)  [0.7s]
+PASS S1 z = e^{ik} acts as g(x) -> g(x-1) on e^{-ikx}  [0.7s]
+PASS S1 i c (i d/dx)^n reproduces the symbol exponent i c k^n for n = 3, 5  [0.7s]
+PASS S1 n = 3 generator is +gamma d^3 (inherited), n = 5 is -c_5 d^5  [0.7s]
+PASS T1 cubic control: tau -> 35/48 at l = L^(1/3)  [0.8s]
+PASS T1 quintic: tau = (2/5) c_5 (1 - L^(-3/2)) at l = L^(1/5)  [0.8s]
+     tau_* = (2/5) c_5 = 63*sqrt(25265)/8192 + 9793/5120  ~ 3.13508663171 [orientation only]
+
+All 11 checks passed (after the 39 + 14 imported checks).
