@@ -12,9 +12,32 @@ frozen at 8625fbb. Uses
 by a Claude model. It needs review by another family (gate obligation 6).
 No computation; no new script.
 
+**Repairs after the Astra review**
+(reports/reviews/2026-12-10-leading-order-universality-astra/informe_astra.md,
+7379f45: U-C FAIL on 83c1f4ae…; applied by the author, not re-reviewed).
+Class C is unchanged.
+
+- **R-C1 (kernel bound, step 1).** |K| ≤ 1 needs ρ ≥ 0; only ∫ρ = 1 was
+  assumed. The reviewer's ρ = 2η₋ − η₊ gives K(x, M) = −2 on (−M/2, M/2).
+  ρ is a free auxiliary choice, so the statement now takes ρ ≥ 0. Then
+  R_M is nondecreasing with values in [0, 1], K ∈ [−1, 1], and the rest of
+  step 1 holds as written. No later scale changes.
+- **R-C2 (derivative bound, step 1).** The bound on ‖∂^qH_j‖ did not show
+  the terms in which derivatives fall on (g/v₋)(x/L). They are
+  L^{−1−r}w_j^{1−q+r}, r ≥ 1, and are absorbed because w_j ≤ W ≤ L (the
+  reviewer's L⁻² term in H″). The bound is unchanged; the justification is
+  added.
+- **Not repaired here.** Step 3 uses the route expansion of U-B
+  (K_d = K_d^{fr} + L⁻¹J_d + O(L⁻²) with J_d bounded) and the boundedness
+  of the U-B source g, through h_j and B. The Astra review gives U-B FAIL
+  on exactly these bounds for class C (the D_L construction). Until U-B
+  is repaired, U-C holds for the rules of C for which those bounds hold,
+  not for all of C.
+
 ## Statement
 
-With the notation of U-B, let ρ ∈ C_c^∞([−1, 1]) with ∫ρ = 1, and
+With the notation of U-B, let ρ ∈ C_c^∞([−1, 1]) with ρ ≥ 0 and ∫ρ = 1
+(R-C1), and
 ρ_M(x) = M⁻¹ρ(x/M), M = L. Define
 
   h_j = L⁻¹ (g/v₋)(x/L) F_j,   a_j = ∫h_j,
@@ -41,13 +64,17 @@ inequality are as in U-A and U-B. Geometric sums:
 
 **1. Mean-subtracted primitive.** H = T_M h with kernel
 K(x, z) = 1_{x≥z} − R_M(x), where R_M(x) = ∫_{−∞}^xρ_M. K(·, z) vanishes
-for x < min(z, −M) and for x > max(z, M), and |K| ≤ 1. So
+for x < min(z, −M) and for x > max(z, M). Since ρ ≥ 0, R_M is
+nondecreasing with values in [0, 1], so |K| ≤ 1 (R-C1). So
 ‖K(·, z)‖_{L²_x} ≤ √(2M + |z|) ≤ √(2M) + √|z|. Hence:
 - ‖H_j‖₂ ≤ ∫|h_j(z)|(√(2M) + √|z|)dz ≲ L⁻¹(√(Mw_j) + w_j) ≲ L⁻¹√(Mw_j),
   since w_j ≤ W ≤ M;
 - |a_j| ≤ L⁻¹‖g/v₋‖_∞‖F_j‖₁ ≲ L⁻¹√w_j;
 - for q ≥ 1, ∂^qH_j = ∂^{q−1}h_j − a_jρ_M^{(q−1)}, so
-  ‖∂^qH_j‖₂ ≲ L⁻¹(w_j^{1−q} + √w_j M^{1/2−q}).
+  ‖∂^qH_j‖₂ ≲ L⁻¹(w_j^{1−q} + √w_j M^{1/2−q}). Here
+  ∂^{q−1}h_j = L⁻¹Σ_{r=0}^{q−1}binom(q−1, r)L^{−r}(g/v₋)^{(r)}(x/L)∂^{q−1−r}F_j,
+  with norm ≲ L⁻¹Σ_r L^{−r}w_j^{1−q+r} = L⁻¹w_j^{1−q}Σ_r(w_j/L)^r
+  ≲ L⁻¹w_j^{1−q}, since w_j ≤ W ≤ L (R-C2).
 
 Lattice norms follow from the cell inequality. In particular
 ‖H_j‖_lat ≲ L⁻¹√(Mw_j), and the same holds at every shift.
@@ -117,4 +144,6 @@ have L⁻² summands. ∎
   unitarity, and the passage from norm to window probability. Also not
   covered: the scalar limit and its strict positivity.
 - Dependence: U-A, U-B, Step 0. No use of the unreviewed quintic
-  transfer or the A/B proof.
+  transfer or the A/B proof. After the Astra review, the class-wide
+  statement is conditional on the U-B route bounds (see "Not repaired
+  here" above).
